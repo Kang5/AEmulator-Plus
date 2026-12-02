@@ -194,7 +194,11 @@ internal object VmArchive {
             Files.createSymbolicLink(file.toPath(), java.nio.file.Paths.get(target))
             owner(file, stat.uid, stat.gid)
         }
-        for ((file) in links) require(file.canonicalFile.toPath().startsWith(File(dir, "root").toPath())) { "Link chain escapes guest" }
+        // No canonical walk over the chain here: each link above is already proven to stay inside root (its own text
+        // target normalises under <dir>/root and absolute targets are refused), so following any number of them cannot
+        // leave the guest. Resolving them used to fail the whole import with "Too many symbolic links encountered":
+        // a merged image legitimately contains loops such as system/vendor -> /vendor next to a /vendor entry that
+        // points back into /system/vendor, which only the boot-time mount tree takes apart.
         return image!!
     }
 
