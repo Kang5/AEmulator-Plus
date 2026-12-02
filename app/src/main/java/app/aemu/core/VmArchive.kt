@@ -65,10 +65,20 @@ internal object VmArchive {
                 var link: String? = null
                 if (attrs.isSymbolicLink) {
                     val target = Files.readSymbolicLink(file.toPath())
-                    if (target.isAbsolute) return // host-engine link (e.g. linker path alias), rebuilt by TreeFixer
-                    val resolved = file.toPath().parent.resolve(target).normalize()
-                    // Host-engine links are rebuilt by TreeFixer, never exported.
-                    val boundary = if (name.startsWith("root/system/")) system.toPath() else root.toPath()
+                    // A guest link may be absolute (/dev/null, /apex/...): on the host that path is under root, so turn it
+                    // into the relative link the archive format carries. Dropping it (the old behaviour) removed the file
+                    // from the imported VM while a container copy, which keeps links, booted: Android 10+ has
+                    // /system/bin/linker -> /apex/com.android.runtime/bin/linker, and without it the 32-bit
+                    // zygote_secondary cannot start (exited 255).
+                    val resolved = if (!target.isAbsolute) file.toPath().parent.resolve(target).normalize() else {
+                        val rel = target.toString().trimStart('/')
+                        val under = root.toPath().resolve(rel).normalize()
+                        // only a guest path: a host path (engine .so, sdcard alias) is rebuilt by TreeFixer
+                        if (rel.substringBefore('/') !in setOf("dev", "proc", "sys") && !Files.exists(under, NOFOLLOW_LINKS)) return
+                        under
+                    }
+                    // the whole guest tree is the boundary, not the partition: system binaries link into /apex and /vendor
+                    val boundary = root.toPath()
                     if (!resolved.startsWith(boundary) || !file.canonicalFile.toPath().startsWith(boundary)) return
                     link = file.toPath().parent.relativize(resolved).toString()
                 }
