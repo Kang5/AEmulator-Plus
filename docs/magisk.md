@@ -117,6 +117,28 @@ Limits: 64-bit zygote only (the 32-bit one runs under qemu-arm and starts withou
 21 and 31+ engines, so on 22-30 even the daemon's `is_root` check fails (not touched here). If `aemu.log` says `zygisk off` the
 daemon did not set the property: look at `/cache/magisk.log`. The DenyList is still not emulated (no mount namespaces).
 
+## A granted app needed "允许" again after every reboot (fixed 2026-12-02)
+
+The Magisk app saves a grant as a row in the daemon's `policies` table (`/data/adb/magisk.db`), and the daemon reads that
+table at every `su`. Three things in this VM can make the row look lost at the next boot:
+
+* `magisk.db` is kept at mode 000 (only a real root can still open it). `fixDbMode` gave the owner access back, but only to
+  the database itself: SQLite creates `magisk.db-journal` next to it for every write, so a 000 journal (or a 000
+  `/data/adb`) left behind by a kill made the open fail with the database at 600 — and with it every policy. Now every one
+  of `magisk.db`, `-journal`, `-wal`, `-shm` and the directory is repaired before the daemon starts.
+* `dev/.aemu-ids/<pid>` (the ids the shim answers `SO_PEERCRED` and `/proc/<pid>/status` with) is written by each process
+  at start and never deleted, but `resetMounts` only cleared `.aemu-mounts`, `.aemu-tmpfs` and `.aemu-exe`. A pid reused
+  after a reboot answered with the *previous* boot's uid, so a su request could be attributed to an app that never asked.
+  `dev/.aemu-ids` is cleared with the other two now.
+* The table can come back empty even with all of that in place (the daemon opened the database while it was 000, or the
+  write never reached the file). The app therefore keeps the allow rows it has seen in `<root>/data/adb/aemu-root-grants`
+  and writes back, through `magisk --sqlite` (the path the Magisk app itself uses), any allowed uid that is missing at the
+  next boot. It follows the table every 5 s, so a revoked or deleted entry leaves the mirror and is **not** restored; a row
+  whose uid now belongs to another package (`pm list packages -U`) is dropped instead of restored. The boot log says what
+  it found: `magisk: grants -> 2 allowed app(s) were missing from magisk.db (com.example), 2 restored`.
+
+`MagiskCore.kt`, `RootGrants.kt` and `GuestVm.kt` only (no shim rebuild); **not run on a device.**
+
 ## Not done / not verified
 
 * **Nothing here was run on a device.** `MagiskCore` is tested on a desktop JVM (`tests/MagiskCoreTest.kt`, against the real

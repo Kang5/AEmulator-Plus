@@ -48,7 +48,10 @@ internal object MagiskCore {
 
     /** The shim's switch for real mounts and device nodes (native/guest64/vmount.h), its mount table and the tmpfs directories. */
     const val VMOUNT_FLAG = "dev/.aemu-vmount"
-    private val VMOUNT_FILES = listOf(VMOUNT_FLAG, "dev/.aemu-mounts", "dev/.aemu-tmpfs", "dev/.aemu-exe")   // .aemu-exe: guest program per pid, for /proc/<pid>/exe
+    // .aemu-exe: guest program per pid, for /proc/<pid>/exe; .aemu-ids: the ids the guest gave a pid, for /proc/<pid>/status
+    // and the daemon's SO_PEERCRED. Both are keyed by pid and never deleted by the process that wrote them, so a boot that
+    // kept them would answer for the *previous* boot's process that had the same pid (a su request attributed to another uid).
+    private val VMOUNT_FILES = listOf(VMOUNT_FLAG, "dev/.aemu-mounts", "dev/.aemu-tmpfs", "dev/.aemu-exe", "dev/.aemu-ids")
 
     /** What mknod of a character/block device leaves behind (a link with this target, see vmount.h); a 0:0 character device is a whiteout. */
     private const val DEV_PREFIX = "\u0001aemu-dev:"
@@ -205,13 +208,29 @@ internal object MagiskCore {
     /**
      * Magisk leaves /data/adb/magisk.db at mode 000, which only a real root can still open. The guest's root is a plain host
      * user here, so a 000 file locks the daemon (and every su request that needs a policy) out. Gives the owner access back.
-     * Returns true when the mode had to be changed.
+     * Returns true when something had to be changed.
+     *
+     * The rollback journal belongs to the same lock: SQLite creates `magisk.db-journal` next to the file for every write, so
+     * the directory has to stay traversable and writable too — a 000 journal left behind by a kill makes the open fail even
+     * with the database itself at 600 (`SQLITE_CANTOPEN`, and with it no policy at all, which looks like "the grant was never
+     * saved"). Every one of them is repaired, not only the main file.
      */
     fun fixDbMode(root: File): Boolean {
-        val db = resolveInRoot(root, "/data/adb/magisk.db")?.takeIf { Files.isRegularFile(it.toPath(), LinkOption.NOFOLLOW_LINKS) } ?: return false
-        if (db.canRead() && db.canWrite()) return false
-        db.setReadable(true, true); db.setWritable(true, true)
-        return true
+        val db = resolveInRoot(root, "/data/adb/magisk.db") ?: return false
+        if (!Files.exists(db.toPath(), LinkOption.NOFOLLOW_LINKS)) return false
+        var changed = false
+        for (f in listOf(db, File(db.path + "-journal"), File(db.path + "-wal"), File(db.path + "-shm"))) {
+            if (!Files.exists(f.toPath(), LinkOption.NOFOLLOW_LINKS)) continue
+            if (f.canRead() && f.canWrite()) continue
+            f.setReadable(true, true); f.setWritable(true, true)
+            changed = true
+        }
+        val dir = db.parentFile
+        if (dir != null && dir.isDirectory && (!dir.canRead() || !dir.canExecute() || !dir.canWrite())) {
+            dir.setReadable(true, true); dir.setExecutable(true, true); dir.setWritable(true, true)
+            changed = true
+        }
+        return changed
     }
 
     /**
