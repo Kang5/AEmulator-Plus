@@ -65,7 +65,12 @@ class AudioOut(
         var track: AudioTrack? = null
         while (!stop) {
             val ins = runCatching { FileInputStream(fifo) }.getOrNull()
-            if (ins == null) { Thread.sleep(500); continue }
+            if (ins == null) {
+                // stop() interrupts this thread; an escaping InterruptedException would reach Android's
+                // uncaught-exception handler and kill the whole :vm process even though it is a daemon thread.
+                try { Thread.sleep(500) } catch (_: InterruptedException) { break }
+                continue
+            }
             if (track == null) {
                 track = runCatching {
                     AudioTrack.Builder()
@@ -92,7 +97,7 @@ class AudioOut(
                             if (w > 0) off += w
                             else if (w < 0) { runCatching { t.release() }; track = null; break }
                             else if (SystemClock.uptimeMillis() > until) break
-                            else Thread.sleep(4)
+                            else try { Thread.sleep(4) } catch (_: InterruptedException) { break }
                         }
                     }
                     played += n
