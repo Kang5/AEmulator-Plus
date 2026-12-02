@@ -131,19 +131,34 @@ object ImageStore {
                 when {
                     android.system.OsConstants.S_ISLNK(st.st_mode) -> runCatching { Os.symlink(Os.readlink(a.path), b.path) }
                     android.system.OsConstants.S_ISDIR(st.st_mode) -> {
-                        b.mkdirs()
-                        for (c in a.list().orEmpty()) {
-                            val r = if (rel.isEmpty()) c else "$rel/$c"
-                            if (rel.isEmpty() && (c == "dev" || c == "proc")) continue
-                            if (rel.isEmpty() && c == "system") progress("system")
-                            if (!copyData && r.startsWith("data/") && r.removePrefix("data/") in skipData) { File(b, c).mkdirs(); continue }
-                            if (rel.isEmpty() && c == "data") progress("data")
-                            copy(File(a, c), File(b, c), r)
-                        }
+                        val perm = st.st_mode and 0xfff
+                        // Magisk makes worker/system 000; the app is the owner, so lend the bit for the walk and put it back.
+                        val locked = !a.canExecute()
+                        if (locked) runCatching { Os.chmod(a.path, perm or 0x40) }
+                        try {
+                            b.mkdirs()
+                            for (c in a.list().orEmpty()) {
+                                val r = if (rel.isEmpty()) c else "$rel/$c"
+                                // debug_ramdisk is rebuilt by MagiskCore.prepareTmp before every boot
+                                if (rel.isEmpty() && (c == "dev" || c == "proc" || c == "debug_ramdisk")) continue
+                                if (rel.isEmpty() && c == "system") progress("system")
+                                if (!copyData && r.startsWith("data/") && r.removePrefix("data/") in skipData) { File(b, c).mkdirs(); continue }
+                                if (rel.isEmpty() && c == "data") progress("data")
+                                copy(File(a, c), File(b, c), r)
+                            }
+                        } finally { if (locked) runCatching { Os.chmod(a.path, perm) } }
                     }
                     android.system.OsConstants.S_ISREG(st.st_mode) -> {
-                        a.inputStream().use { i -> b.outputStream().use { i.copyTo(it, 1 shl 16) } }
-                        runCatching { Os.chmod(b.path, st.st_mode and 0xfff) }
+                        val perm = st.st_mode and 0xfff
+                        val locked = !a.canRead()
+                        if (locked) {
+                            runCatching { Os.chmod(a.path, perm or 0x100) }
+                            if (!a.canRead()) return
+                        }
+                        try {
+                            a.inputStream().use { i -> b.outputStream().use { i.copyTo(it, 1 shl 16) } }
+                            runCatching { Os.chmod(b.path, perm) }
+                        } finally { if (locked) runCatching { Os.chmod(a.path, perm) } }
                     }
                 }
             }

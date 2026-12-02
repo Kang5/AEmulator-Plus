@@ -20,6 +20,7 @@
     <string name="empty_title">还没有系统</string>
     <string name="empty_text">添加适用于 Android 2.3–6.0 的 ARM 固件：Recovery 卡刷包、Odin 包（.tar.md5）、system.img 或官方出厂镜像。</string>
     <string name="empty_help">哪些文件可用？</string>
+    <string name="clone_failed">复制失败</string>
     <string name="import_failed">导入失败</string>
     <string name="import_running">正在导入固件</string>
     <string name="import_done">固件已添加</string>

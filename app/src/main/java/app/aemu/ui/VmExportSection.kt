@@ -21,6 +21,7 @@ import app.aemu.core.GuestImage
 import app.aemu.core.VmArchiveStorage
 import app.aemu.core.VmSettings
 import app.aemu.core.VmArchive
+import app.aemu.core.userMessage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -53,7 +54,9 @@ internal fun VmExportSection(img: GuestImage, settings: VmSettings, busy: Boolea
                         }
                 }
                 setBusy(false)
-                message = ctx.getString(if (result.isSuccess) R.string.vm_export_done else R.string.vm_export_failed)
+                message = if (result.isSuccess) ctx.getString(R.string.vm_export_done)
+                    else ctx.getString(R.string.vm_export_failed) + "\n\n" +
+                        (result.exceptionOrNull()?.userMessage(ctx) ?: "")
             }
         }
     }

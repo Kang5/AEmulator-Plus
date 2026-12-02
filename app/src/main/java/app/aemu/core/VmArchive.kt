@@ -2,6 +2,7 @@
 package app.aemu.core
 
 import app.aemu.R
+import android.system.Os
 import app.aemu.archive.ArcStreams
 import java.io.File
 import java.io.InputStream
@@ -29,6 +30,12 @@ internal object VmArchive {
     data class Profile(val json: String, val selection: Selection)
     data class Metadata(val mode: Int, val uid: Long = 0, val gid: Long = 0)
     private val runtime = setOf("dev", "proc", "sys", "cache", "dhd.owners", "dhd.owners.seeded")
+    /**
+     * Left out of new exports, but still accepted from older archives: [MagiskCore.prepareTmp] deletes and rebuilds it
+     * before every boot, and it is where Magisk keeps what it unpacked at mode 000 — exporting it fails on EACCES and
+     * only ships files that the next boot deletes anyway.
+     */
+    private val exportSkip = runtime + "debug_ramdisk"
 
     fun export(dir: File, imageJson: String, includeData: Boolean, output: OutputStream,
                metadata: (File) -> Metadata, progress: (String) -> Unit = {}) =
@@ -66,14 +73,30 @@ internal object VmArchive {
                     link = file.toPath().parent.relativize(resolved).toString()
                 }
                 val stat = metadata(file)
-                val entry = if (link != null) TarArchiveEntry(name, TarConstants.LF_SYMLINK).apply { linkName = link }
-                    else TarArchiveEntry(if (attrs.isDirectory) "$name/" else name)
-                entry.mode = stat.mode and 0xfff
-                entry.setUserId(stat.uid); entry.setGroupId(stat.gid)
-                if (attrs.isRegularFile) entry.size = attrs.size()
-                tar.putArchiveEntry(entry)
-                if (attrs.isRegularFile) file.inputStream().use { it.copyTo(tar, 65536) }
-                tar.closeArchiveEntry()
+                val perm = stat.mode and 0xfff
+                // Magisk unpacks its magic-mount tree at mode 000 (a tamper check) and the app owns the tree, so the
+                // owner bit can be lent for this read and put back afterwards: the export neither fails with EACCES nor
+                // changes the VM. A file that still cannot be read is left out rather than corrupting the tar stream.
+                val lockedFile = attrs.isRegularFile && !file.canRead()
+                if (lockedFile) {
+                    runCatching { Os.chmod(file.path, perm or 0x100) }
+                    if (!file.canRead()) return
+                }
+                val lockedDir = attrs.isDirectory && !file.canExecute()
+                if (lockedDir) runCatching { Os.chmod(file.path, perm or 0x40) }
+                try {
+                    val entry = if (link != null) TarArchiveEntry(name, TarConstants.LF_SYMLINK).apply { linkName = link }
+                        else TarArchiveEntry(if (attrs.isDirectory) "$name/" else name)
+                    entry.mode = perm
+                    entry.setUserId(stat.uid); entry.setGroupId(stat.gid)
+                    if (attrs.isRegularFile) entry.size = attrs.size()
+                    tar.putArchiveEntry(entry)
+                    if (attrs.isRegularFile) file.inputStream().use { it.copyTo(tar, 65536) }
+                    tar.closeArchiveEntry()
+                } finally {
+                    if (lockedFile) runCatching { Os.chmod(file.path, perm) }
+                    if (lockedDir) runCatching { Os.chmod(file.path, perm) }
+                }
                 progress(name)
                 if (attrs.isDirectory) for (child in (file.listFiles() ?: localizedError("Cannot read $name", R.string.err_cannot_read, name)).sortedBy { it.name })
                     add(child, "$name/${child.name}")
@@ -81,7 +104,7 @@ internal object VmArchive {
             // Old containers may share /system: materialize it, not the container's host link.
             if (selection.system) add(system, "root/system")
             for (file in (root.listFiles() ?: localizedError("Cannot read root", R.string.err_cannot_read_root)).sortedBy { it.name }) {
-                if (file.name == "system" || file.name in runtime ||
+                if (file.name == "system" || file.name in exportSkip ||
                     (file.name == "data" && !selection.data) || (file.name != "data" && !selection.system)) continue
                 add(file, "root/${file.name}")
             }

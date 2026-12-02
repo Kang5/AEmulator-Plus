@@ -34,6 +34,8 @@ data class ImportState(
     val done: GuestImage? = null,
     /** Several images of one partition were found: the import waits for [LibraryModel.answerChoice]. */
     val choice: PartitionPrompt? = null,
+    /** A container copy, not an import: the screen says so when it fails. */
+    val clone: Boolean = false,
 )
 
 class LibraryModel(app: Application) : AndroidViewModel(app) {
@@ -112,7 +114,7 @@ class LibraryModel(app: Application) : AndroidViewModel(app) {
         if (_import.value.active) return
         val ctx = getApplication<Application>()
         cloneCancelled = false
-        _import.value = ImportState(active = true, file = name, step = lctx.getString(R.string.import_copying))
+        _import.value = ImportState(active = true, file = name, step = lctx.getString(R.string.import_copying), clone = true)
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val img = ImageStore.clone(ctx, src, name, copyData, customSettings, { cloneCancelled }) { s -> _import.value = _import.value.copy(step = lctx.getString(R.string.import_copying_x, s)) }
