@@ -4568,8 +4568,6 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
     fun stop() {
         if (state == State.STOPPED) return
         stopping = true
-        // one last look at the allow list while the daemon still runs (see magiskGrantsWatch)
-        if (magiskOn) runCatching { RootGrants.read(paths.root)?.let { magiskGrantsMerge(it) } }
         setState(State.STOPPING)
         log("stopping system")
         try {
@@ -4734,7 +4732,9 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
                 if (MagiskCore.leftovers(paths.root)) { MagiskCore.deactivate(paths.root, ::log); log("magisk: off, the tree is back to stock") }
                 return
             }
-            // Added for AEmulator Plus (2026-12-02): remember the su grants of user apps before the daemon can touch magisk.db
+            // Added for AEmulator Plus (2026-12-02): remember the su grants of user apps before the daemon can touch magisk.db.
+            // The db is kept at mode 000 for a real root, so the owner bit has to come first or the copy below reads nothing.
+            if (MagiskCore.fixDbMode(paths.root)) log("magisk: magisk.db was mode 000, gave the owner access")
             MagiskPolicyGuard.snapshot(paths.root, ctx.cacheDir, ::log)
             MagiskCore.Overlay.revert(paths.root, ::log)
             MagiskCore.prepareTmp(paths.root)
@@ -4813,8 +4813,6 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             if (on) {
                 MagiskCore.unlockTmp(paths.root)
                 magiskManagerSetup()
-                magiskGrantsRestore()
-                magiskGrantsWatch()
             }
         }.onFailure { log("magisk: boot-complete stage failed: ${it.message}") }
     }
@@ -4861,100 +4859,10 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
         if (!answer.contains("uid=0")) log("magisk: su still fails for the app; /cache/magisk.log: ${magiskLogTail()}")
     }
 
-    @Volatile private var grantsWatch: Thread? = null
-
     /** `magisk --sqlite SQL`: the daemon owns the database, the CLI only asks it to run the statement (its answer is text). */
     private fun magiskSql(sql: String, ms: Long = 30_000): String =
         guestShell("/${MagiskCore.TMP}/magisk --sqlite '${sql.replace("'", "'\\''")}' </dev/null 2>&1", ms).trim().replace("\n", " | ")
 
-    /** uid -> package of the installed apps (`pm list packages -U` answers "package:<name> uid:<n>"); empty when it cannot be read. */
-    private fun magiskUidPackages(): Map<Int, String> = runCatching {
-        val out = guestShell("pm list packages -U 2>/dev/null", 60_000)
-        val m = HashMap<Int, String>()
-        for (l in out.lineSequence()) {
-            if (!l.startsWith("package:")) continue
-            val name = l.removePrefix("package:").substringBefore(' ').trim()
-            val uid = Regex("""uid:(\d+)""").find(l)?.groupValues?.get(1)?.toIntOrNull() ?: continue
-            if (name.isNotEmpty() && uid >= 10000) m[uid] = name
-        }
-        m
-    }.getOrDefault(emptyMap())
-
-    /**
-     * Folds the `policies` table the daemon has right now into the mirror (see [RootGrants]) and writes it back.
-     * [drop] are the uids the caller saw allowed a moment ago and not any more: a revocation, which the mirror must forget
-     * (restoring it at the next boot would hand root to an app the user took it away from).
-     */
-    private fun magiskGrantsMerge(live: List<RootGrants.Row>, drop: Set<Int> = emptySet(), pkgs: Map<Int, String> = emptyMap()): List<RootGrants.Row> {
-        val before = RootGrants.load(paths.root).associateBy { it.uid }
-        val out = LinkedHashMap<Int, RootGrants.Row>()
-        for (m in before.values) if (m.uid !in drop) out[m.uid] = m
-        for (r in live) if (r.policy == 2) out[r.uid] = r.copy(pkg = pkgs[r.uid] ?: before[r.uid]?.pkg.orEmpty())
-        val rows = out.values.toList()
-        if (rows != before.values.toList()) RootGrants.write(paths.root, rows)
-        return rows
-    }
-
-    /**
-     * Puts back the allow rows a boot lost. The Magisk app grants root by writing a row into `/data/adb/magisk.db`; the
-     * daemon reads that table at every request, and in this VM the table has been seen to come back empty after a reboot
-     * (the file is kept at mode 000 for a real root, see [MagiskCore.fixDbMode]), which looks to the user like "the grant
-     * was never saved: tick the app again". Every allowed uid the mirror knows and the table no longer has is written back
-     * through the daemon's own CLI, which is the path the Magisk app itself uses. Logged either way, so the next boot says
-     * whether entries disappeared and how many were put back.
-     *
-     * A uid only means something inside one installation: a row whose package is gone from `pm list packages`, or is now
-     * another package, is dropped instead of restored (the exact case is a ROM whose apps were reinstalled).
-     */
-    private fun magiskGrantsRestore() {
-        val live = RootGrants.read(paths.root)
-        if (live == null) { log("magisk: grants -> magisk.db is unreadable, the mirror is left as it is"); return }
-        val pkgs = magiskUidPackages()
-        val kept = magiskGrantsMerge(live, pkgs = pkgs)
-        val gone = RootGrants.missing(live, kept)
-        if (gone.isEmpty()) { log("magisk: grants -> ${kept.size} allowed app(s) in magisk.db, none missing"); return }
-        var ok = 0
-        val stale = HashSet<Int>()
-        for (g in gone) {
-            if (pkgs.isNotEmpty()) {
-                val now = pkgs[g.uid]
-                if (now == null || (g.pkg.isNotEmpty() && now != g.pkg)) {
-                    stale += g.uid
-                    log("magisk: grants -> uid ${g.uid} (${g.pkg.ifEmpty { "?" }}) is not that app any more (${now ?: "not installed"}): dropped")
-                    continue
-                }
-            }
-            val out = magiskSql("REPLACE INTO policies (uid,policy,until,logging,notification) VALUES(${g.uid},2,0,1,1)")
-            // a statement prints nothing on success; anything that says error / denied / cannot is the daemon refusing it
-            if (out.contains("error", true) || out.contains("denied", true) || out.contains("cannot", true) || out.contains("no such", true)) {
-                log("magisk: grants -> uid ${g.uid} (${g.pkg.ifEmpty { "?" }}) not restored: ${out.take(200)}")
-            } else ok++
-        }
-        if (stale.isNotEmpty()) magiskGrantsMerge(live, drop = stale, pkgs = pkgs)
-        log("magisk: grants -> ${gone.size} allowed app(s) were missing from magisk.db (${gone.joinToString { it.pkg.ifEmpty { it.uid.toString() } }}), $ok restored")
-    }
-
-    /** Keeps the mirror in step with the table while the VM runs (a grant the user makes is kept within [RootGrants.POLL_MS]). */
-    private fun magiskGrantsWatch() {
-        if (grantsWatch?.isAlive == true) return       // boot_completed can arrive again (zygote restart): one watcher is enough
-        grantsWatch = Thread {
-            var prev: Set<Int> = emptySet()
-            var pkgs: Map<Int, String> = emptyMap()
-            var tick = 0
-            while (!stopping && magiskOn) {
-                try { Thread.sleep(RootGrants.POLL_MS) } catch (_: InterruptedException) { break }
-                if (stopping) break
-                runCatching {
-                    if (tick++ % 60 == 0) pkgs = magiskUidPackages()   // a new app: every 5 minutes is enough
-                    val live = RootGrants.read(paths.root) ?: return@runCatching
-                    val allowed = live.filter { it.policy == 2 }.map { it.uid }.toSet()
-                    magiskGrantsMerge(live, if (prev.isEmpty()) emptySet() else prev - allowed, pkgs)
-                    prev = allowed
-                }
-            }
-        }.apply { isDaemon = true; name = "aemu-magisk-grants" }
-        grantsWatch!!.start()
-    }
 
     private fun pidOf(p: Process): Int? {
         var c: Class<*>? = p.javaClass
