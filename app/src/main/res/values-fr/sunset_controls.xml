@@ -17,6 +17,8 @@
     <string name="nav_left">Croix directionnelle gauche</string>
     <string name="nav_right">Croix directionnelle droite</string>
     <string name="nav_center">Croix directionnelle centre</string>
+    <string name="nav_call">Appeler</string>
+    <string name="nav_end_call">Raccrocher</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Faites glisser le doigt sur le cercle au-dessus de la barre de navigation pour faire rouler ; touchez pour sélectionner.</string>
     <string name="nav_dpad_mode">Mode touches fléchées</string>

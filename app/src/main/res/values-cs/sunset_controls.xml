@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad vlevo</string>
     <string name="nav_right">D-pad vpravo</string>
     <string name="nav_center">D-pad střed</string>
+    <string name="nav_call">Hovor</string>
+    <string name="nav_end_call">Zavěsit</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Tažením po kruhu nad navigační lištou otáčíte kuličkou; klepnutím vyberete.</string>
     <string name="nav_dpad_mode">Režim šipek</string>

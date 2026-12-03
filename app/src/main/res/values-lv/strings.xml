@@ -588,4 +588,265 @@
     <string name="vs_gl_trace_sub">Atmiņā tur pēdējos 16 000 GPU tilta izsaukumus ar GL kļūdu un katras zīmēšanas stāvokli un pievieno tos žurnālu eksportam kā gl-trace.txt. Nedaudz palēnina zīmēšanu, tāpēc parasti atstājiet izslēgtu. Atveriet ekrānu, kas zīmējas nepareizi, un tad eksportējiet žurnālus. Stājas spēkā nākamajā palaišanā.</string>
     <string name="vs_folder_share">Mapes koplietošana</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Papildu sāknēšanas rekvizīti</string>
+    <string name="vs_boot_props_sub">Viens key=value katrā rindā, nodots sistēmai startēšanas laikā kā telefona bootloader (MIUI pēc tiem izvēlas nosaukumu, reģionu, fona attēlus un iepriekš instalētas lietotnes). Nokopējiet tos no īstā telefona ar getprop, piem., ro.boot.hwc, ro.boot.hwversion un ro.boot.product.hardware.sku. Tiek piemērots nākamajā startēšanā.</string>
+    <string name="vs_wifi_network_n">Tīkls %1$d</string>
+    <string name="vs_wifi_extra_dup">Šo nosaukumu jau izmanto cits tīkls</string>
+    <string name="vs_wifi_extra_remove">Noņemt</string>
+    <string name="vs_wifi_count">Tīklu skaits</string>
+    <string name="vs_wifi_count_sub">+ pievieno tīklu beigās, − noņem pēdējo</string>
+    <string name="vs_wifi_security">Drošība</string>
+    <string name="vs_wifi_sec_none">Nav (atvērts)</string>
+    <string name="vs_wifi_secure_sub">8–63 rakstzīmes</string>
+    <string name="vs_wifi_password_need">Izmantojiet 8–63 rakstzīmes</string>
+    <string name="vs_wifi_auto">Savienot automātiski</string>
+    <string name="vs_wifi_auto_sub">Startēšanas laikā pievienojas pirmajam tīklam. Izslēgts: VM startē bez Wi-Fi (bez interneta), līdz pievienojaties kādam tā iestatījumos. Tīklu izmaiņas ir spēkā, kamēr VM darbojas.</string>
+    <string name="vs_wifi_speed">Ātruma ierobežojums</string>
+    <string name="vs_wifi_speed_hint">piem. 50</string>
+    <string name="vs_wifi_speed_none">Nav ierobežojuma</string>
+    <string name="vs_wifi_speed_set">Saites ātrums %1$s</string>
+    <string name="vs_wifi_speed_error">Ievadiet skaitli (līdz 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Šis ir A/B atjauninājums (payload.bin). Lai atjaunotu veco %1$s attēlu, lietotnei nepieciešama pilna programmaparatūra, no kuras šis VM tika importēts (tās OTA zip vai payload.bin). To tikai nolasa, un atjauninājuma laikā nepieciešama brīva vieta.</string>
+    <string name="vs_ota_pick_base">Izvēlēties pamata programmaparatūru…</string>
+    <string name="vs_ota_base_chosen">Pamata programmaparatūra izvēlēta (mainīt – pieskarieties)</string>
+    <string name="vs_wifi_band">Frekvenču josla</string>
+    <string name="vs_wifi_standard">Wi-Fi standarts</string>
+    <string name="ota_auto_title">Sistēmas atjauninājums</string>
+    <string name="ota_auto_preparing">Pārbauda atjauninājuma pakotni…</string>
+    <string name="ota_auto_working">Instalē atjauninājumu… %1$s</string>
+    <string name="ota_auto_failed_title">Atjauninājumu nevarēja instalēt</string>
+    <string name="ota_auto_failed">%1$s\n\nSistēma atstāta nemainīta.</string>
+    <string name="ota_auto_boot">Startēt sistēmu</string>
+    <string name="ota_auto_recovery">Atvērt recovery</string>
+    <string name="th_brand_other">Citi zīmoli</string>
+    <string name="sk_dpi">Blīvums (dpi)</string>
+    <string name="sk_dpi_sub">Tukšs = automātiski: īstais telefons, kura vārdā šis skins nosaukts, citādi novērtējums pēc izmēra.</string>
+    <string name="sk_dpi_auto">Tukšs = automātiski (%1$d dpi šim izmēram).</string>
+    <string name="sk_cutout">Kameras izgriezums</string>
+    <string name="sk_cutout_none">Nav</string>
+    <string name="sk_cutout_notch">Iegriezums (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Caurums centrā (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Caurums pa kreisi (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Pilienveida iegriezums</string>
+    <string name="sk_overlay_pick">Pārklājuma attēls…</string>
+    <string name="sk_overlay_remove">Noņemt pārklājumu</string>
+    <string name="sk_overlay_note">PNG ar caurspīdīgiem apgabaliem, izstiepts pāri šī skina sistēmas ekrānam un zīmēts pēc izgriezuma. Tikai zīmējums: sistēma joprojām redz visu ekrānu.</string>
+    <string name="nav_dock">Pietauvot peldošo pogu joslu</string>
+    <string name="vs_sec_emulation">Emulācija</string>
+    <string name="vs_sec_memory">Atmiņa</string>
+    <string name="vs_sec_os_behavior">OS uzvedība</string>
+    <string name="vs_sec_hardware">Aparatūra</string>
+    <string name="vs_sec_os_image">OS attēls</string>
+    <string name="vs_sec_input">Ievade</string>
+    <string name="vs_sec_debug">Atkļūdošana</string>
+    <string name="vs_vpn">VPN lietotnes</string>
+    <string name="vs_vpn_sub">Ļauj sistēmā esošajai VPN lietotnei izveidot savu tuneli. Kamēr tunelis ir aktīvs, TCP, UDP un DNS (IPv4 un IPv6) iet caur to. Izslēgts, kamēr ir ieslēgts HTTP atkļūdotājs. Tiek piemērots nākamajā pilnajā startā.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automātiski</string>
+
+    <string name="setting_btn_export">Eksportēt…</string>
+
+    <string name="setting_btn_import">Importēt…</string>
+
+    <string name="setting_btn_browse">Pārlūkot…</string>
+
+    <string name="setting_btn_reset">Atiestatīt…</string>
+
+    <string name="vm_export_sub">Saglabājiet šo VM kā ‎.aessvm‎ failu, ko varat dublēt vai pārnest uz citu ierīci. Jūs izlemjat, vai iekļaut sistēmu, VM iestatījumus un lietotāja datus.</string>
+
+    <string name="vm_import_settings_sub">Ielādējiet VM iestatījumus no ‎.aessvm‎ faila šajā VM. Šī VM aparatūras programmatūra un dati nemainās.</string>
+
+    <string name="vmf_browse_sub">Pārlūkojiet šī VM failus. Kopējiet tos savā ierīcē, pievienojiet failus no ierīces un veidojiet, pārdēvējiet vai dzēsiet failus un mapes.</string>
+
+    <string name="vm_reset_sub">Neatgriezeniski dzēš viesa lietotnes, kontus, iestatījumus un iekšējos datus (‎/data‎ un ‎/cache‎). Aparatūras programmatūra, VM iestatījumi un koplietotā SD kartes mape paliek. Vispirms izslēdziet VM.</string>
+
+    <string name="vmf_import_host">Importēt failus no ierīces</string>
+
+    <string name="vmf_importing">Notiek failu importēšana…</string>
+
+    <string name="vmf_import_destination">Faili tiek kopēti VM mapē ‎/data/local/tmp‎. Vispirms apturiet visas aktīvās VM.</string>
+
+    <string name="vmf_import_done">Importēti %1$d faili.</string>
+
+    <string name="vs_skin">Ekrāna izskats</string>
+
+    <string name="vs_skin_default">Noklusējuma izskats: %1$s</string>
+
+    <string name="vs_skin_size">Viesa ekrāna noklusējums: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Izskata izšķirtspēja (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Izskata izšķirtspēja (šis izskats nenosaka)</string>
+
+    <string name="th_vm_title">Šī VM izskats</string>
+
+    <string name="th_vm_sub">Atlasiet ierīces izskatu tikai šim VM vai atstājiet noklusējuma. Izskats iestata viesa ekrānu attēlotā telefona vai planšetdatora izšķirtspējai.</string>
+
+    <string name="th_vm_default">Noklusējuma izskats</string>
+
+    <string name="th_vm_default_sub">Tagad: %1$s (izvēlēts lietotnes iestatījumos)</string>
+
+    <string name="th_default_hint">Šis ir katras VM noklusējuma izskats; VM savos iestatījumos var valkāt savu izskatu. Katrs izskats norāda attēlotās īstās ierīces viesa ekrāna izmēru.</string>
+
+    <string name="vi_mouse">Pelе</string>
+
+    <string name="vi_mouse_sub">Emulēts skārienpanelis aizstāj skārienekrānu: ekrāns kļūst par peles paklājiņu. Stājas spēkā nākamajā pilnajā palaišanā.</string>
+
+    <string name="vi_keyboard_sub">Emulēta aparatūras tastatūra un tastatūras poga (vai taustiņi, ko zīmē izskats). Skāriens un pele paliek kā ir. Stājas spēkā nākamajā pilnajā palaišanā.</string>
+
+    <string name="sk_key_mode">Mainīt attēlojuma režīmu</string>
+
+    <string name="sk_key_mode_short">Režīms</string>
+
+    <string name="sk_key_spen">S-Pen slēdzis</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen sānupoga</string>
+
+    <string name="sk_key_spen_button_short">Pildspalvas poga</string>
+
+    <string name="sk_keys_keyboard">Tastatūras taustiņi</string>
+
+    <string name="sk_keys_keypad">Ciparu tastatūras taustiņi</string>
+
+    <string name="sk_keys_gamepad">Spēļu pults taustiņi (Xperia Play)</string>
+
+    <string name="sk_keys_back">Atpakaļ</string>
+
+    <string name="sk_mode_n">Režīms %1$d</string>
+
+    <string name="sk_mode_add">Pievienot otru attēlojuma režīmu</string>
+
+    <string name="sk_mode_remove">Noņemt otru attēlojuma režīmu</string>
+
+    <string name="sk_pad_sub">Izvēlieties taustiņu, tad velciet dzelteno rāmi uz to attēlā. Tas strādā, kamēr šī ievades metode ir ieslēgta ierīces iestatījumos; tās peldošais logs neatveras.</string>
+
+    <string name="sk_help">Palīdzība</string>
+
+    <string name="sk_help_next">Tālāk</string>
+
+    <string name="sk_help_done">Pabeigts</string>
+
+    <string name="sk_help_skip">Izlaist</string>
+
+    <string name="sk_help_page">%1$d no %2$d</string>
+
+    <string name="sk_help_1_t">1. Pievienojiet tālruņa attēlu</string>
+
+    <string name="sk_help_2_t">2. Pielāgojiet ekrānu</string>
+
+    <string name="sk_help_3_t">3. Izšķirtspēja un blīvums</string>
+
+    <string name="sk_help_4_t">4. Taustiņi attēlā</string>
+
+    <string name="sk_help_5_t">5. LED, izgriezums un stils</string>
+
+    <string name="sk_help_6_t">6. Otrais attēlojuma režīms (neobligāts)</string>
+
+    <string name="sk_help_1">Pieskariet "Pievienot jaunu PNG" (apakšējā labajā stūrī) un atlasiet tālruņa attēlu. Vislabāk der PNG ar caurspīdīgu ekrānu. Lietotne pati mēģina atrast ekrānu.</string>
+
+    <string name="sk_help_2">Zilā zona ir vieta, kur tiek rādīts viesa ekrāns. Velciet to, lai pārvietotu, velciet balto stūra punktu, lai mainītu izmēru. ⋮ izvēlnē "Atrast ekrānu automātiski" mēģina vēlreiz.</string>
+
+    <string name="sk_help_3">Pieskariet "Izvēlēties izšķirtspēju" (apakšējā kreisajā stūrī) un iestatiet attēlā esošā tālruņa ekrāna izmēru un dpi. Zilā zona saglabā šo formu, mainot izmēru. Atstājiet dpi tukšu automātiskai vērtībai.</string>
+
+    <string name="fb_title_save">Saglabāt mapē</string>
+
+    <string name="fb_file_name">Faila nosaukums</string>
+
+    <string name="fb_replace_title">Aizstāt failu?</string>
+
+    <string name="fb_replace_text">%1$s jau ir šajā mapē. Aizstāt?</string>
+
+    <string name="fb_replace">Aizstāt</string>
+
+    <string name="fb_not_writable">Šajā mapē nevar ierakstīt. Atlasiet citu.</string>
+
+    <string name="fb_search_truncated">Rādīti pirmie %1$d atbilstības. Ierakstiet vairāk no nosaukuma, lai sašaurinātu meklēšanu.</string>
+
+    <string name="m_install_app">Instalēt lietotni no tālruņa…</string>
+
+    <string name="m_install_app_sub">Kopējiet šajā tālrunī jau instalētas lietotnes APK sistēmā un instalējiet to.</string>
+
+    <string name="m_install_app_title">Atlasiet lietotni no šī tālruņa</string>
+
+    <string name="m_install_app_search">Meklēt lietotnes</string>
+
+    <string name="m_install_app_empty">Lietotnes nav atrastas</string>
+
+    <string name="m_install_app_done">%1$s instalēta</string>
+
+    <string name="m_install_app_start">Notiek %1$s instalēšana…</string>
+
+    <string name="m_install_app_no_apk">Šīs lietotnes APK nevar nolasīt</string>
+
+    <string name="m_install_obb">Notiek spēles datu kopēšana…</string>
+
+    <string name="m_install_bundle_empty">Šajā failā nav instalējama APK</string>
+
+    <string name="m_install_bundle_needs_api21">Šis fails ir sadalīts vairākos APK un prasa Android 5.0 vai jaunāku</string>
+
+    <string name="m_install_abi_hint">Lietotnes vietējās bibliotēkas (%1$s) neatbilst šai sistēmai, tāpēc tā var nepalaiſt.</string>
+
+    <string name="catalog_search">Meklēt ROM</string>
+
+    <string name="catalog_search_hint">Nosaukums, versija, autors, apraksts</string>
+
+    <string name="catalog_search_close">Aizvērt meklēšanu</string>
+
+    <string name="catalog_search_clear">Notīrīt meklēšanu</string>
+
+    <string name="catalog_search_empty">Neviens ROM neatbilst meklēšanai.</string>
+
+    <string name="vmf_add_from_device">Pievienot failu no ierīces</string>
+
+    <string name="vmf_replace_from_device">Aizstāt no ierīces</string>
+
+    <string name="vmf_replace_confirm_title">Aizstāt failu?</string>
+
+    <string name="vmf_replace_confirm">Aizstāt VM esošo «%1$s» ar «%2$s» no ierīces? Vecs saturs tiks zaudēts.</string>
+
+    <string name="vmf_result_added">Pievienots: %1$d. Aizņemts nosaukums ieguva numuru.</string>
+
+    <string name="vmf_result_replaced">Aizstāts: «%1$s».</string>
+
+    <string name="vmf_working_add">Pievieno…</string>
+
+    <string name="vmf_working_replace">Aizstāj…</string>
+
+    <string name="sk_help_6">⋮ izvēlnē "Pievienot otru attēlojuma režīmu" piešķir izskatam citu ārieni, piemēram, izbīdītu tastatūru vai atvērtu salokāmu ierīci. Pārslēdzieties starp 1. un 2. režīmu ar čipiem, lai rediģētu katru, un pievienojiet katram taustiņu "Mainīt attēlojuma režīmu", lai VM varētu pārslēgties. Beigās pieskarieties Saglabāt. Šī palīdzība vienmēr ir aiz ? augšā.</string>
+
+    <string name="vmf_replace_not_file">Aizstāt var tikai parastu failu.</string>
+
+    <string name="vi_xperia_play_sub">Reģistrē Xperia Play slīdņa slēdzi viesī un pievieno navigācijas joslā pogu, kas izbīda un ievilk ciparu tastatūru. Kamēr tā ir izbīdīta, peldošā spēļu pults sūta savus taustiņus viesim un aparatūras programmatūra redz slīdni atvērtu (slēdzene tiek apieta). Analogās skārienpaneles netiek emulētas. Tikai R800; nepieciešama pilna VM pārstartēšana.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d rezultāts</item>
+        <item quantity="other">%d rezultāti</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ izvēlnē atlasiet "Pievienot aparatūras taustiņu": Back, Home, tastatūru, ciparu tastatūru, spēļu pulti vai S-Pen slēdzi. Zem ekrāna parādās dzeltena kaste: velciet to uz pogu attēlā un mainiet izmēru. Pieskaroties šai vietai VM, taustiņš tiek nospiests, un tā peldošais logs netiek rādīts. Pieskarieties kastei, lai to atlasītu, tad "Noņemt atlasīto taustiņu".</string>
+
+    <string name="sk_help_5">Velciet sarkano LED punktu uz vietu, kur atrodas tālruņa paziņojumu gaismiņa. Slīdņu ikona (apakšējā labajā stūrī) atver krāsas, ekrāna stūrus, kameras izgriezumu un pārklājuma attēlu.</string>
+
+    <string name="vi_xperia_play">Xperia Play slīdnis un spēļu pults</string>
+
+    <string name="vi_xperia_play_toggle">Izbīdīt Xperia Play spēļu pulti</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan renderētājs</string>
+    <string name="vs_vulkan_sub">Dod 64 bitu Android 7.0+ viesiem Vulkan 1.0 draiveri, kas darbojas tālruņa GPU. Eksperimentāli: vēl nav pārbaudīts īstā tālrunī. Stājas spēkā nākamajā startēšanas reizē.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Līdz 32 UTF-16 vienībām vai 96 UTF-8 baitiem dažiem Unicode nosaukumiem</string>
+    <string name="m_sms_sender_hint">Ievadiet tālruņa numuru vai sūtītāja vārdu. Vārdi, kas pārsniedz modema ierobežojumus, nonāk tieši viesa iesūtnē.</string>
+    <string name="m_sms_inbox_saved">SMS pievienota viesa iesūtnei</string>
 </resources>

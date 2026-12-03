@@ -21,8 +21,14 @@ import java.util.concurrent.ConcurrentHashMap
  * certificate is written into the firmware's trust store ([GuestTrust]) when the VM starts. Every host name gets a
  * leaf certificate signed on the fly; all leaves share one RSA key (signing is cheap, generating a key on a phone is not).
  *
- * Certificates are built by hand (DER) so that nothing but the JDK/Android runtime is needed. Validity runs from 1970 to
- * 2049 (the last year a UTCTime can hold, which every old X.509 parser reads): a guest's clock is often wrong.
+ * Certificates are built by hand (DER) so that nothing but the JDK/Android runtime is needed. The CA's validity runs from
+ * 1970 to 2049 (the last year a UTCTime can hold, which every old X.509 parser reads): a guest's clock is often wrong.
+ *
+ * Leaf certificates come in two kinds. Chrome, Cronet and WebView refuse any leaf valid for more than 398 days
+ * (net::ERR_CERT_VALIDITY_TOO_LONG), and on Android that rule also applies to a CA installed in the system store, so
+ * a leaf for a modern TLS client ([leaf] with legacy = false) is short: it starts 30 days before the host's now and
+ * lasts 397 days. A leaf for a client that can only speak TLS 1.0/1.1 (served by [LegacyTlsServer], very old
+ * firmware whose clock is often wrong and whose verifier has no such rule) keeps the wide 1970 to 2049 window.
  */
 class CertAuthority private constructor(
     val caKey: PrivateKey,
@@ -33,6 +39,8 @@ class CertAuthority private constructor(
     class Leaf(val chain: Array<X509Certificate>, val key: PrivateKey)
 
     private val cache = ConcurrentHashMap<String, Leaf>()
+    private val legacyCache = ConcurrentHashMap<String, Leaf>()
+    private val mintedAt = ConcurrentHashMap<String, Long>()
 
     val caDer: ByteArray get() = caCert.encoded
     val caPem: String get() = pem(caDer)
@@ -40,16 +48,26 @@ class CertAuthority private constructor(
     /** OpenSSL's old-style subject hash (what the file names of /system/etc/security/cacerts are made of): "<hash>.0" */
     val trustFileName: String get() = subjectHashOld(caCert) + ".0"
 
-    fun leaf(host: String): Leaf {
+    /**
+     * @param legacy true for a TLS 1.0/1.1-only client: the wide validity window. false (the default): the window browsers
+     * accept (at most 398 days), renewed here once it is 300 days old so a VM left running for a year keeps working.
+     */
+    fun leaf(host: String, legacy: Boolean = false): Leaf {
         val key = host.lowercase()
-        cache[key]?.let { return it }
-        if (cache.size > 512) cache.clear()
-        val l = Leaf(arrayOf(mint(key), caCert), leafKeys.private)
-        cache[key] = l
+        val map = if (legacy) legacyCache else cache
+        map[key]?.let { l ->
+            if (legacy) return l
+            val t = mintedAt[key]
+            if (t != null && System.currentTimeMillis() - t < RENEW_AFTER_MS) return l
+        }
+        if (map.size > 512) map.clear()
+        val l = Leaf(arrayOf(mint(key, legacy), caCert), leafKeys.private)
+        map[key] = l
+        if (!legacy) mintedAt[key] = System.currentTimeMillis()
         return l
     }
 
-    private fun mint(host: String): X509Certificate {
+    private fun mint(host: String, legacy: Boolean): X509Certificate {
         val isIp = isIpLiteral(host)
         val cn = if (host.length <= 64) host else host.takeLast(64).trimStart('.')
         val subject = Der.name(cn)
@@ -62,11 +80,31 @@ class CertAuthority private constructor(
             Der.ext("2.5.29.14", false, Der.octets(sha1(leafKeys.public.encoded))),      // subjectKeyIdentifier
             Der.ext("2.5.29.35", false, Der.seq(Der.ctx(0, false, sha1(caCert.publicKey.encoded)))),   // authorityKeyIdentifier
         )
-        return build(subject, caCert.subjectX500Principal.encoded, leafKeys.public.encoded, exts, caKey, sigAlg)
+        val validity = if (legacy) WIDE_VALIDITY else browserValidity()
+        return build(subject, caCert.subjectX500Principal.encoded, leafKeys.public.encoded, exts, caKey, sigAlg, validity)
     }
 
     companion object {
         const val CA_COMMON_NAME = "AEmulator HTTP Debugger CA"
+
+        private const val DAY_MS = 24L * 60 * 60 * 1000
+        private const val RENEW_AFTER_MS = 300 * DAY_MS
+
+        /** CA certificates and legacy leaves: 1970 to 2049, as UTCTime */
+        private val WIDE_VALIDITY = Der.seq(Der.utcTime("700101000000Z"), Der.utcTime("491231235959Z"))
+
+        /**
+         * The window for a leaf that Chrome has to accept: 30 days of slack for a guest clock that runs behind the host's,
+         * then 397 days (the limit is 398). Encoded as UTCTime, which holds the years up to 2049.
+         */
+        private fun browserValidity(): ByteArray {
+            val fmt = java.text.SimpleDateFormat("yyMMddHHmmss'Z'", java.util.Locale.US).apply {
+                timeZone = java.util.TimeZone.getTimeZone("UTC")
+            }
+            val from = System.currentTimeMillis() - 30 * DAY_MS
+            val to = from + 397 * DAY_MS
+            return Der.seq(Der.utcTime(fmt.format(java.util.Date(from))), Der.utcTime(fmt.format(java.util.Date(to))))
+        }
 
         fun loadOrCreate(dir: File, sigAlg: String = "SHA256withRSA"): CertAuthority {
             dir.mkdirs()
@@ -91,7 +129,7 @@ class CertAuthority private constructor(
                 Der.ext("2.5.29.15", true, Der.bitString(byteArrayOf(0x06), 1)),            // keyCertSign, cRLSign
                 Der.ext("2.5.29.14", false, Der.octets(sha1(spki))),
             )
-            val cert = build(name, name, spki, exts, caPair.private, sigAlg)
+            val cert = build(name, name, spki, exts, caPair.private, sigAlg, WIDE_VALIDITY)
             // key files first, the certificate last: the certificate's presence marks a complete set
             File(dir, "ca.key.tmp").writeBytes(caPair.private.encoded); File(dir, "ca.key.tmp").renameTo(kf)
             File(dir, "leaf.key.tmp").writeBytes(leafPair.private.encoded); File(dir, "leaf.key.tmp").renameTo(lf)
@@ -117,7 +155,7 @@ class CertAuthority private constructor(
 
         private fun ipBytes(h: String): ByteArray = java.net.InetAddress.getByName(h).address
 
-                private fun build(subject: ByteArray, issuer: ByteArray, spki: ByteArray, exts: ByteArray, signer: PrivateKey, alg: String): X509Certificate {
+        private fun build(subject: ByteArray, issuer: ByteArray, spki: ByteArray, exts: ByteArray, signer: PrivateKey, alg: String, validity: ByteArray): X509Certificate {
             val sigOid = if (alg.startsWith("SHA1")) "1.2.840.113549.1.1.5" else "1.2.840.113549.1.1.11"
             val sigAlgId = Der.seq(Der.oid(sigOid), Der.nul())
             val serial = BigInteger(127, SecureRandom()).add(BigInteger.ONE)
@@ -126,7 +164,7 @@ class CertAuthority private constructor(
                 Der.integer(serial),
                 sigAlgId,
                 issuer,
-                Der.seq(Der.utcTime("700101000000Z"), Der.utcTime("491231235959Z")),
+                validity,
                 subject,
                 spki,
                 Der.ctx(3, true, exts),

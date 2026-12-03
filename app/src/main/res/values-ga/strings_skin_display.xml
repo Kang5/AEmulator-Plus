@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Cruth an scáileáin</string>
+    <string name="sk_round">Taispeáint chruinn</string>
+    <string name="sk_round_sub">Taispeántar an t-aoi trí chiorcal (faire). Fanann coirnéil limistéar an scáileáin mar phictiúr an chraiceann, agus ní shroicheann teagmhálacha ansin an t-aoi. Déantar scáileán an aoi ina chearnóg.</string>
+    <string name="sk_rotation">Rothlaigh an taispeáint</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Tarraingíonn sé taispeáint an aoi rothlaithe deiseal laistigh de limistéar an scáileáin, cosúil le scáileán suite ar a thaobh sa ghuthán. Leanann an teagmháil é. Ní rothlaítear ach an pictiúr: fanann an ROM, a threoshuíomh agus a réiteach mar atá, agus coinníonn gabhálacha scáileáin treoshuíomh féin an aoi. Taispeánann an tsaighead san eagarthóir cá bhfuil barr scáileán an aoi ag díriú.</string>
+    <string name="sk_soft">Cnaipí bogearraí</string>
+    <string name="sk_soft_sub">Baintear cnaipí Ar ais, Baile agus Roghchlár féin na haipe den chraiceann seo agus ní chuirtear aon rud leis an bpictiúr. Cuirtear an barra nascleanúna ar an scáileán ar siúl go huathoibríoch aon uair a thaispeántar an craiceann seo, is cuma cén socrú barra nascleanúna atá ag an VM.</string>
+</resources>

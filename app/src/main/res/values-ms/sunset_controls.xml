@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad kiri</string>
     <string name="nav_right">D-pad kanan</string>
     <string name="nav_center">D-pad tengah</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Bebola jejak</string>
     <string name="nav_trackball_sub">Leret bulatan di atas bar navigasi untuk menggolek; ketik untuk memilih.</string>
     <string name="nav_dpad_mode">Mod kekunci anak panah</string>

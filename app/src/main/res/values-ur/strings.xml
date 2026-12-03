@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">GPU برج کی آخری 16,000 کالز کو GL خرابی اور ہر ڈرائنگ کی حالت کے ساتھ میموری میں رکھتا ہے اور انہیں لاگ ایکسپورٹ میں gl-trace.txt کے طور پر شامل کرتا ہے۔ ڈرائنگ کو تھوڑا سست کرتا ہے، اس لیے عام طور پر بند رکھیں۔ وہ اسکرین کھولیں جو غلط بنتی ہے، پھر لاگز ایکسپورٹ کریں۔ اگلی اسٹارٹ پر لاگو ہوگا۔</string>
     <string name="vs_folder_share">فولڈر شیئرنگ</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">اضافی بوٹ خصوصیات</string>
+    <string name="vs_boot_props_sub">فی سطر ایک key=value، بوٹ پر سسٹم کو دیا جاتا ہے جیسے فون کا bootloader کرتا ہے (MIUI ان سے نام، علاقہ، وال پیپر اور پہلے سے نصب ایپس منتخب کرتا ہے)۔ اصل فون سے getprop کے ذریعے کاپی کریں، مثلاً ro.boot.hwc، ro.boot.hwversion اور ro.boot.product.hardware.sku۔ اگلی بوٹ پر لاگو ہوگا۔</string>
+    <string name="vs_wifi_network_n">نیٹ ورک %1$d</string>
+    <string name="vs_wifi_extra_dup">یہ نام پہلے ہی کسی دوسرے نیٹ ورک کے زیرِ استعمال ہے</string>
+    <string name="vs_wifi_extra_remove">ہٹائیں</string>
+    <string name="vs_wifi_count">نیٹ ورکس کی تعداد</string>
+    <string name="vs_wifi_count_sub">+ آخر میں نیٹ ورک شامل کرتا ہے، − آخری کو ہٹاتا ہے</string>
+    <string name="vs_wifi_security">سیکیورٹی</string>
+    <string name="vs_wifi_sec_none">کوئی نہیں (کھلا)</string>
+    <string name="vs_wifi_secure_sub">8–63 حروف</string>
+    <string name="vs_wifi_password_need">8–63 حروف استعمال کریں</string>
+    <string name="vs_wifi_auto">خودکار طور پر منسلک ہوں</string>
+    <string name="vs_wifi_auto_sub">بوٹ پر پہلے نیٹ ورک سے جڑتا ہے۔ بند: VM اپنی سیٹنگز میں کسی نیٹ ورک سے جڑنے تک Wi-Fi کے بغیر (انٹرنیٹ کے بغیر) شروع ہوتا ہے۔ نیٹ ورکس کی تبدیلیاں VM چلنے کے دوران لاگو ہوتی ہیں۔</string>
+    <string name="vs_wifi_speed">رفتار کی حد</string>
+    <string name="vs_wifi_speed_hint">مثلاً 50</string>
+    <string name="vs_wifi_speed_none">کوئی حد نہیں</string>
+    <string name="vs_wifi_speed_set">لنک رفتار %1$s</string>
+    <string name="vs_wifi_speed_error">ایک عدد لکھیں (2000 Gbps تک)</string>
+    <string name="vs_ota_needs_base">یہ A/B اپڈیٹ ہے (payload.bin)۔ پرانی %1$s امیج دوبارہ بنانے کے لیے ایپ کو وہ مکمل فرم ویئر درکار ہے جس سے یہ VM درآمد ہوا تھا (اس کی OTA zip یا payload.bin)۔ اسے صرف پڑھا جاتا ہے اور اپڈیٹ کے دوران خالی جگہ درکار ہوتی ہے۔</string>
+    <string name="vs_ota_pick_base">بنیادی فرم ویئر منتخب کریں…</string>
+    <string name="vs_ota_base_chosen">بنیادی فرم ویئر منتخب ہو گیا (تبدیل کرنے کے لیے ٹیپ کریں)</string>
+    <string name="vs_wifi_band">فریکوئنسی بینڈ</string>
+    <string name="vs_wifi_standard">Wi-Fi معیار</string>
+    <string name="ota_auto_title">سسٹم اپ ڈیٹ</string>
+    <string name="ota_auto_preparing">اپڈیٹ پیکج کی جانچ ہو رہی ہے…</string>
+    <string name="ota_auto_working">اپڈیٹ انسٹال ہو رہا ہے… %1$s</string>
+    <string name="ota_auto_failed_title">اپڈیٹ انسٹال نہیں ہو سکا</string>
+    <string name="ota_auto_failed">%1$s\n\nسسٹم ویسے ہی رہا۔</string>
+    <string name="ota_auto_boot">سسٹم شروع کریں</string>
+    <string name="ota_auto_recovery">ریکوری کھولیں</string>
+    <string name="th_brand_other">دیگر برانڈز</string>
+    <string name="sk_dpi">کثافت (dpi)</string>
+    <string name="sk_dpi_sub">خالی = خودکار: وہ اصل فون جس کے نام پر یہ اسکن ہے، ورنہ سائز سے اندازہ۔</string>
+    <string name="sk_dpi_auto">خالی = خودکار (اس سائز کے لیے %1$d dpi)۔</string>
+    <string name="sk_cutout">کیمرہ کٹ آؤٹ</string>
+    <string name="sk_cutout_none">کوئی نہیں</string>
+    <string name="sk_cutout_notch">نوچ (iPhone X)</string>
+    <string name="sk_cutout_punch_center">درمیان میں سوراخ (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">بائیں طرف سوراخ (Galaxy S10)</string>
+    <string name="sk_cutout_drop">ڈراپ نوچ</string>
+    <string name="sk_overlay_pick">اوورلے تصویر…</string>
+    <string name="sk_overlay_remove">اوورلے ہٹائیں</string>
+    <string name="sk_overlay_note">شفاف حصوں والی PNG، اس اسکن کی سسٹم اسکرین پر پھیلائی جاتی ہے اور کٹ آؤٹ کے بعد بنائی جاتی ہے۔ صرف ایک تصویر: سسٹم اب بھی پوری اسکرین دیکھتا ہے۔</string>
+    <string name="nav_dock">تیرتا بٹن بار ڈاک کریں</string>
+    <string name="vs_sec_emulation">ایمولیشن</string>
+    <string name="vs_sec_memory">میموری</string>
+    <string name="vs_sec_os_behavior">OS کا برتاؤ</string>
+    <string name="vs_sec_hardware">ہارڈ ویئر</string>
+    <string name="vs_sec_os_image">OS امیج</string>
+    <string name="vs_sec_input">ان پٹ</string>
+    <string name="vs_sec_debug">ڈیبگ</string>
+    <string name="vs_vpn">VPN ایپس</string>
+    <string name="vs_vpn_sub">سسٹم کے اندر VPN ایپ کو اپنی ٹنل بنانے دیتا ہے۔ ٹنل چلنے کے دوران TCP، UDP اور DNS (IPv4 اور IPv6) اس سے گزرتے ہیں۔ HTTP ڈیبگر آن ہونے پر بند۔ اگلی مکمل اسٹارٹ پر لاگو ہوگا۔</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">خودکار</string>
+
+    <string name="setting_btn_export">برآمد کریں…</string>
+
+    <string name="setting_btn_import">درآمد کریں…</string>
+
+    <string name="setting_btn_browse">براؤز کریں…</string>
+
+    <string name="setting_btn_reset">ری سیٹ کریں…</string>
+
+    <string name="vm_export_sub">اس VM کو ‎.aessvm‎ فائل کے طور پر محفوظ کریں جسے آپ بیک اپ کر سکتے ہیں یا دوسرے ڈیوائس پر لے جا سکتے ہیں۔ سسٹم، VM سیٹنگز اور صارف ڈیٹا شامل کرنا ہے یا نہیں، یہ آپ طے کریں۔</string>
+
+    <string name="vm_import_settings_sub">اس VM میں ‎.aessvm‎ فائل سے VM سیٹنگز لوڈ کریں۔ اس VM کا فرم ویئر اور ڈیٹا تبدیل نہیں ہوتا۔</string>
+
+    <string name="vmf_browse_sub">اس VM کے اندر موجود فائلیں دیکھیں۔ انہیں اپنے ڈیوائس پر کاپی کریں، ڈیوائس سے فائلیں شامل کریں، اور فائلیں و فولڈر بنائیں، نام بدلیں یا حذف کریں۔</string>
+
+    <string name="vm_reset_sub">مہمان ایپس، اکاؤنٹس، سیٹنگز اور اندرونی ڈیٹا (‎/data‎ اور ‎/cache‎) مستقل طور پر حذف کرتا ہے۔ فرم ویئر، VM سیٹنگز اور مشترکہ SD کارڈ فولڈر برقرار رہتے ہیں۔ پہلے VM بند کریں۔</string>
+
+    <string name="vmf_import_host">ڈیوائس سے فائلیں درآمد کریں</string>
+
+    <string name="vmf_importing">فائلیں درآمد ہو رہی ہیں…</string>
+
+    <string name="vmf_import_destination">فائلیں ‎/data/local/tmp‎ پر VM میں کاپی ہوتی ہیں۔ پہلے تمام چل رہے VM بند کریں۔</string>
+
+    <string name="vmf_import_done">%1$d فائلیں درآمد ہوئیں۔</string>
+
+    <string name="vs_skin">اسکرین اسکن</string>
+
+    <string name="vs_skin_default">ڈیفالٹ اسکن: %1$s</string>
+
+    <string name="vs_skin_size">ڈیفالٹ مہمان اسکرین: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">اسکن کی ریزولوشن (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">اسکن کی ریزولوشن (یہ اسکن کوئی نہیں بتاتا)</string>
+
+    <string name="th_vm_title">اس VM کے لیے اسکن</string>
+
+    <string name="th_vm_sub">صرف اس VM کے لیے ڈیوائس اسکن منتخب کریں یا ڈیفالٹ اسکن رکھیں۔ اسکن مہمان اسکرین کو اس موبائل یا ٹیبلٹ کی ریزولوشن پر سیٹ کرتا ہے جو دکھایا جا رہا ہے۔</string>
+
+    <string name="th_vm_default">ڈیفالٹ اسکن</string>
+
+    <string name="th_vm_default_sub">ابھی: %1$s (ایپ سیٹنگز میں منتخب)</string>
+
+    <string name="th_default_hint">یہ ہر VM کا ڈیفالٹ اسکن ہے؛ کوئی VM اپنی سیٹنگز میں اپنا اسکن پہن سکتا ہے۔ ہر اسکن اُس حقیقی ڈیوائس کے مہمان اسکرین کا سائز بتاتا ہے جو وہ دکھاتا ہے۔</string>
+
+    <string name="vi_mouse">ماؤس</string>
+
+    <string name="vi_mouse_sub">نقالی شدہ ٹچ پیڈ ٹچ اسکرین کی جگہ لیتا ہے: اسکرین ماؤس پیڈ بن جاتی ہے۔ اگلے مکمل بوٹ پر لاگو ہوگا۔</string>
+
+    <string name="vi_keyboard_sub">نقالی شدہ ہارڈویئر کی بورڈ اور کی بورڈ بٹن (یا وہ کلیدیں جو اسکن بناتا ہے)۔ ٹچ اور ماؤس ویسے ہی رہتے ہیں۔ اگلے مکمل بوٹ پر لاگو ہوگا۔</string>
+
+    <string name="sk_key_mode">ڈسپلے موڈ بدلیں</string>
+
+    <string name="sk_key_mode_short">موڈ</string>
+
+    <string name="sk_key_spen">S-Pen سوئچ</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen سائیڈ بٹن</string>
+
+    <string name="sk_key_spen_button_short">قلم بٹن</string>
+
+    <string name="sk_keys_keyboard">کی بورڈ کی کلیدیں</string>
+
+    <string name="sk_keys_keypad">نمبر پیڈ کی کلیدیں</string>
+
+    <string name="sk_keys_gamepad">گیم پیڈ کی کلیدیں (Xperia Play)</string>
+
+    <string name="sk_keys_back">واپس</string>
+
+    <string name="sk_mode_n">موڈ %1$d</string>
+
+    <string name="sk_mode_add">دوسرا ڈسپلے موڈ شامل کریں</string>
+
+    <string name="sk_mode_remove">دوسرا ڈسپلے موڈ ہٹائیں</string>
+
+    <string name="sk_pad_sub">ایک کلید منتخب کریں، پھر تصویر میں پیلا باکس اس پر کھینچیں۔ یہ تب کام کرتا ہے جب وہ ان پٹ طریقہ مشین کی سیٹنگز میں چالو ہو؛ اس کی فلوٹنگ ونڈو نہیں کھلتی۔</string>
+
+    <string name="sk_help">مدد</string>
+
+    <string name="sk_help_next">اگلا</string>
+
+    <string name="sk_help_done">مکمل</string>
+
+    <string name="sk_help_skip">چھوڑیں</string>
+
+    <string name="sk_help_page">%2$d میں سے %1$d</string>
+
+    <string name="sk_help_1_t">1. فون کی تصویر شامل کریں</string>
+
+    <string name="sk_help_2_t">2. اسکرین فٹ کریں</string>
+
+    <string name="sk_help_3_t">3. ریزولوشن اور کثافت</string>
+
+    <string name="sk_help_4_t">4. تصویر پر کلیدیں</string>
+
+    <string name="sk_help_5_t">5. LED، کٹ آؤٹ اور انداز</string>
+
+    <string name="sk_help_6_t">6. دوسرا ڈسپلے موڈ (اختیاری)</string>
+
+    <string name="sk_help_1">"نیا PNG شامل کریں" (نیچے دائیں) دبائیں اور فون کی تصویر منتخب کریں۔ شفاف اسکرین والا PNG بہترین ہے۔ ایپ خود اسکرین تلاش کرنے کی کوشش کرتی ہے۔</string>
+
+    <string name="sk_help_2">نیلے علاقے میں مہمان اسکرین دکھائی جاتی ہے۔ منتقل کرنے کے لیے کھینچیں، سائز بدلنے کے لیے کونے کا سفید نقطہ کھینچیں۔ ⋮ مینو میں "اسکرین خودکار تلاش کریں" دوبارہ کوشش کرتا ہے۔</string>
+
+    <string name="sk_help_3">"ریزولوشن منتخب کریں" (نیچے بائیں) دبائیں اور تصویر کے فون کی اسکرین سائز و dpi سیٹ کریں۔ سائز بدلتے وقت نیلا علاقہ یہی شکل رکھتا ہے۔ خودکار قدر کے لیے dpi خالی چھوڑیں۔</string>
+
+    <string name="fb_title_save">فولڈر میں محفوظ کریں</string>
+
+    <string name="fb_file_name">فائل کا نام</string>
+
+    <string name="fb_replace_title">فائل تبدیل کریں؟</string>
+
+    <string name="fb_replace_text">%1$s اس فولڈر میں پہلے سے موجود ہے۔ تبدیل کریں؟</string>
+
+    <string name="fb_replace">تبدیل کریں</string>
+
+    <string name="fb_not_writable">اس فولڈر میں لکھا نہیں جا سکتا۔ کوئی دوسرا منتخب کریں۔</string>
+
+    <string name="fb_search_truncated">پہلے %1$d مماثلتیں دکھائی جا رہی ہیں۔ تلاش محدود کرنے کے لیے نام کا مزید حصہ لکھیں۔</string>
+
+    <string name="m_install_app">فون سے ایپ انسٹال کریں…</string>
+
+    <string name="m_install_app_sub">اس فون پر پہلے سے انسٹال ایپ کا APK سسٹم میں کاپی کر کے انسٹال کریں۔</string>
+
+    <string name="m_install_app_title">اس فون سے ایپ منتخب کریں</string>
+
+    <string name="m_install_app_search">ایپس تلاش کریں</string>
+
+    <string name="m_install_app_empty">کوئی ایپ نہیں ملی</string>
+
+    <string name="m_install_app_done">%1$s انسٹال ہو گیا</string>
+
+    <string name="m_install_app_start">%1$s انسٹال ہو رہا ہے…</string>
+
+    <string name="m_install_app_no_apk">اس ایپ کا APK پڑھا نہیں جا سکتا</string>
+
+    <string name="m_install_obb">گیم ڈیٹا کاپی ہو رہا ہے…</string>
+
+    <string name="m_install_bundle_empty">اس فائل میں کوئی قابلِ انسٹال APK نہیں ملا</string>
+
+    <string name="m_install_bundle_needs_api21">یہ فائل کئی APK میں تقسیم ہے اور Android 5.0 یا نیا چاہتی ہے</string>
+
+    <string name="m_install_abi_hint">ایپ کی نیٹو لائبریریاں (%1$s) اس سسٹم سے میل نہیں کھاتیں، اس لیے یہ شاید نہ چلے۔</string>
+
+    <string name="catalog_search">ROM تلاش کریں</string>
+
+    <string name="catalog_search_hint">نام، ورژن، مصنف، تفصیل</string>
+
+    <string name="catalog_search_close">تلاش بند کریں</string>
+
+    <string name="catalog_search_clear">تلاش صاف کریں</string>
+
+    <string name="catalog_search_empty">آپ کی تلاش سے کوئی ROM نہیں ملتا۔</string>
+
+    <string name="vmf_add_from_device">ڈیوائس سے فائل شامل کریں</string>
+
+    <string name="vmf_replace_from_device">ڈیوائس سے تبدیل کریں</string>
+
+    <string name="vmf_replace_confirm_title">فائل تبدیل کریں؟</string>
+
+    <string name="vmf_replace_confirm">VM میں «%1$s» کو ڈیوائس کے «%2$s» سے تبدیل کریں؟ پرانا مواد ضائع ہو جائے گا۔</string>
+
+    <string name="vmf_result_added">شامل: %1$d۔ لیے گئے نام کو نمبر مل گیا۔</string>
+
+    <string name="vmf_result_replaced">«%1$s» تبدیل ہو گیا۔</string>
+
+    <string name="vmf_working_add">شامل ہو رہا ہے…</string>
+
+    <string name="vmf_working_replace">تبدیل ہو رہا ہے…</string>
+
+    <string name="sk_help_6">⋮ مینو میں "دوسرا ڈسپلے موڈ شامل کریں" اسکن کو دوسرا روپ دیتا ہے، مثلاً کھینچا ہوا کی بورڈ یا کھلا فولڈ ایبل۔ چپس سے موڈ 1 اور موڈ 2 کے درمیان بدل کر دونوں میں ترمیم کریں، اور ہر ایک میں "ڈسپلے موڈ بدلیں" کلید شامل کریں تاکہ VM بدل سکے۔ مکمل ہونے پر محفوظ کریں دبائیں۔ یہ مدد ہمیشہ اوپر کے ? کے پیچھے رہتی ہے۔</string>
+
+    <string name="vmf_replace_not_file">صرف عام فائل تبدیل کی جا سکتی ہے۔</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play سلائیڈر سوئچ کو مہمان میں رجسٹر کرتا ہے اور نیویگیشن بار میں بٹن شامل کرتا ہے جو کی پیڈ باہر اور اندر کرتا ہے۔ باہر رہنے پر ایک فلوٹنگ گیم پیڈ اپنی کلیدیں مہمان کو بھیجتا ہے اور فرم ویئر سلائیڈر کو کھلا دیکھتا ہے (لاک اسکرین بائی پاس)۔ اینالاگ ٹچ پیڈز نقل نہیں ہوتے۔ صرف R800 کے لیے؛ مکمل VM ری اسٹارٹ درکار ہے۔</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d نتیجہ</item>
+        <item quantity="other">%d نتائج</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ مینو میں "ہارڈویئر کلید شامل کریں" منتخب کریں: Back، Home، کی بورڈ، کی پیڈ، گیم پیڈ یا S-Pen سوئچ۔ اسکرین کے نیچے پیلا باکس آتا ہے: اسے تصویر میں بٹن پر کھینچیں اور سائز بدلیں۔ VM میں اُس جگہ کو چھونے سے کلید دبتی ہے اور اس کی فلوٹنگ ونڈو نظر نہیں آتی۔ منتخب کرنے کے لیے باکس پر ٹیپ کریں، پھر "منتخب کلید ہٹائیں"۔</string>
+
+    <string name="sk_help_5">سرخ LED نقطہ اس جگہ کھینچیں جہاں فون کی نوٹیفکیشن لائٹ ہے۔ سلائیڈر آئیکن (نیچے دائیں) رنگ، اسکرین کے کونے، کیمرہ کٹ آؤٹ اور اوورلے تصویر کھولتا ہے۔</string>
+
+    <string name="vi_xperia_play">Xperia Play سلائیڈر اور گیم پیڈ</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play گیم پیڈ باہر نکالیں</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan رینڈرر</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64 بٹ مہمانوں کو Vulkan 1.0 ڈرائیور دیتا ہے جو فون کے GPU پر چلتا ہے۔ تجرباتی: ابھی تک حقیقی فون پر آزمایا نہیں گیا۔ اگلی شروعات پر نافذ ہوگا۔</string>
+    <string name="vs_wifi_emulated_ssid_sub">زیادہ سے زیادہ 32 UTF-16 اکائیاں، یا بعض Unicode ناموں کے لیے 96 UTF-8 بائٹس</string>
+    <string name="m_sms_sender_hint">فون نمبر یا بھیجنے والے کا نام درج کریں۔ موڈیم کی حدود سے بڑھنے والے نام براہِ راست مہمان کے ان باکس میں چلے جاتے ہیں۔</string>
+    <string name="m_sms_inbox_saved">SMS مہمان کے ان باکس میں شامل کر دیا گیا</string>
 </resources>

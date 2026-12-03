@@ -18,7 +18,9 @@ import java.util.concurrent.CopyOnWriteArrayList
 /** Independent of VM window visibility. Binder calls never run on the UI or boot thread. */
 internal class HostBatteryBridge(private val ctx: Context, private val root: File,
     private val api: Int, defaultEnabled: Boolean, private val ready: () -> Boolean, private val generation: () -> Int,
-    private val run: (String) -> Unit, private val log: (String) -> Unit) {
+    private val run: (String) -> Unit, private val log: (String) -> Unit,
+    /** Added for AEmulator Plus (2026-12-03): the cell's spoofed technology, temperature, voltage, capacity and cycles; null = none. */
+    private val spoof: BatterySpoof? = null) {
     @Volatile var following = defaultEnabled
         private set
     @Volatile var latest: HostBatteryState? = null
@@ -32,7 +34,7 @@ internal class HostBatteryBridge(private val ctx: Context, private val root: Fil
     private val saved = File(root, "data/.aemu-battery")
     /** Android 2.3 - 4.3 re-read the power_supply nodes only on a kernel uevent (4.4+ use healthd, 4.2+ also `dumpsys battery set`). */
     private val uevents = if (api < 19) GuestUevents(root, log) else null
-    private fun notifyGuest(value: HostBatteryState) { uevents?.send(value.uevents()) }
+    private fun notifyGuest(value: HostBatteryState) { uevents?.send(value.uevents(spoof?.tech?.label ?: "Li-ion")) }
     private fun savedState(): HostBatteryState? = runCatching {
         val p = saved.readText().trim().split(' ')
         if (p.size != 3) return null
@@ -64,7 +66,7 @@ internal class HostBatteryBridge(private val ctx: Context, private val root: Fil
         registered = true
         uevents?.start()   // before the guest starts: the shim connects while system_server brings BatteryService up
         val initial = if (following) latest else savedState() ?: HostBatteryState.from(100, 100, 5, 1)
-        initial?.let { runCatching { it.writeSysfs(root); lastWritten = it }.onFailure { log("battery: ${it.message}") } }
+        initial?.let { runCatching { it.writeSysfs(root, spoof); lastWritten = it }.onFailure { log("battery: ${it.message}") } }
         active = true
         worker = HandlerThread("host-battery").also { it.start() }
         handler = Handler(worker!!.looper)
@@ -75,7 +77,7 @@ internal class HostBatteryBridge(private val ctx: Context, private val root: Fil
         if (!active) return
         val changed = lastWritten != value
         val done = runCatching {
-            if (changed) { value.writeSysfs(root); lastWritten = value; notifyGuest(value) }
+            if (changed) { value.writeSysfs(root, spoof); lastWritten = value; notifyGuest(value) }
             // Gingerbread/ICS lack the dumpsys override; retain their sysfs path.
             // Reapply after changes/restarts, not five binder calls on every poll.
             val current = generation()
@@ -112,7 +114,7 @@ internal class HostBatteryBridge(private val ctx: Context, private val root: Fil
         handler?.post {
             if (active) {
                 runCatching {
-                    value.writeSysfs(root); lastWritten = value; saveState(value); notifyGuest(value)
+                    value.writeSysfs(root, spoof); lastWritten = value; saveState(value); notifyGuest(value)
                     if (api >= 17 && ready()) run(value.command(api))
                 }.onFailure { log("battery: ${it.message}") }
                 restartHealth()
@@ -123,7 +125,7 @@ internal class HostBatteryBridge(private val ctx: Context, private val root: Fil
         following = defaultEnabled
         handler?.post {
             if (active && !following) {
-                runCatching { HostBatteryState.from(100, 100, 5, 1)!!.let { it.writeSysfs(root); notifyGuest(it) } }
+                runCatching { HostBatteryState.from(100, 100, 5, 1)!!.let { it.writeSysfs(root, spoof); notifyGuest(it) } }
                 runCatching { saved.delete() }
                 restartHealth()
             }

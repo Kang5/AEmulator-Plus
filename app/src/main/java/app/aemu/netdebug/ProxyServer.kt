@@ -118,10 +118,14 @@ class ProxyServer(private val dbg: NetDebugger, private val qemuNames: Boolean) 
         }
         val e = dbg.log.begin(Kind.TLS)
         e.host = host; e.ip = ipStr ?: ""; e.port = dest.port
-        val leaf = dbg.ca.leaf(host)
+        // a TLS 1.0/1.1-only client gets the wide-validity leaf (its clock is often wrong); everything else gets the
+        // 397-day one that Chrome / Cronet / WebView accept (they refuse net::ERR_CERT_VALIDITY_TOO_LONG otherwise)
+        val oldClient = ch.maxVersion < 0x0303
+        val leaf = dbg.ca.leaf(host, legacy = oldClient)
         val stream: SecureStream = try {
             val legacy = LegacyTlsServer(leaf)
-            if (ch.maxVersion < 0x0303 && legacy.canServe(ch)) legacy.accept(ch, inp, out)
+            if (oldClient && legacy.canServe(ch)) legacy.accept(ch, inp, out)
+            else if (oldClient) EngineStream(Tls.serverEngine(dbg.ca.leaf(host, legacy = true)), inp, out, ch.raw)
             else EngineStream(Tls.serverEngine(leaf), inp, out, ch.raw)
         } catch (ex: Exception) {
             e.outcome = "failed"

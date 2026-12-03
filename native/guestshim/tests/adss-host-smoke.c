@@ -91,6 +91,14 @@ static int test_main(void) {
     n = identity(app, b, sizeof b);
     CHECK(n > 100 && adss_le32(b + 8) == 1 && adss_le32(b + 12) == 8 && !__builtin_memcmp(b + 24 + 4 * adss_le32(b + 20), "", 0));
     CHECK(!__builtin_memcmp(b + 24, "com.exap", 8));
+
+    /* the Java ApiMessageHandler's FIRST call on a channel is callId 0 with the payload but no isReply/returnCode fields: it
+     * must be answered too (08 00 22 28 ... was the real LaunchProxy for com.example.android.home that stalled the Home launch) */
+    unsigned char lp0[] = { 0x08, 0x00, 0x22, 0x0e, 0x08, 0x00, 0x12, 0x0a, 0x0a, 0x08, 'c','o','m','.','e','x','b','p' };
+    CHECK(cmd(pc, lp0, sizeof lp0) && sys3(3, pc, (long)b, sizeof b) == 12);
+    CHECK(b[0] == 0x08 && b[1] == 0x00 && b[2] == 0x10 && b[3] == 0x01 && b[4] == 0x22 && b[5] == 0x06 && b[8] == 0x22 && b[11] == 0x01);
+    int app0 = wait_client(rcs);                        /* ... and it brings up its own app proxy */
+    CHECK(app0 > 2 && app0 != rat && app0 != app);
     return 0;
 }
 void _start(void) {

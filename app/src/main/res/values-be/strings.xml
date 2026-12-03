@@ -590,4 +590,265 @@
     <string name="vs_gl_trace_sub">Трымае ў памяці апошнія 16 000 выклікаў GPU-моста разам з памылкай GL і станам кожнай мальвы і дадае іх у экспарт журнала як gl-trace.txt. Трохі запавольвае маляванне, таму звычайна трымайце выключаным. Адкрыйце экран, які малюецца няправільна, потым экспартуйце журналы. Ужываецца пры наступным запуску.</string>
     <string name="vs_folder_share">Агульны доступ да папкі</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Дадатковыя ўласцівасці загрузкі</string>
+    <string name="vs_boot_props_sub">Адзін key=value у радку, перадаецца сістэме пры загрузцы, як гэта робіць загрузчык тэлефона (MIUI выбірае па іх назву, рэгіён, шпалеры і папярэдне ўсталяваныя праграмы). Капіруйце іх з рэальнага тэлефона праз getprop, напр. ro.boot.hwc, ro.boot.hwversion, ro.boot.product.hardware.sku. Прымяняецца пры наступнай загрузцы.</string>
+    <string name="vs_wifi_network_n">Сетка %1$d</string>
+    <string name="vs_wifi_extra_dup">Гэтая назва ўжо выкарыстоўваецца іншай сеткай</string>
+    <string name="vs_wifi_extra_remove">Выдаліць</string>
+    <string name="vs_wifi_count">Колькасць сетак</string>
+    <string name="vs_wifi_count_sub">+ дадае сетку ў канцы, − выдаляе апошнюю</string>
+    <string name="vs_wifi_security">Бяспека</string>
+    <string name="vs_wifi_sec_none">Няма (адкрытая)</string>
+    <string name="vs_wifi_secure_sub">8–63 сімвалы</string>
+    <string name="vs_wifi_password_need">Ужывайце 8–63 сімвалы</string>
+    <string name="vs_wifi_auto">Падключацца аўтаматычна</string>
+    <string name="vs_wifi_auto_sub">Далучаецца да першай сеткі пры загрузцы. Выключана: ВМ стартуе без Wi-Fi (без інтэрнэту), пакуль вы не далучыцеся да сеткі ў яе наладах. Змены сетак дзейнічаюць, пакуль ВМ працуе.</string>
+    <string name="vs_wifi_speed">Абмежаванне хуткасці</string>
+    <string name="vs_wifi_speed_hint">напр. 50</string>
+    <string name="vs_wifi_speed_none">Без абмежавання</string>
+    <string name="vs_wifi_speed_set">Хуткасць злучэння %1$s</string>
+    <string name="vs_wifi_speed_error">Увядзіце лік (да 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Гэта A/B абнаўленне (payload.bin). Каб перасабраць стары вобраз %1$s, праграме патрэбна поўная прашыўка, з якой была імпартавана гэтая ВМ (яе OTA zip або payload.bin). Яна толькі чытаецца і патрабуе вольнага месца падчас абнаўлення.</string>
+    <string name="vs_ota_pick_base">Выбраць асноўную прашыўку…</string>
+    <string name="vs_ota_base_chosen">Асноўная прашыўка выбрана (націсніце, каб змяніць)</string>
+    <string name="vs_wifi_band">Дыяпазон частот</string>
+    <string name="vs_wifi_standard">Стандарт Wi-Fi</string>
+    <string name="ota_auto_title">Абнаўленне сістэмы</string>
+    <string name="ota_auto_preparing">Праверка пакета абнаўлення…</string>
+    <string name="ota_auto_working">Усталяванне абнаўлення… %1$s</string>
+    <string name="ota_auto_failed_title">Не ўдалося ўсталяваць абнаўленне</string>
+    <string name="ota_auto_failed">%1$s\n\nСістэма засталася як была.</string>
+    <string name="ota_auto_boot">Запусціць сістэму</string>
+    <string name="ota_auto_recovery">Адкрыць recovery</string>
+    <string name="th_brand_other">Іншыя брэнды</string>
+    <string name="sk_dpi">Шчыльнасць (dpi)</string>
+    <string name="sk_dpi_sub">Пуста = аўтаматычна: рэальны тэлефон, чыё імя носіць гэты скін, інакш ацэнка па памеры.</string>
+    <string name="sk_dpi_auto">Пуста = аўтаматычна (%1$d dpi для гэтага памеру).</string>
+    <string name="sk_cutout">Выраз пад камеру</string>
+    <string name="sk_cutout_none">Няма</string>
+    <string name="sk_cutout_notch">Чапка (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Адтуліна па цэнтры (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Адтуліна злева (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Кропля-выраз</string>
+    <string name="sk_overlay_pick">Малюнак накладання…</string>
+    <string name="sk_overlay_remove">Выдаліць накладанне</string>
+    <string name="sk_overlay_note">PNG з празрыстымі абласцямі, расцягнуты над экранам сістэмы гэтага скіна і малюецца пасля выразу. Толькі малюнак: сістэма па-ранейшаму бачыць увесь экран.</string>
+    <string name="nav_dock">Прымацаваць плаваючую панэль кнопак</string>
+    <string name="vs_sec_emulation">Эмуляцыя</string>
+    <string name="vs_sec_memory">Памяць</string>
+    <string name="vs_sec_os_behavior">Паводзіны АС</string>
+    <string name="vs_sec_hardware">Абсталяванне</string>
+    <string name="vs_sec_os_image">Вобраз АС</string>
+    <string name="vs_sec_input">Увод</string>
+    <string name="vs_sec_debug">Адладка</string>
+    <string name="vs_vpn">Праграмы VPN</string>
+    <string name="vs_vpn_sub">Дазваляе праграме VPN унутры сістэмы стварыць свой тунель. Пакуль тунель актыўны, TCP, UDP і DNS (IPv4 і IPv6) ідуць праз яго. Выключана, пакуль уключаны HTTP-адладчык. Прымяняецца пры наступным поўным запуску.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Аўтаматычна</string>
+
+    <string name="setting_btn_export">Экспарт…</string>
+
+    <string name="setting_btn_import">Імпарт…</string>
+
+    <string name="setting_btn_browse">Прагляд…</string>
+
+    <string name="setting_btn_reset">Скід…</string>
+
+    <string name="vm_export_sub">Захаваць гэтую ВМ як файл ‎.aessvm‎, які можна захаваць як рэзервовую копію або перанесці на іншую прыладу. Вы самі вырашаеце, ці ўключаць сістэму, налады ВМ і даныя карыстальніка.</string>
+
+    <string name="vm_import_settings_sub">Загрузіць налады ВМ з файла ‎.aessvm‎ у гэтую ВМ. Прашыўка і даныя гэтай ВМ не змяняюцца.</string>
+
+    <string name="vmf_browse_sub">Прагледзьце файлы ўнутры гэтай ВМ. Капіруйце іх на сваю прыладу, дадавайце файлы з яе, стварайце, пераймяноўвайце або выдаляйце файлы і папкі.</string>
+
+    <string name="vm_reset_sub">Назаўсёды выдаляе праграмы госця, уліковыя запісы, налады і ўнутраныя даныя (‎/data‎ і ‎/cache‎). Прашыўка, налады ВМ і агульная папка SD-карты застаюцца. Спачатку выключыце ВМ.</string>
+
+    <string name="vmf_import_host">Імпарт файлаў з прылады</string>
+
+    <string name="vmf_importing">Імпарт файлаў…</string>
+
+    <string name="vmf_import_destination">Файлы капіруюцца ў ВМ у ‎/data/local/tmp‎. Спачатку спыніце ўсе запушчаныя ВМ.</string>
+
+    <string name="vmf_import_done">Імпартавана файлаў: %1$d.</string>
+
+    <string name="vs_skin">Скін экрана</string>
+
+    <string name="vs_skin_default">Скін па змаўчанні: %1$s</string>
+
+    <string name="vs_skin_size">Экран госця па змаўчанні: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Разроздзь скіна (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Разроздзь скіна (гэты скін не ўказвае)</string>
+
+    <string name="th_vm_title">Скін для гэтай ВМ</string>
+
+    <string name="th_vm_sub">Выберыце скін прылады толькі для гэтай ВМ або пакіньце скін па змаўчанні. Скін задае экран госця пад разроздзь тэлефона ці планшэта, які ён паказвае.</string>
+
+    <string name="th_vm_default">Скін па змаўчанні</string>
+
+    <string name="th_vm_default_sub">Цяпер: %1$s (выбрана ў наладах праграмы)</string>
+
+    <string name="th_default_hint">Гэта скін па змаўчанні для ўсіх ВМ; ВМ можа мець уласны скін у сваіх наладах. Кожны скін паказвае памер экрана госця рэальнай прылады, якую ён уяўляе.</string>
+
+    <string name="vi_mouse">Мыш</string>
+
+    <string name="vi_mouse_sub">Эмуляваная сэнсарная панэль замяняе сэнсарны экран: экран становіцца дыванком для мышы. Дзейнічае пры наступнай поўнай загрузцы.</string>
+
+    <string name="vi_keyboard_sub">Эмуляваная апаратная клавіятура і кнопка клавіятуры (або клавішы, якія малюе скін). Сэнсар і мыш застаюцца як былі. Дзейнічае пры наступнай поўнай загрузцы.</string>
+
+    <string name="sk_key_mode">Пераключыць рэжым экрана</string>
+
+    <string name="sk_key_mode_short">Рэжым</string>
+
+    <string name="sk_key_spen">Перамыкач S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Бакавы ключ S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Кнопка пяра</string>
+
+    <string name="sk_keys_keyboard">Клавішы клавіятуры</string>
+
+    <string name="sk_keys_keypad">Клавішы лічбавай клавіятуры</string>
+
+    <string name="sk_keys_gamepad">Клавішы геймпада (Xperia Play)</string>
+
+    <string name="sk_keys_back">Назад</string>
+
+    <string name="sk_mode_n">Рэжым %1$d</string>
+
+    <string name="sk_mode_add">Дадаць другі рэжым экрана</string>
+
+    <string name="sk_mode_remove">Выдаліць другі рэжым экрана</string>
+
+    <string name="sk_pad_sub">Выберыце клавішу, потым перацягніце жоўты квадрат на яе ў малюнку. Працуе, пакуль у наладах машыны ўключаны гэты спосаб уводу; яго плаваючае акно не адкрываецца.</string>
+
+    <string name="sk_help">Даведка</string>
+
+    <string name="sk_help_next">Далей</string>
+
+    <string name="sk_help_done">Гатова</string>
+
+    <string name="sk_help_skip">Прапусціць</string>
+
+    <string name="sk_help_page">%1$d з %2$d</string>
+
+    <string name="sk_help_1_t">1. Дадайце малюнак тэлефона</string>
+
+    <string name="sk_help_2_t">2. Наладзьце экран</string>
+
+    <string name="sk_help_3_t">3. Разроздзь і шчыльнасць</string>
+
+    <string name="sk_help_4_t">4. Клавішы на малюнку</string>
+
+    <string name="sk_help_5_t">5. LED, выраз і стыль</string>
+
+    <string name="sk_help_6_t">6. Другі рэжым экрана (неабавязкова)</string>
+
+    <string name="sk_help_1">Натисніце "Дадаць новы PNG" (справа знізу) і выберыце малюнак тэлефона. Лепш за ўсё PNG з празрыстым экранам. Праграма сама спрабуе знайсці экран.</string>
+
+    <string name="sk_help_2">Сіняя вобласць — гэта месца, дзе паказваецца экран госця. Перацягвайце яе, каб перамясціць, цягніце белую кропку ў куце, каб змяніць памер. "Знайсці экран аўтаматычна" ў меню ⋮ спрабуе зноў.</string>
+
+    <string name="sk_help_3">Натисніце "Выбраць разроздзь" (злева знізу), каб задаць памер экрана і dpi, якія меў тэлефон на малюнку. Сіняя вобласць захоўвае гэтую форму пры змене памеру. Пакіньце dpi пустым для аўтаматычнага значэння.</string>
+
+    <string name="fb_title_save">Захаваць у папку</string>
+
+    <string name="fb_file_name">Назва файла</string>
+
+    <string name="fb_replace_title">Замяніць файл?</string>
+
+    <string name="fb_replace_text">%1$s ужо ёсць у гэтай папцы. Замяніць?</string>
+
+    <string name="fb_replace">Замяніць</string>
+
+    <string name="fb_not_writable">У гэтую папку нельга запісваць. Выберыце іншую.</string>
+
+    <string name="fb_search_truncated">Паказаны першыя %1$d супадзенняў. Увядзіце больш назвы, каб звузіць пошук.</string>
+
+    <string name="m_install_app">Усталяваць праграму з тэлефона…</string>
+
+    <string name="m_install_app_sub">Скапіруйце APK праграмы, ужо ўсталяванай на гэтым тэлефоне, у сістэму і ўсталюйце яе.</string>
+
+    <string name="m_install_app_title">Выберыце праграму з гэтага тэлефона</string>
+
+    <string name="m_install_app_search">Пошук праграм</string>
+
+    <string name="m_install_app_empty">Праграм не знойдзена</string>
+
+    <string name="m_install_app_done">%1$s усталявана</string>
+
+    <string name="m_install_app_start">Усталяванне %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK гэтай праграмы не чытаецца</string>
+
+    <string name="m_install_obb">Капіраванне даных гульні…</string>
+
+    <string name="m_install_bundle_empty">У гэтым файле няма APK для ўсталявання</string>
+
+    <string name="m_install_bundle_needs_api21">Гэты файл падзелены на некалькі APK і патрабуе Android 5.0 або навей</string>
+
+    <string name="m_install_abi_hint">Убудаваныя бібліятэкі праграмы (%1$s) не адпавядаюць гэтай сістэме, таму яна можа не запусціцца.</string>
+
+    <string name="catalog_search">Пошук ROM</string>
+
+    <string name="catalog_search_hint">Назва, версія, аўтар, апісанне</string>
+
+    <string name="catalog_search_close">Закрыць пошук</string>
+
+    <string name="catalog_search_clear">Ачысціць пошук</string>
+
+    <string name="catalog_search_empty">Няма ROM, якія адпавядаюць пошуку.</string>
+
+    <string name="vmf_add_from_device">Дадаць файл з прылады</string>
+
+    <string name="vmf_replace_from_device">Замяніць з прылады</string>
+
+    <string name="vmf_replace_confirm_title">Замяніць файл?</string>
+
+    <string name="vmf_replace_confirm">Замяніць «%1$s» у ВМ на «%2$s» з прылады? Старое змесціва страціцца.</string>
+
+    <string name="vmf_result_added">Дададзена: %1$d. Занятая назва атрымала нумар.</string>
+
+    <string name="vmf_result_replaced">Заменена: «%1$s».</string>
+
+    <string name="vmf_working_add">Даданне…</string>
+
+    <string name="vmf_working_replace">Замена…</string>
+
+    <string name="sk_help_6">«Дадаць другі рэжым экрана» у меню ⋮ дае скіну іншы выгляд, напрыклад высунутую клавіятуру або раскладзены складны прылада. Пераключайцеся паміж Рэжымам 1 і Рэжымам 2 кнопкамі, каб рэдагаваць кожны, і дадайце кожнаму клавішу «Пераключыць рэжым экрана», каб ВМ магла перамыкаць іх. Напрыканцы націсніце Захаваць. Гэтая даведка заўсёды за ? уверсе.</string>
+
+    <string name="vmf_replace_not_file">Замяніць можна толькі звычайны файл.</string>
+
+    <string name="vi_xperia_play_sub">Рэгіструе перамыкач паўзунка Xperia Play у госці і дадае кнопку ў панэль навігацыі, якая высоўвае і ўсоўвае лічбавую клавіятуру. Пакуль яна высунута, плаваючы геймпад перадае свае клавішы госцю, і прашыўка бачыць паўзунок адкрытым (блакіроўка экрана абыходзіцца). Аналагавыя сэнсарныя панэлі не эмулююцца. Толькі для R800; патрабуе поўнага перазапуску ВМ.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d вынік</item>
+        <item quantity="other">%d вынікаў</item>
+    </plurals>
+
+    <string name="sk_help_4">У меню ⋮ выберыце "Дадаць апаратную клавішу": Back, Home, клавіятуру, лічбавую клавіятуру, геймпад або перамыкач S-Pen. Пад экранам з\'яўляецца жоўты прастакутнік: перацягніце яго на кнопку ў малюнку і змяніце памер. Дотык да гэтага месца ў ВМ націскае клавішу, а яго плаваючае акно не паказваецца. Націсніце на прастакутнік, каб выбраць, затым "Выдаліць выбраную клавішу".</string>
+
+    <string name="sk_help_5">Перацягніце чырвоную кропку LED туды, дзе ў тэлефоне знаходзіцца індыкатар апавяшчэнняў. Значок паўзункоў (справа знізу) адкрывае колеры, куты экрана, выраз камеры і выяву накладання.</string>
+
+    <string name="vi_xperia_play">Паўзунок і геймпад Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Высуньце геймпад Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Рэндэрар Vulkan</string>
+    <string name="vs_vulkan_sub">Дае 64-бітным гасцям Android 7.0+ драйвер Vulkan 1.0, які працуе на GPU тэлефона. Эксперыментальна: яшчэ не правяралася на рэальным тэлефоне. Уступае ў сілу пры наступным запуску.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Да 32 адзінак UTF-16 або 96 байтаў UTF-8 для некаторых імёнаў Unicode</string>
+    <string name="m_sms_sender_hint">Увядзіце нумар тэлефона або імя адпраўніка. Імёны, якія перавышаюць абмежаванні мадэма, трапляюць непасрэдна ва ўваходную скрынку госця.</string>
+    <string name="m_sms_inbox_saved">SMS дададзена ва ўваходную скрынку госця</string>
 </resources>

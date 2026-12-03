@@ -53,7 +53,7 @@ object LegacySimIo {
         else if (p1 !in 0..255 || p2 !in 0..255 || p3 !in 0..255) badArguments
         else when (command) {
             0xc0 -> { // GET_RESPONSE: the 15-byte 2G header IccFileHandler reads for every file
-                if (p1 != 0 || p2 != 0 || p3 != 15) badArguments
+                if (p1 != 0 || p2 != 0 || (p3 != 0 && p3 != 15)) badArguments
                 else Reply(0x90, 0, "0000%04X%04X04000000000102%02X%02X".format(data.size, file, if (record) 1 else 0, if (record) data.size else 0))
             }
             0xb0 -> { // READ_BINARY

@@ -42,7 +42,7 @@ typedef struct ANativeWindow ANativeWindow;
 ANativeWindow *ANativeWindow_fromSurface(JNIEnv *e, jobject s);
 void ANativeWindow_release(ANativeWindow *w);
 EOT
-LIBC="__cxa_finalize __cxa_atexit accept4 access bind calloc clock_gettime close free getsockopt listen malloc memcpy memmove memset pthread_attr_destroy pthread_attr_init pthread_attr_setdetachstate pthread_cond_broadcast pthread_cond_timedwait pthread_create pthread_detach pthread_mutex_lock pthread_mutex_unlock pthread_once pthread_setspecific pthread_getspecific pthread_key_create read realloc send setsockopt shutdown snprintf socket strcat strchr strdup strerror strlen strncmp strncpy strnlen strstr unlink abort"
+LIBC="__cxa_finalize __cxa_atexit accept4 access bind calloc clock_gettime close free getsockopt listen malloc memcpy memmove memset pthread_attr_destroy pthread_attr_init pthread_attr_setdetachstate pthread_cond_broadcast pthread_cond_timedwait pthread_create pthread_detach pthread_mutex_lock pthread_mutex_unlock pthread_once pthread_setspecific pthread_getspecific pthread_key_create read realloc send sendmsg setsockopt shutdown snprintf socket strcat strchr strdup strerror strlen strncmp strncpy strnlen strstr unlink abort"
 { echo "#define S(n) void n(void) {}"; for s in $LIBC; do echo "S($s)"; done; echo 'int *__errno(void) { return 0; }'; } > "$W/libc.c"
 { printf 'LIBC { global:'; for s in $LIBC; do printf ' %s;' "$s"; done; echo ' __errno; };'; } > "$W/libc.map"
 echo 'extern int *__errno(void); int *__errno_location(void) { return __errno(); }' > "$W/errno.c"

@@ -17,6 +17,8 @@
     <string name="nav_left">Steuerkreuz links</string>
     <string name="nav_right">Steuerkreuz rechts</string>
     <string name="nav_center">Steuerkreuz Mitte</string>
+    <string name="nav_call">Anrufen</string>
+    <string name="nav_end_call">Auflegen</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Wische auf dem Kreis über der Navigationsleiste, um zu rollen; tippe zum Auswählen.</string>
     <string name="nav_dpad_mode">Pfeiltasten-Modus</string>

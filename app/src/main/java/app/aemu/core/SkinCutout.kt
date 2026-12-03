@@ -124,21 +124,72 @@ object SkinDensity {
     }
 }
 
-/** Lies over the guest screen of a device skin: the picture the person chose (stretched over the screen), then the cutout. Never takes a touch. */
+/**
+ * Lies over the guest screen of a device skin: the round bezel (see [round]), the picture the person chose (stretched over the screen),
+ * then the cutout. Never takes a touch. It is never turned with the guest's display: a camera and the glass belong to the phone.
+ */
 class SkinCutoutView(ctx: android.content.Context) : android.view.View(ctx) {
     var cutout: SkinCutout = SkinCutout.NONE
         set(v) { if (field != v) { field = v; invalidate() } }
     var picture: android.graphics.Bitmap? = null
         set(v) { field = v; invalidate() }
+
+    /**
+     * A fully round display: everything of this view's area outside the largest circle in it is drawn as the skin's own picture again
+     * ([bezel], the part of it [bezelSrc] names) on [bezelColor]. A view can only be drawn over the GPU's surface, not clip it, so the
+     * round screen is made by covering the corners with what the skin looks like there.
+     */
+    var round: Boolean = false
+        set(v) { if (field != v) { field = v; invalidate() } }
+    var bezel: android.graphics.Bitmap? = null
+        set(v) { field = v; shader = null; invalidate() }
+    /** the part of [bezel] that lies under this view, as fractions of the picture (l, t, r, b) */
+    var bezelSrc: RectF = RectF(0f, 0f, 1f, 1f)
+        set(v) { if (field != v) { field = RectF(v); shader = null; invalidate() } }
+    var bezelColor: Int = 0xFF000000.toInt()
+        set(v) { if (field != v) { field = v; invalidate() } }
+
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val corners = Path().apply { fillType = Path.FillType.EVEN_ODD }
+    private var shader: android.graphics.BitmapShader? = null
 
     init { isClickable = false; isFocusable = false; importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
 
     override fun onDraw(c: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        if (round) drawBezel(c, w, h)
         picture?.let { c.drawBitmap(it, null, RectF(0f, 0f, w, h), paint) }
-        cutout.draw(c, w, h, paint)
+        // sizes follow the short side: a screen shown wide (a turned display) keeps a phone-sized camera, centred (the left punch hole keeps its corner)
+        val ref = minOf(w, h)
+        if (w > ref && cutout != SkinCutout.NONE) {
+            c.save()
+            c.translate(if (cutout == SkinCutout.PUNCH_LEFT) 0f else (w - ref) / 2f, 0f)
+            cutout.draw(c, ref, h, paint)
+            c.restore()
+        } else cutout.draw(c, w, h, paint)
+    }
+
+    private fun drawBezel(c: Canvas, w: Float, h: Float) {
+        val d = minOf(w, h)
+        corners.rewind()
+        corners.fillType = Path.FillType.EVEN_ODD
+        corners.addRect(0f, 0f, w, h, Path.Direction.CW)
+        corners.addCircle(w / 2f, h / 2f, d / 2f, Path.Direction.CW)
+        maskPaint.shader = null
+        maskPaint.style = Paint.Style.FILL
+        maskPaint.color = bezelColor
+        c.drawPath(corners, maskPaint)
+        val bm = bezel ?: return
+        val sh = shader ?: android.graphics.BitmapShader(bm, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP).also { shader = it }
+        val sl = bezelSrc.left * bm.width; val st = bezelSrc.top * bm.height
+        val sw = ((bezelSrc.right - bezelSrc.left) * bm.width).coerceAtLeast(1f); val sh2 = ((bezelSrc.bottom - bezelSrc.top) * bm.height).coerceAtLeast(1f)
+        val m = android.graphics.Matrix().apply { setTranslate(-sl, -st); postScale(w / sw, h / sh2) }
+        sh.setLocalMatrix(m)
+        maskPaint.shader = sh
+        c.drawPath(corners, maskPaint)
+        maskPaint.shader = null
     }
 
     override fun onTouchEvent(event: android.view.MotionEvent?) = false

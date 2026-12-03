@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad שמאלה</string>
     <string name="nav_right">D-pad ימינה</string>
     <string name="nav_center">D-pad מרכז</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">טראקבול</string>
     <string name="nav_trackball_sub">החלק על העיגול שמעל סרגל הניווט כדי לגלגל; הקש כדי לבחור.</string>
     <string name="nav_dpad_mode">מצב מקשי חצים</string>

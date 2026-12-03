@@ -36,6 +36,9 @@ final class LegacyWifi {
     private int sent;
     private int failures;
     private boolean lastEnabled = true;
+    private boolean ready;
+    private long nextProbe;
+    private int probes;
 
     LegacyWifi(WifiConfig cfg, WifiService svc) {
         this.cfg = cfg;
@@ -57,6 +60,7 @@ final class LegacyWifi {
         long now = SystemClock.elapsedRealtime();
         Object am = Refl.callStatic(Refl.cls("android.app.ActivityManagerNative"), "getDefault");
         if (am == null) return;
+        if (!systemReady(am, now)) return;
         if (scan) {
             scan = false;
             send(am, new Intent(SCAN_RESULTS), false);
@@ -159,9 +163,53 @@ final class LegacyWifi {
         return lp;
     }
 
+    /**
+     * Added for AEmulator Plus (2026-11-30), GT-I9300 4.3 first boot: the emulated connection is announced as soon as
+     * ConnectivityService exists, which is minutes before ActivityManager is ready (the pre-boot receivers of a first boot
+     * run under the emulator for a long time). The framework's CaptivePortalTracker (4.0 - 4.4) then finishes its check of
+     * the new network and sends CAPTIVE_PORTAL_TEST_COMPLETED from its own thread of system_server; ActivityManager refuses
+     * an ordinary broadcast before it is ready ("Cannot broadcast before boot completed"), nobody catches it, and the
+     * uncaught-exception handler of the system process kills system_server (and with it zygote, "exit code 137").
+     * The state broadcasts are held back until an ordinary broadcast is accepted: the probe is such a broadcast, of an
+     * action nobody listens to. Any other failure of the probe counts as "ready", so this never holds the network back
+     * on a release that answers differently.
+     */
+    private boolean systemReady(Object am, long now) {
+        if (ready) return true;
+        if (now < nextProbe) return false;
+        nextProbe = now + 3000L;
+        try {
+            invoke(am, new Intent("app.aemu.stub.READY_PROBE"), false);
+        } catch (Throwable t) {
+            Throwable c = t;
+            boolean early = false;
+            for (int i = 0; c != null && i < 6; i++, c = c.getCause()) {
+                String m = String.valueOf(c.getMessage());
+                if (m.contains("before boot completed") || m.contains("before boot completion")) early = true;
+            }
+            if (early) {
+                if (probes++ == 0) Refl.log("Wi-Fi state held back: ActivityManager is not ready for broadcasts yet");
+                return false;
+            }
+            Refl.log("readiness probe failed (" + t + "), publishing anyway");
+        }
+        ready = true;
+        if (probes > 0) Refl.log("ActivityManager accepts broadcasts, Wi-Fi state published (" + probes + " probes held it back)");
+        dirty = true;
+        return true;
+    }
+
     /** IActivityManager.broadcastIntent; the parameter list differs per release, so the arguments are filled by type. */
     private void send(Object am, Intent intent, boolean sticky) {
         try {
+            invoke(am, intent, sticky);
+        } catch (Throwable t) {
+            if (failures++ < 5) Refl.log("broadcast " + intent.getAction() + " failed: " + t);
+        }
+    }
+
+    private void invoke(Object am, Intent intent, boolean sticky) throws Throwable {
+        {
             Method m = null;
             for (Method c : am.getClass().getMethods()) {
                 if (c.getName().equals("broadcastIntent")) { m = c; break; }
@@ -186,8 +234,6 @@ final class LegacyWifi {
                 }
             }
             m.invoke(am, a);
-        } catch (Throwable t) {
-            if (failures++ < 5) Refl.log("broadcast " + intent.getAction() + " failed: " + t);
         }
     }
 }

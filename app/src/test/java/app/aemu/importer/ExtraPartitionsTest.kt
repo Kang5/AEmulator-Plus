@@ -39,6 +39,15 @@ class ExtraPartitionsTest {
         for (n in listOf("cust_b.img", "custom.img", "cust.xml", "preload_config.bin")) assertNull(n, PartitionNames.extraMount(n))
     }
 
+    @Test fun samsungHiddenImageIsThePreloadPartition() {
+        // Odin packages of the Galaxy S II family carry /preload as hidden.img; the stock /system/app links into it
+        for (n in listOf("hidden.img", "hidden.ext4", "hidden.img.ext4", "HIDDEN.IMG", "hidden.img.lz4")) assertEquals(n, "preload", PartitionNames.extraMount(n))
+        // a bare "hidden" is a folder or a stub, the inactive slot and look-alikes are no image of it
+        for (n in listOf("hidden", "hidden_b.img", "hiddenapi.img", "hidden.xml", "hidden.bin")) assertNull(n, PartitionNames.extraMount(n))
+        assertNull("hidden", PartitionNames.extraMount("hidden", bareOk = true))
+        assertEquals("preload", PartitionNames.extraMount("hidden.img", bareOk = true))
+    }
+
     @Test fun gptPicksEveryNamedExtraPartitionOncePerMountPoint() {
         val parts = listOf("boot_a", "system_a", "cust", "preload_a", "preload_b", "modem", "persist", "my_stock").map { GptDisk.Part(it, 0, 4096) }
         val picks = GptDisk.pick(parts)

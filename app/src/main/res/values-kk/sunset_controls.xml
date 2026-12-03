@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad солға</string>
     <string name="nav_right">D-pad оңға</string>
     <string name="nav_center">D-pad ортасы</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Трекбол</string>
     <string name="nav_trackball_sub">Домалату үшін навигация тақтасының үстіндегі шеңберді сырғытыңыз; таңдау үшін түртіңіз.</string>
     <string name="nav_dpad_mode">Көрсеткі пернелер режимі</string>

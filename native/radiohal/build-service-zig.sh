@@ -3,7 +3,7 @@ set -e
 ZIG=${ZIG:-zig}
 command -v "$ZIG" >/dev/null 2>&1 || ZIG="python3 -m ziglang"
 cd "$(dirname "$0")"
-OUT=${1:-../../app/src/main/assets/engines/radio-hal/vendor#bin#hw#android.hardware.radio@1.0-service.aemu}
+OUT=${1:-../../app/src/main/assets/engines/radio-hal/vendor#bin#hw#android.hardware.radio@1.4-service.aemu}
 mkdir -p "$(dirname "$OUT")"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 TARGET="-target aarch64-linux-android"

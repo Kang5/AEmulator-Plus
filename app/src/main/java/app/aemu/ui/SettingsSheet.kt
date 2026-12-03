@@ -73,6 +73,7 @@ import app.aemu.core.MemoryMode
 import app.aemu.core.NetworkType
 import app.aemu.core.RamChoice
 import app.aemu.core.RamType
+import app.aemu.core.VulkanBridge
 import app.aemu.core.StorageSpoof
 import app.aemu.core.StorageType
 import app.aemu.core.SocProfiles
@@ -138,7 +139,7 @@ fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, S
         Column(Modifier.navigationBarsPadding()) {
             // fixed header: title on the left, Save on the right, so it never scrolls away
             // fields that are not shown cannot hold Save back
-            val wifiOk = !(s.wifi && wifiOffered) || (WifiEmu.cleanSsid(s.wifiSsid).isNotEmpty() && WifiEmu.mainValid(s) && WifiEmu.extrasValid(s))
+            val wifiOk = !(s.wifi && wifiOffered) || (WifiEmu.cleanSsid(s.wifiSsid, img.api).isNotEmpty() && WifiEmu.mainValid(s) && WifiEmu.extrasValid(s, img.api))
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineSmall)
@@ -247,6 +248,7 @@ fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, S
 
             SectionTitle(stringResource(R.string.vs_sec_emulation))
             Toggle(stringResource(R.string.vs_gpu), stringResource(R.string.vs_gpu_sub), s.gpu) { s = s.copy(gpu = it) }
+            if (s.gpu && img.api >= VulkanBridge.MIN_API) Toggle(stringResource(R.string.vs_vulkan), stringResource(R.string.vs_vulkan_sub), s.vulkan) { s = s.copy(vulkan = it) }
             Toggle(stringResource(R.string.vs_jit), stringResource(R.string.vs_jit_sub), s.jit) { s = s.copy(jit = it) }
             if (img.api >= 21 || img.runtime == "dalvik") Toggle(stringResource(R.string.vs_fulldex), stringResource(R.string.vs_fulldex_sub), s.fullDexopt) { s = s.copy(fullDexopt = it) }
             if (img.api < 14) Toggle(stringResource(R.string.vs_legacy), stringResource(R.string.vs_legacy_sub), s.legacyEngine) { s = s.copy(legacyEngine = it) }
@@ -398,6 +400,8 @@ fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, S
             }
             Text(stringResource(R.string.vs_kernel_preview) + " " + VmSettings.procVersion(s).trim(), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))
             StoragePicker(s) { s = it }
+            BatterySpoofSettings(s) { s = it }
+            DisplaySpoofSettings(s, img.api) { s = it }
             Toggle(stringResource(R.string.vs_radio), stringResource(R.string.vs_radio_sub), s.radio) { s = s.copy(radio = it) }
             if (s.radio) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(value = s.imei, onValueChange = { v -> s = s.copy(imei = v.filter(Char::isDigit).take(15)) },
@@ -406,7 +410,7 @@ fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, S
                 TextButton(onClick = { s = s.copy(imei = VmSettings.randomImei()) }) { Text(stringResource(R.string.vs_random)) }
             }
             if (s.radio && CdmaMode.supported(img.api)) CdmaToggle(s, fwLteOnCdma) { s = it }
-            if (s.radio) NetworkTypePicker(s.networkType, img.api, cdmaOn, cdmaOn && fwLteOnCdma) { s = s.copy(networkType = it) }
+            if (s.radio) NetworkTypePicker(s.networkType, img.api, cdmaOn, cdmaOn && fwLteOnCdma, NetworkType.modernHalAvailable(ctx, img)) { s = s.copy(networkType = it) }
             if (s.radio) SimSection(img, s) { s = it }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
                 OutlinedTextField(value = s.serial, onValueChange = { v -> s = s.copy(serial = VmSettings.cleanSerial(v)) },
@@ -634,6 +638,11 @@ private fun NetworkHeader(title: String, onRemove: (() -> Unit)?) {
 @Composable
 private fun WifiFields(s: VmSettings, api: Int, set: (VmSettings) -> Unit) {
     var show by remember { mutableStateOf(false) }
+    val maxSsidBytes = WifiEmu.ssidMaxBytes(api)
+    val ssidHint = if (maxSsidBytes == WifiEmu.SSID_MAX_BYTES) stringResource(R.string.vs_wifi_ssid_sub)
+        else stringResource(R.string.vs_wifi_emulated_ssid_sub)
+
+
     ListItem(
         headlineContent = { Text(stringResource(R.string.vs_wifi_count)) },
         supportingContent = { Text(stringResource(R.string.vs_wifi_count_sub)) },
@@ -648,10 +657,10 @@ private fun WifiFields(s: VmSettings, api: Int, set: (VmSettings) -> Unit) {
         modifier = Modifier.fillMaxWidth(),
     )
     NetworkHeader(stringResource(R.string.vs_wifi_network_n, 1), null)
-    OutlinedTextField(value = s.wifiSsid, onValueChange = { set(s.copy(wifiSsid = WifiEmu.cleanSsid(it))) },
+    OutlinedTextField(value = s.wifiSsid, onValueChange = { set(s.copy(wifiSsid = WifiEmu.cleanSsid(it, api))) },
         label = { Text(stringResource(R.string.vs_wifi_ssid)) }, singleLine = true,
         isError = s.wifiSsid.isEmpty(),
-        supportingText = { Text(stringResource(if (s.wifiSsid.isEmpty()) R.string.vs_wifi_ssid_error else R.string.vs_wifi_ssid_sub)) },
+        supportingText = { Text(if (s.wifiSsid.isEmpty()) stringResource(R.string.vs_wifi_ssid_error) else ssidHint) },
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
     SecurityPicker(s.wifiSecurity) { set(s.copy(wifiSecurity = it)) }
     if (s.wifiSecurity != WifiSecurity.NONE) OutlinedTextField(value = s.wifiPassword, onValueChange = { set(s.copy(wifiPassword = WifiEmu.cleanPassword(it))) },
@@ -668,12 +677,16 @@ private fun WifiFields(s: VmSettings, api: Int, set: (VmSettings) -> Unit) {
     SpeedField(s.wifiSpeed) { set(s.copy(wifiSpeed = it)) }
     s.wifiExtra.forEachIndexed { i, n ->
         fun upd(v: WifiNetworkDef) = set(s.copy(wifiExtra = s.wifiExtra.toMutableList().also { it[i] = v }))
-        val dup = WifiEmu.cleanSsid(n.ssid).let { it.isNotEmpty() && (it == WifiEmu.cleanSsid(s.wifiSsid) || s.wifiExtra.take(i).any { p -> WifiEmu.cleanSsid(p.ssid) == it }) }
+        val dup = WifiEmu.cleanSsid(n.ssid, api).let { it.isNotEmpty() && (it == WifiEmu.cleanSsid(s.wifiSsid, api) || s.wifiExtra.take(i).any { p -> WifiEmu.cleanSsid(p.ssid, api) == it }) }
         NetworkHeader(stringResource(R.string.vs_wifi_network_n, i + 2)) { set(s.copy(wifiExtra = s.wifiExtra.filterIndexed { j, _ -> j != i })) }
-        OutlinedTextField(value = n.ssid, onValueChange = { upd(n.copy(ssid = WifiEmu.cleanSsid(it))) },
+        OutlinedTextField(value = n.ssid, onValueChange = { upd(n.copy(ssid = WifiEmu.cleanSsid(it, api))) },
             label = { Text(stringResource(R.string.vs_wifi_ssid)) }, singleLine = true,
             isError = n.ssid.isEmpty() || dup,
-            supportingText = { Text(stringResource(if (n.ssid.isEmpty()) R.string.vs_wifi_ssid_error else if (dup) R.string.vs_wifi_extra_dup else R.string.vs_wifi_ssid_sub)) },
+            supportingText = { Text(when {
+                n.ssid.isEmpty() -> stringResource(R.string.vs_wifi_ssid_error)
+                dup -> stringResource(R.string.vs_wifi_extra_dup)
+                else -> ssidHint
+            }) },
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
         SecurityPicker(n.security) { upd(n.copy(security = it)) }
         if (n.security != WifiSecurity.NONE) OutlinedTextField(value = n.password, onValueChange = { upd(n.copy(password = WifiEmu.cleanPassword(it))) },
@@ -881,16 +894,16 @@ private fun GyroLockPicker(mode: Int, set: (Int) -> Unit) {
 
 /** Radio technology the fake modem reports (2G ... LTE); only the values the firmware's API level knows are offered. */
 @Composable
-private fun NetworkTypePicker(tech: Int, api: Int, cdma: Boolean, lteOnCdma: Boolean, set: (Int) -> Unit) {
+private fun NetworkTypePicker(tech: Int, api: Int, cdma: Boolean, lteOnCdma: Boolean, modernHal: Boolean, set: (Int) -> Unit) {
     var open by remember { mutableStateOf(false) }
     ListItem(
         headlineContent = { Text(stringResource(R.string.vs_network)) },
         supportingContent = { Text(stringResource(R.string.vs_network_sub)) },
         trailingContent = {
             Box {
-                TextButton(onClick = { open = true }) { Text(NetworkType.label(NetworkType.sanitize(tech, api, cdma, lteOnCdma))) }
+                TextButton(onClick = { open = true }) { Text(NetworkType.label(NetworkType.sanitize(tech, api, cdma, lteOnCdma, modernHal))) }
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                    NetworkType.available(api, cdma, lteOnCdma).forEach { e ->
+                    NetworkType.available(api, cdma, lteOnCdma, modernHal).forEach { e ->
                         DropdownMenuItem(text = { Text(e.label) }, onClick = { open = false; set(e.tech) })
                     }
                 }

@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad left</string>
     <string name="nav_right">D-pad right</string>
     <string name="nav_center">D-pad center</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Swipe the circle above the navigation bar to roll; tap to select.</string>
     <string name="nav_dpad_mode">Arrow-key mode</string>

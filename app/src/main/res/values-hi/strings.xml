@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">GPU ब्रिज के अंतिम 16,000 कॉल GL त्रुटि और हर ड्रॉइंग की स्थिति के साथ मेमोरी में रखता है और उन्हें लॉग एक्सपोर्ट में gl-trace.txt के रूप में जोड़ता है। ड्रॉइंग को थोड़ा धीमा करता है, इसलिए सामान्यतः इसे बंद रखें। जो स्क्रीन गलत बनती है उसे खोलें, फिर लॉग एक्सपोर्ट करें। अगले स्टार्ट पर लागू होता है।</string>
     <string name="vs_folder_share">फ़ोल्डर साझा करना</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">अतिरिक्त बूट प्रॉपर्टीज़</string>
+    <string name="vs_boot_props_sub">प्रति पंक्ति एक key=value, बूट पर सिस्टम को दिया जाता है जैसे फ़ोन का बूटलोडर करता है (MIUI इनसे नाम, क्षेत्र, वॉलपेपर और प्रीइंस्टॉल ऐप चुनता है)। असली फ़ोन से getprop द्वारा कॉपी करें, जैसे ro.boot.hwc, ro.boot.hwversion और ro.boot.product.hardware.sku। अगले बूट पर लागू होगा।</string>
+    <string name="vs_wifi_network_n">नेटवर्क %1$d</string>
+    <string name="vs_wifi_extra_dup">यह नाम पहले से किसी अन्य नेटवर्क द्वारा उपयोग में है</string>
+    <string name="vs_wifi_extra_remove">हटाएँ</string>
+    <string name="vs_wifi_count">नेटवर्क की संख्या</string>
+    <string name="vs_wifi_count_sub">+ अंत में नेटवर्क जोड़ता है, − अंतिम को हटाता है</string>
+    <string name="vs_wifi_security">सुरक्षा</string>
+    <string name="vs_wifi_sec_none">कोई नहीं (खुला)</string>
+    <string name="vs_wifi_secure_sub">8–63 अक्षर</string>
+    <string name="vs_wifi_password_need">8–63 अक्षर इस्तेमाल करें</string>
+    <string name="vs_wifi_auto">स्वचालित रूप से कनेक्ट करें</string>
+    <string name="vs_wifi_auto_sub">बूट पर पहले नेटवर्क से जुड़ता है। बंद: VM अपनी सेटिंग्स में किसी नेटवर्क से जुड़ने तक बिना Wi-Fi (बिना इंटरनेट) के शुरू होता है। नेटवर्क में बदलाव VM चलते समय लागू होते हैं।</string>
+    <string name="vs_wifi_speed">गति सीमा</string>
+    <string name="vs_wifi_speed_hint">जैसे 50</string>
+    <string name="vs_wifi_speed_none">कोई सीमा नहीं</string>
+    <string name="vs_wifi_speed_set">लिंक गति %1$s</string>
+    <string name="vs_wifi_speed_error">एक संख्या डालें (2000 Gbps तक)</string>
+    <string name="vs_ota_needs_base">यह A/B अपडेट है (payload.bin)। पुरानी %1$s इमेज फिर से बनाने के लिए ऐप को वह पूरा फर्मवेयर चाहिए जिससे यह VM इंपोर्ट किया गया था (उसका OTA zip या payload.bin)। इसे केवल पढ़ा जाता है और अपडेट के दौरान खाली जगह चाहिए।</string>
+    <string name="vs_ota_pick_base">आधार फर्मवेयर चुनें…</string>
+    <string name="vs_ota_base_chosen">आधार फर्मवेयर चुना गया (बदलने के लिए टैप करें)</string>
+    <string name="vs_wifi_band">आवृत्ति बैंड</string>
+    <string name="vs_wifi_standard">Wi-Fi मानक</string>
+    <string name="ota_auto_title">सिस्टम अपडेट</string>
+    <string name="ota_auto_preparing">अपडेट पैकेज की जाँच हो रही है…</string>
+    <string name="ota_auto_working">अपडेट इंस्टॉल हो रहा है… %1$s</string>
+    <string name="ota_auto_failed_title">अपडेट इंस्टॉल नहीं हो सका</string>
+    <string name="ota_auto_failed">%1$s\n\nसिस्टम जैसा था वैसा ही रहा।</string>
+    <string name="ota_auto_boot">सिस्टम शुरू करें</string>
+    <string name="ota_auto_recovery">रिकवरी खोलें</string>
+    <string name="th_brand_other">अन्य ब्रांड</string>
+    <string name="sk_dpi">घनत्व (dpi)</string>
+    <string name="sk_dpi_sub">खाली = स्वचालित: जिस असली फ़ोन के नाम पर यह स्किन है, वरना आकार से अनुमान।</string>
+    <string name="sk_dpi_auto">खाली = स्वचालित (इस आकार के लिए %1$d dpi)।</string>
+    <string name="sk_cutout">कैमरा कटआउट</string>
+    <string name="sk_cutout_none">कोई नहीं</string>
+    <string name="sk_cutout_notch">नॉच (iPhone X)</string>
+    <string name="sk_cutout_punch_center">केंद्र में पंच होल (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">बाईं ओर पंच होल (Galaxy S10)</string>
+    <string name="sk_cutout_drop">ड्रॉप नॉच</string>
+    <string name="sk_overlay_pick">ओवरले चित्र…</string>
+    <string name="sk_overlay_remove">ओवरले हटाएँ</string>
+    <string name="sk_overlay_note">पारदर्शी हिस्सों वाली PNG, इस स्किन की सिस्टम स्क्रीन पर खींची जाती है और कटआउट के बाद बनाई जाती है। केवल एक चित्र: सिस्टम अब भी पूरी स्क्रीन देखता है।</string>
+    <string name="nav_dock">तैरता बटन बार डॉक करें</string>
+    <string name="vs_sec_emulation">एम्युलेशन</string>
+    <string name="vs_sec_memory">मेमोरी</string>
+    <string name="vs_sec_os_behavior">OS व्यवहार</string>
+    <string name="vs_sec_hardware">हार्डवेयर</string>
+    <string name="vs_sec_os_image">OS इमेज</string>
+    <string name="vs_sec_input">इनपुट</string>
+    <string name="vs_sec_debug">डिबग</string>
+    <string name="vs_vpn">VPN ऐप</string>
+    <string name="vs_vpn_sub">सिस्टम के अंदर VPN ऐप को अपना टनल बनाने देता है। टनल चालू रहने पर TCP, UDP और DNS (IPv4 और IPv6) इससे गुजरते हैं। HTTP डिबगर चालू रहने पर बंद। अगले पूर्ण स्टार्ट पर लागू होगा।</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">स्वचालित</string>
+
+    <string name="setting_btn_export">निर्यात करें…</string>
+
+    <string name="setting_btn_import">आयात करें…</string>
+
+    <string name="setting_btn_browse">ब्राउज़ करें…</string>
+
+    <string name="setting_btn_reset">रीसेट करें…</string>
+
+    <string name="vm_export_sub">इस VM को ‎.aessvm‎ फ़ाइल के रूप में सहेजें जिसे आप बैकअप कर सकते हैं या दूसरे डिवाइस पर ले जा सकते हैं। सिस्टम, VM सेटिंग्स और उपयोगकर्ता डेटा शामिल करना है या नहीं, यह आप तय करें।</string>
+
+    <string name="vm_import_settings_sub">इस VM में ‎.aessvm‎ फ़ाइल से VM सेटिंग्स लोड करें। इस VM का फ़र्मवेयर और डेटा नहीं बदलता।</string>
+
+    <string name="vmf_browse_sub">इस VM के अंदर की फ़ाइलें देखें। उन्हें अपने डिवाइस पर कॉपी करें, डिवाइस से फ़ाइलें जोड़ें, और फ़ाइलें व फ़ोल्डर बनाएँ, नाम बदलें या हटाएँ।</string>
+
+    <string name="vm_reset_sub">अतिथि ऐप्स, खाते, सेटिंग्स और आंतरिक डेटा (‎/data‎ और ‎/cache‎) को स्थायी रूप से हटा देता है। फ़र्मवेयर, VM सेटिंग्स और साझा SD कार्ड फ़ोल्डर बने रहते हैं। पहले VM बंद करें।</string>
+
+    <string name="vmf_import_host">डिवाइस से फ़ाइलें आयात करें</string>
+
+    <string name="vmf_importing">फ़ाइलें आयात हो रही हैं…</string>
+
+    <string name="vmf_import_destination">फ़ाइलें ‎/data/local/tmp‎ पर VM में कॉपी की जाती हैं। पहले सभी चल रहे VM बंद करें।</string>
+
+    <string name="vmf_import_done">%1$d फ़ाइलें आयात हुईं।</string>
+
+    <string name="vs_skin">स्क्रीन स्किन</string>
+
+    <string name="vs_skin_default">डिफ़ॉल्ट स्किन: %1$s</string>
+
+    <string name="vs_skin_size">डिफ़ॉल्ट अतिथि स्क्रीन: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">स्किन का रेज़ोल्यूशन (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">स्किन का रेज़ोल्यूशन (यह स्किन कोई नहीं बताता)</string>
+
+    <string name="th_vm_title">इस VM के लिए स्किन</string>
+
+    <string name="th_vm_sub">इस VM के लिए केवल एक डिवाइस स्किन चुनें, या डिफ़ॉल्ट स्किन रखें। स्किन अतिथि स्क्रीन को उस फ़ोन या टैबलेट के रेज़ोल्यूशन पर सेट करता है जिसे वह दिखाता है।</string>
+
+    <string name="th_vm_default">डिफ़ॉल्ट स्किन</string>
+
+    <string name="th_vm_default_sub">अभी: %1$s (ऐप सेटिंग्स में चुना गया)</string>
+
+    <string name="th_default_hint">यह हर VM का डिफ़ॉल्ट स्किन है; कोई VM अपनी सेटिंग्स में अपना स्किन पहन सकता है। हर स्किन उस असली डिवाइस के अतिथि स्क्रीन का आकार बताता है जिसे वह दिखाता है।</string>
+
+    <string name="vi_mouse">माउस</string>
+
+    <string name="vi_mouse_sub">एम्युलेटेड टचपैड टच स्क्रीन की जगह लेता है: स्क्रीन माउस पैड बन जाती है। अगले पूर्ण बूट पर लागू होगा।</string>
+
+    <string name="vi_keyboard_sub">एम्युलेटेड हार्डवेयर कीबोर्ड और एक कीबोर्ड बटन (या स्किन जो कुंजियाँ बनाता है)। टच और माउस जैसे हैं वैसे रहते हैं। अगले पूर्ण बूट पर लागू होगा।</string>
+
+    <string name="sk_key_mode">डिस्प्ले मोड बदलें</string>
+
+    <string name="sk_key_mode_short">मोड</string>
+
+    <string name="sk_key_spen">S-Pen स्विच</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen साइड बटन</string>
+
+    <string name="sk_key_spen_button_short">पेन बटन</string>
+
+    <string name="sk_keys_keyboard">कीबोर्ड कुंजियाँ</string>
+
+    <string name="sk_keys_keypad">न्यूमेरिक कीपैड कुंजियाँ</string>
+
+    <string name="sk_keys_gamepad">गेमपैड कुंजियाँ (Xperia Play)</string>
+
+    <string name="sk_keys_back">वापस</string>
+
+    <string name="sk_mode_n">मोड %1$d</string>
+
+    <string name="sk_mode_add">दूसरा डिस्प्ले मोड जोड़ें</string>
+
+    <string name="sk_mode_remove">दूसरा डिस्प्ले मोड हटाएँ</string>
+
+    <string name="sk_pad_sub">एक कुंजी चुनें, फिर पीले बॉक्स को तस्वीर में उस पर खींचें। यह तब काम करता है जब मशीन की सेटिंग्स में वह इनपुट तरीका चालू हो; इसकी फ़्लोटिंग विंडो नहीं खुलती।</string>
+
+    <string name="sk_help">सहायता</string>
+
+    <string name="sk_help_next">आगे</string>
+
+    <string name="sk_help_done">हो गया</string>
+
+    <string name="sk_help_skip">छोड़ें</string>
+
+    <string name="sk_help_page">%2$d में से %1$d</string>
+
+    <string name="sk_help_1_t">1. फ़ोन की तस्वीर जोड़ें</string>
+
+    <string name="sk_help_2_t">2. स्क्रीन फ़िट करें</string>
+
+    <string name="sk_help_3_t">3. रेज़ोल्यूशन और घनत्व</string>
+
+    <string name="sk_help_4_t">4. तस्वीर पर कुंजियाँ</string>
+
+    <string name="sk_help_5_t">5. LED, कटआउट और शैली</string>
+
+    <string name="sk_help_6_t">6. दूसरा डिस्प्ले मोड (वैकल्पिक)</string>
+
+    <string name="sk_help_1">"नया PNG जोड़ें" (नीचे दाएँ) दबाएँ और फ़ोन की तस्वीर चुनें। पारदर्शी स्क्रीन वाला PNG सबसे अच्छा काम करता है। ऐप स्क्रीन को खुद ढूँढने की कोशिश करता है।</string>
+
+    <string name="sk_help_2">नीला क्षेत्र वह जगह है जहाँ अतिथि स्क्रीन दिखाई जाती है। खिसकाने के लिए इसे खींचें, आकार बदलने के लिए कोने का सफ़ेद बिंदु खींचें। ⋮ मेन्यू में "स्क्रीन अपने आप खोजें" फिर से कोशिश करता है।</string>
+
+    <string name="sk_help_3">"रेज़ोल्यूशन चुनें" (नीचे बाएँ) दबाएँ और तस्वीर के फ़ोन का स्क्रीन आकार व dpi सेट करें। आकार बदलते समय नीला क्षेत्र यही आकृति रखता है। स्वतः मान के लिए dpi खाली छोड़ें।</string>
+
+    <string name="fb_title_save">फ़ोल्डर में सहेजें</string>
+
+    <string name="fb_file_name">फ़ाइल नाम</string>
+
+    <string name="fb_replace_title">फ़ाइल बदलें?</string>
+
+    <string name="fb_replace_text">%1$s इस फ़ोल्डर में पहले से है। बदलें?</string>
+
+    <string name="fb_replace">बदलें</string>
+
+    <string name="fb_not_writable">इस फ़ोल्डर में लिखा नहीं जा सकता। कोई दूसरा चुनें।</string>
+
+    <string name="fb_search_truncated">पहले %1$d मिलान दिखाए जा रहे हैं। खोज सीमित करने के लिए नाम का और अधिक लिखें।</string>
+
+    <string name="m_install_app">फ़ोन से ऐप इंस्टॉल करें…</string>
+
+    <string name="m_install_app_sub">इस फ़ोन पर पहले से इंस्टॉल ऐप का APK सिस्टम में कॉपी करके इंस्टॉल करें।</string>
+
+    <string name="m_install_app_title">इस फ़ोन से एक ऐप चुनें</string>
+
+    <string name="m_install_app_search">ऐप खोजें</string>
+
+    <string name="m_install_app_empty">कोई ऐप नहीं मिला</string>
+
+    <string name="m_install_app_done">%1$s इंस्टॉल हो गया</string>
+
+    <string name="m_install_app_start">%1$s इंस्टॉल हो रहा है…</string>
+
+    <string name="m_install_app_no_apk">इस ऐप का APK पढ़ा नहीं जा सकता</string>
+
+    <string name="m_install_obb">गेम डेटा कॉपी हो रहा है…</string>
+
+    <string name="m_install_bundle_empty">इस फ़ाइल में कोई इंस्टॉल-योग्य APK नहीं मिला</string>
+
+    <string name="m_install_bundle_needs_api21">यह फ़ाइल कई APK में बँटी है और Android 5.0 या नया चाहती है</string>
+
+    <string name="m_install_abi_hint">ऐप की नेटिव लाइब्रेरी (%1$s) इस सिस्टम से मेल नहीं खातीं, इसलिए यह शायद न चले।</string>
+
+    <string name="catalog_search">ROM खोजें</string>
+
+    <string name="catalog_search_hint">नाम, संस्करण, लेखक, विवरण</string>
+
+    <string name="catalog_search_close">खोज बंद करें</string>
+
+    <string name="catalog_search_clear">खोज साफ़ करें</string>
+
+    <string name="catalog_search_empty">आपकी खोज से कोई ROM नहीं मिलता।</string>
+
+    <string name="vmf_add_from_device">डिवाइस से फ़ाइल जोड़ें</string>
+
+    <string name="vmf_replace_from_device">डिवाइस से बदलें</string>
+
+    <string name="vmf_replace_confirm_title">फ़ाइल बदलें?</string>
+
+    <string name="vmf_replace_confirm">VM में «%1$s» को डिवाइस के «%2$s» से बदलें? पुरानी सामग्री चली जाएगी।</string>
+
+    <string name="vmf_result_added">जोड़े गए: %1$d. लिए हुए नाम को संख्या मिली।</string>
+
+    <string name="vmf_result_replaced">«%1$s» बदला गया।</string>
+
+    <string name="vmf_working_add">जोड़ा जा रहा है…</string>
+
+    <string name="vmf_working_replace">बदला जा रहा है…</string>
+
+    <string name="sk_help_6">⋮ मेन्यू में "दूसरा डिस्प्ले मोड जोड़ें" स्किन को दूसरा रूप देता है, जैसे खींचा हुआ कीबोर्ड या खुला फ़ोल्डेबल। चिप्स से मोड 1 और मोड 2 के बीच बदलकर दोनों को संपादित करें, और हर एक में "डिस्प्ले मोड बदलें" कुंजी जोड़ें ताकि VM बदल सके। पूरा होने पर सहेजें दबाएँ। यह सहायता हमेशा ऊपर के ? के पीछे रहती है।</string>
+
+    <string name="vmf_replace_not_file">केवल सामान्य फ़ाइल ही बदली जा सकती है।</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play के स्लाइडर स्विच को अतिथि में पंजीकृत करता है और नेविगेशन बार में बटन जोड़ता है जो कीपैड को बाहर-अंदर करता है। बाहर रहने पर फ़्लोटिंग गेमपैड अपनी कुंजियाँ अतिथि को भेजता है और फ़र्मवेयर स्लाइडर को खुला देखता है (लॉकस्क्रीन बायपास होती है)। एनालॉग टचपैड अनुकरण नहीं होते। केवल R800 के लिए; पूर्ण VM रीस्टार्ट चाहिए।</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d परिणाम</item>
+        <item quantity="other">%d परिणाम</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ मेन्यू में "हार्डवेयर कुंजी जोड़ें" चुनें: Back, Home, कीबोर्ड, कीपैड, गेमपैड या S-Pen स्विच। स्क्रीन के नीचे पीला बॉक्स दिखता है: उसे तस्वीर में बटन पर खींचें और आकार बदलें। VM में उस जगह को छूने से कुंजी दबती है, और उसकी फ़्लोटिंग विंडो नहीं दिखती। चुनने के लिए बॉक्स पर टैप करें, फिर "चुनी हुई कुंजी हटाएँ"।</string>
+
+    <string name="sk_help_5">लाल LED बिंदु को वहाँ खींचें जहाँ फ़ोन की नोटिफ़िकेशन लाइट है। स्लाइडर आइकन (नीचे दाएँ) रंग, स्क्रीन के कोने, कैमरा कटआउट और ओवरले तस्वीर खोलता है।</string>
+
+    <string name="vi_xperia_play">Xperia Play स्लाइडर और गेमपैड</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play गेमपैड बाहर निकालें</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan रेंडरर</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64-बिट गेस्ट को Vulkan 1.0 ड्राइवर देता है जो फ़ोन के GPU पर चलता है। प्रायोगिक: अभी तक असली फ़ोन पर परखा नहीं गया है। अगली शुरुआत पर लागू होगा।</string>
+    <string name="vs_wifi_emulated_ssid_sub">अधिकतम 32 UTF-16 इकाइयाँ, या कुछ Unicode नामों के लिए 96 UTF-8 बाइट</string>
+    <string name="m_sms_sender_hint">फ़ोन नंबर या भेजने वाले का नाम दर्ज करें। मॉडेम की सीमा से लंबे नाम सीधे गेस्ट के इनबॉक्स में जाते हैं।</string>
+    <string name="m_sms_inbox_saved">SMS गेस्ट के इनबॉक्स में जोड़ा गया</string>
 </resources>

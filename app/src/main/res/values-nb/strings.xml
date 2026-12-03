@@ -587,4 +587,265 @@
     <string name="vs_gl_trace_sub">Holder de siste 16 000 kallene til GPU-broen med GL-feilen og tilstanden for hver tegning i minnet og legger dem i logg-eksporten som gl-trace.txt. Gjør tegningen litt tregere, så la den vanligvis være av. Åpne skjermen som tegnes feil, og eksporter deretter loggene. Gjelder ved neste start.</string>
     <string name="vs_folder_share">Mappedeling</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Ekstra oppstartsegenskaper</string>
+    <string name="vs_boot_props_sub">Én key=value per linje, gis til systemet ved oppstart slik telefonens bootloader gjør (MIUI velger navn, region, bakgrunner og forhåndsinstallerte apper ut fra dem). Kopier dem fra den ekte telefonen med getprop, f.eks. ro.boot.hwc, ro.boot.hwversion og ro.boot.product.hardware.sku. Brukes ved neste oppstart.</string>
+    <string name="vs_wifi_network_n">Nettverk %1$d</string>
+    <string name="vs_wifi_extra_dup">Dette navnet brukes allerede av et annet nettverk</string>
+    <string name="vs_wifi_extra_remove">Fjern</string>
+    <string name="vs_wifi_count">Antall nettverk</string>
+    <string name="vs_wifi_count_sub">+ legger til et nettverk til slutt, − fjerner det siste</string>
+    <string name="vs_wifi_security">Sikkerhet</string>
+    <string name="vs_wifi_sec_none">Ingen (åpent)</string>
+    <string name="vs_wifi_secure_sub">8–63 tegn</string>
+    <string name="vs_wifi_password_need">Bruk 8–63 tegn</string>
+    <string name="vs_wifi_auto">Koble til automatisk</string>
+    <string name="vs_wifi_auto_sub">Kobler til det første nettverket ved oppstart. Av: VM starter uten Wi-Fi (uten internett) til du kobler til et i dens egne innstillinger. Endringer i nettverkene gjelder mens VM kjører.</string>
+    <string name="vs_wifi_speed">Hastighetsgrense</string>
+    <string name="vs_wifi_speed_hint">f.eks. 50</string>
+    <string name="vs_wifi_speed_none">Ingen grense</string>
+    <string name="vs_wifi_speed_set">Lenkehastighet %1$s</string>
+    <string name="vs_wifi_speed_error">Skriv inn et tall (opptil 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Dette er en A/B-oppdatering (payload.bin). For å gjenoppbygge det gamle %1$s-avbildet trenger appen hele fastvaren denne VM-en ble importert fra (dens OTA-zip eller payload.bin). Den leses bare og krever ledig plass mens oppdateringen kjører.</string>
+    <string name="vs_ota_pick_base">Velg basis-fastvaren…</string>
+    <string name="vs_ota_base_chosen">Basis-fastvaren valgt (trykk for å endre)</string>
+    <string name="vs_wifi_band">Frekvensbånd</string>
+    <string name="vs_wifi_standard">Wi-Fi-standard</string>
+    <string name="ota_auto_title">Systemoppdatering</string>
+    <string name="ota_auto_preparing">Sjekker oppdateringspakken…</string>
+    <string name="ota_auto_working">Installerer oppdateringen… %1$s</string>
+    <string name="ota_auto_failed_title">Oppdateringen kunne ikke installeres</string>
+    <string name="ota_auto_failed">%1$s\n\nSystemet ble stående som det var.</string>
+    <string name="ota_auto_boot">Start systemet</string>
+    <string name="ota_auto_recovery">Åpne recovery</string>
+    <string name="th_brand_other">Andre merker</string>
+    <string name="sk_dpi">Tetthet (dpi)</string>
+    <string name="sk_dpi_sub">Tom = automatisk: den ekte telefonen skinnen er oppkalt etter, ellers et anslag fra størrelsen.</string>
+    <string name="sk_dpi_auto">Tom = automatisk (%1$d dpi for denne størrelsen).</string>
+    <string name="sk_cutout">Kamerautsparing</string>
+    <string name="sk_cutout_none">Ingen</string>
+    <string name="sk_cutout_notch">Hakk (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Hull i midten (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Hull til venstre (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Dråpehakk</string>
+    <string name="sk_overlay_pick">Overleggsbilde…</string>
+    <string name="sk_overlay_remove">Fjern overlegg</string>
+    <string name="sk_overlay_note">En PNG med gjennomsiktige områder, strukket over systemskjermen til denne skinnen og tegnet etter utsparingen. Bare en tegning: systemet ser fortsatt hele skjermen.</string>
+    <string name="nav_dock">Fest den flytende knappelinjen</string>
+    <string name="vs_sec_emulation">Emulering</string>
+    <string name="vs_sec_memory">Minne</string>
+    <string name="vs_sec_os_behavior">OS-atferd</string>
+    <string name="vs_sec_hardware">Maskinvare</string>
+    <string name="vs_sec_os_image">OS-avbilde</string>
+    <string name="vs_sec_input">Inndata</string>
+    <string name="vs_sec_debug">Feilsøking</string>
+    <string name="vs_vpn">VPN-apper</string>
+    <string name="vs_vpn_sub">Lar en VPN-app inne i systemet opprette sin egen tunnel. Mens tunnelen er oppe, går TCP, UDP og DNS (IPv4 og IPv6) gjennom den. Av mens HTTP-feilsøkeren er på. Gjelder ved neste fulle start.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automatisk</string>
+
+    <string name="setting_btn_export">Eksporter…</string>
+
+    <string name="setting_btn_import">Importer…</string>
+
+    <string name="setting_btn_browse">Bla gjennom…</string>
+
+    <string name="setting_btn_reset">Tilbakestill…</string>
+
+    <string name="vm_export_sub">Lagre denne VM-en som en ‎.aessvm‎-fil du kan ta sikkerhetskopi av eller flytte til en annen enhet. Du velger om systemet, VM-innstillingene og brukerdataene skal være med.</string>
+
+    <string name="vm_import_settings_sub">Last inn VM-innstillingene fra en ‎.aessvm‎-fil i denne VM-en. Fastvaren og dataene til denne VM-en endres ikke.</string>
+
+    <string name="vmf_browse_sub">Se gjennom filene inne i denne VM-en. Kopier dem til enheten din, legg til filer fra enheten og opprett, gi nytt navn til eller slett filer og mapper.</string>
+
+    <string name="vm_reset_sub">Sletter permanent gjesteappene, kontoene, innstillingene og interne data (‎/data‎ og ‎/cache‎). Fastvaren, VM-innstillingene og den delte SD-kortmappen beholdes. Slå av VM-en først.</string>
+
+    <string name="vmf_import_host">Importer filer fra enheten</string>
+
+    <string name="vmf_importing">Importerer filer…</string>
+
+    <string name="vmf_import_destination">Filene kopieres inn i VM-en på ‎/data/local/tmp‎. Stopp alle kjørende VM-er først.</string>
+
+    <string name="vmf_import_done">Importerte %1$d filer.</string>
+
+    <string name="vs_skin">Skjermskin</string>
+
+    <string name="vs_skin_default">Standardskin: %1$s</string>
+
+    <string name="vs_skin_size">Standard gjesteskjerm: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Skinnets oppløsning (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Skinnets oppløsning (dette skinnet oppgir ingen)</string>
+
+    <string name="th_vm_title">Skin for denne VM-en</string>
+
+    <string name="th_vm_sub">Velg et enhetsskin bare for denne VM-en, eller behold standardskinnet. Et skin setter gjesteskjermen til oppløsningen til telefonen eller nettbrettet det viser.</string>
+
+    <string name="th_vm_default">Standardskin</string>
+
+    <string name="th_vm_default_sub">Nå: %1$s (valgt i appens innstillinger)</string>
+
+    <string name="th_default_hint">Dette er standardskinnet til hver VM; en VM kan bruke sitt eget skinn i innstillingene sine. Hvert skinn oppgir gjesteskjermens størrelse til den virkelige enheten det viser.</string>
+
+    <string name="vi_mouse">Mus</string>
+
+    <string name="vi_mouse_sub">En emulert styreflate erstatter berøringsskjermen: skjermen blir musematta. Gjelder ved neste fulle oppstart.</string>
+
+    <string name="vi_keyboard_sub">Et emulert maskinvare-tastatur og en tastaturknapp (eller tastene et skinn tegner). Berøring og mus forblir som de er. Gjelder ved neste fulle oppstart.</string>
+
+    <string name="sk_key_mode">Bytt visningsmodus</string>
+
+    <string name="sk_key_mode_short">Modus</string>
+
+    <string name="sk_key_spen">S-Pen-bryter</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen sideknapp</string>
+
+    <string name="sk_key_spen_button_short">Pennknapp</string>
+
+    <string name="sk_keys_keyboard">Tastaturtaster</string>
+
+    <string name="sk_keys_keypad">Talltastatur</string>
+
+    <string name="sk_keys_gamepad">Spillkontrolltaster (Xperia Play)</string>
+
+    <string name="sk_keys_back">Tilbake</string>
+
+    <string name="sk_mode_n">Modus %1$d</string>
+
+    <string name="sk_mode_add">Legg til en andre visningsmodus</string>
+
+    <string name="sk_mode_remove">Fjern den andre visningsmodusen</string>
+
+    <string name="sk_pad_sub">Velg en tast, og dra den gule boksen over den på bildet. Den virker mens den inndatametoden er slått på i maskinens innstillinger; det flytende vinduet åpnes ikke.</string>
+
+    <string name="sk_help">Hjelp</string>
+
+    <string name="sk_help_next">Neste</string>
+
+    <string name="sk_help_done">Ferdig</string>
+
+    <string name="sk_help_skip">Hopp over</string>
+
+    <string name="sk_help_page">%1$d av %2$d</string>
+
+    <string name="sk_help_1_t">1. Legg til telefonbildet</string>
+
+    <string name="sk_help_2_t">2. Tilpass skjermen</string>
+
+    <string name="sk_help_3_t">3. Oppløsning og tetthet</string>
+
+    <string name="sk_help_4_t">4. Taster på bildet</string>
+
+    <string name="sk_help_5_t">5. LED, utsparing og stil</string>
+
+    <string name="sk_help_6_t">6. Andre visningsmodus (valgfritt)</string>
+
+    <string name="sk_help_1">Trykk på "Legg til ny PNG" (nederst til høyre) og velg et bilde av en telefon. En PNG med gjennomsiktig skjerm fungerer best. Appen prøver selv å finne skjermen.</string>
+
+    <string name="sk_help_2">Det blå området viser gjesteskjermen. Dra i det for å flytte, dra i en hvit hjørneprikk for å endre størrelse. "Finn skjerm automatisk" i ⋮-menyen prøver igjen.</string>
+
+    <string name="sk_help_3">Trykk på "Velg oppløsning" (nederst til venstre) og sett skjermstørrelse og dpi som telefonen på bildet hadde. Det blå området beholder denne formen når du endrer størrelse. La dpi stå tomt for en automatisk verdi.</string>
+
+    <string name="fb_title_save">Lagre i en mappe</string>
+
+    <string name="fb_file_name">Filnavn</string>
+
+    <string name="fb_replace_title">Erstatte filen?</string>
+
+    <string name="fb_replace_text">%1$s finnes allerede i denne mappen. Erstatte?</string>
+
+    <string name="fb_replace">Erstatt</string>
+
+    <string name="fb_not_writable">Denne mappen kan ikke skrives til. Velg en annen.</string>
+
+    <string name="fb_search_truncated">Viser de første %1$d treffene. Skriv mer av navnet for å snevre inn søket.</string>
+
+    <string name="m_install_app">Installer en app fra telefonen…</string>
+
+    <string name="m_install_app_sub">Kopier APK-en til en app som allerede er installert på denne telefonen, inn i systemet og installer den.</string>
+
+    <string name="m_install_app_title">Velg en app fra denne telefonen</string>
+
+    <string name="m_install_app_search">Søk i apper</string>
+
+    <string name="m_install_app_empty">Ingen apper funnet</string>
+
+    <string name="m_install_app_done">%1$s installert</string>
+
+    <string name="m_install_app_start">Installerer %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK-en til denne appen kan ikke leses</string>
+
+    <string name="m_install_obb">Kopierer spilldata…</string>
+
+    <string name="m_install_bundle_empty">Ingen installerbar APK i denne filen</string>
+
+    <string name="m_install_bundle_needs_api21">Denne filen er delt i flere APK-er og krever Android 5.0 eller nyere</string>
+
+    <string name="m_install_abi_hint">Appens opprinnelige biblioteker (%1$s) passer ikke til dette systemet, så den kjører kanskje ikke.</string>
+
+    <string name="catalog_search">Søk etter ROM-er</string>
+
+    <string name="catalog_search_hint">Navn, versjon, forfatter, beskrivelse</string>
+
+    <string name="catalog_search_close">Lukk søket</string>
+
+    <string name="catalog_search_clear">Tøm søket</string>
+
+    <string name="catalog_search_empty">Ingen ROM-er passer søket.</string>
+
+    <string name="vmf_add_from_device">Legg til fil fra enheten</string>
+
+    <string name="vmf_replace_from_device">Erstatt fra enheten</string>
+
+    <string name="vmf_replace_confirm_title">Erstatte filen?</string>
+
+    <string name="vmf_replace_confirm">Erstatte «%1$s» i VM-en med «%2$s» fra enheten? Det gamle innholdet går tapt.</string>
+
+    <string name="vmf_result_added">Lagt til: %1$d. Et opptatt navn fikk et nummer.</string>
+
+    <string name="vmf_result_replaced">Erstattet «%1$s».</string>
+
+    <string name="vmf_working_add">Legger til…</string>
+
+    <string name="vmf_working_replace">Erstatter…</string>
+
+    <string name="sk_help_6">"Legg til en andre visningsmodus" i ⋮-menyen gir skinnet et annet utseende, for eksempel et uttrukket tastatur eller en åpen sammenleggbar enhet. Bytt mellom Modus 1 og Modus 2 med brikkene for å redigere hver, og legg til en "Bytt visningsmodus"-tast på hver, slik at VM-en kan veksle. Trykk Lagre når du er ferdig. Denne hjelpen er alltid bak ? øverst.</string>
+
+    <string name="vmf_replace_not_file">Bare en vanlig fil kan erstattes.</string>
+
+    <string name="vi_xperia_play_sub">Registrerer Xperia Play-skyvebryteren i gjesten og legger til en knapp i navigasjonslinjen som skyver talltastaturet ut og inn. Mens det er ute, sender en flytende spillkontroll tastene sine til gjesten og fastvaren ser skyvebryteren åpen (låseskjermen omgås). De analoge styreflatene emuleres ikke. Bare for R800; krever full VM-omstart.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d resultat</item>
+        <item quantity="other">%d resultater</item>
+    </plurals>
+
+    <string name="sk_help_4">I ⋮-menyen velger du "Legg til en maskinvareknapp": Back, Home, tastatur, talltastatur, spillkontroll eller S-Pen-bryter. Under skjermen vises en gul boks: dra den over knappen på bildet og endre størrelsen. Berøring av det stedet i VM trykker knappen, og det flytende vinduet vises ikke. Trykk på en boks for å velge den, og bruk "Fjern valgt knapp" for å slette den.</string>
+
+    <string name="sk_help_5">Dra den røde LED-prikken dit telefonens varsellys er. Glidebryteren-ikonet (nederst til høyre) åpner farger, skjermhjørner, kamerauthakket og et overleggsbilde.</string>
+
+    <string name="vi_xperia_play">Xperia Play-skyvebryter og spillkontroll</string>
+
+    <string name="vi_xperia_play_toggle">Skyv ut Xperia Play-spillkontrollen</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan-gjengiver</string>
+    <string name="vs_vulkan_sub">Gir 64-biters Android 7.0+-gjester en Vulkan 1.0-driver som kjører på telefonens GPU. Eksperimentell: ikke testet på en ekte telefon ennå. Trer i kraft ved neste start.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Opptil 32 UTF-16-enheter, eller 96 UTF-8-byte for noen Unicode-navn</string>
+    <string name="m_sms_sender_hint">Skriv inn et telefonnummer eller et avsendernavn. Navn utover modemets grenser havner rett i gjestens innboks.</string>
+    <string name="m_sms_inbox_saved">SMS lagt til i gjestens innboks</string>
 </resources>

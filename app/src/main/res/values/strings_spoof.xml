@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for AEmulator Plus (2026-12-03). Other languages fall back to these. -->
+<resources>
+    <string name="vs_spoof_default">Default</string>
+    <string name="vs_battery_spoof">Battery</string>
+    <string name="vs_battery_spoof_sub">What the guest is told about its battery cell. The level and charging state still follow the phone. Empty = the default. Takes effect after a full VM restart.</string>
+    <string name="vs_battery_tech">Technology</string>
+    <string name="vs_battery_capacity">Capacity</string>
+    <string name="vs_battery_voltage">Voltage</string>
+    <string name="vs_battery_temp">Temperature</string>
+    <string name="vs_battery_cycles">Charge cycles</string>
+    <string name="vs_battery_spoof_note">The capacity goes to the battery\'s sysfs files (charge_full_design and the like). Apps that read the framework\'s power profile instead still show the firmware\'s own figure.</string>
+    <string name="vs_screen_size">Screen size (diagonal)</string>
+    <string name="vs_screen_size_sub">Sets the pixels per inch the display reports, from the resolution. Does not change the resolution or the Density setting. Needs the engine\'s rebuilt display library. Takes effect after a full VM restart.</string>
+    <string name="vs_hdr">HDR support</string>
+    <string name="vs_hdr_none">None</string>
+    <string name="vs_hdr_sub">The HDR types the display claims. Only the claim: nothing is tone mapped. Needs the engine\'s rebuilt display library.</string>
+    <string name="vs_hdr_old">HDR is reported from Android 7.0.</string>
+</resources>

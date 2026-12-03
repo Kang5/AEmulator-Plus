@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad лево</string>
     <string name="nav_right">D-pad десно</string>
     <string name="nav_center">D-pad центар</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Превуците преко круга изнад навигационе траке да котрљате; додирните да изаберете.</string>
     <string name="nav_dpad_mode">Режим тастера са стрелицама</string>

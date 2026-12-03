@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">Itinatago sa memorya ang huling 16,000 tawag sa GPU bridge kasama ang GL error at estado ng bawat pagguhit, at idinadagdag ang mga ito sa log export bilang gl-trace.txt. Medyo pinapabagal ang pagguhit, kaya karaniwang iwanang patay. Buksan ang screen na maling naguguhit, pagkatapos i-export ang mga log. Magiging aktibo sa susunod na boot.</string>
     <string name="vs_folder_share">Pagbabahagi ng folder</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Karagdagang mga katangian ng boot</string>
+    <string name="vs_boot_props_sub">Isang key=value bawat linya, ibinibigay sa guest sa boot tulad ng bootloader ng telepono (pinipili ng MIUI ang pangalan, rehiyon, wallpaper at preinstalled na app mula rito). Kopyahin mula sa totoong telepono gamit ang getprop, hal. ro.boot.hwc, ro.boot.hwversion at ro.boot.product.hardware.sku. Ilalapat sa susunod na boot.</string>
+    <string name="vs_wifi_network_n">Network %1$d</string>
+    <string name="vs_wifi_extra_dup">Ginagamit na ng ibang network ang pangalang ito</string>
+    <string name="vs_wifi_extra_remove">Alisin</string>
+    <string name="vs_wifi_count">Bilang ng network</string>
+    <string name="vs_wifi_count_sub">+ nagdadagdag ng network sa dulo, − nag-aalis ng huli</string>
+    <string name="vs_wifi_security">Seguridad</string>
+    <string name="vs_wifi_sec_none">Wala (bukas)</string>
+    <string name="vs_wifi_secure_sub">8–63 na character</string>
+    <string name="vs_wifi_password_need">Gumamit ng 8–63 character</string>
+    <string name="vs_wifi_auto">Kumonekta nang awtomatiko</string>
+    <string name="vs_wifi_auto_sub">Sumasali sa unang network sa boot. Naka-off: nagsisimula ang VM nang walang Wi-Fi (walang internet) hanggang sumali ka sa isa sa sariling Settings nito. May bisa ang mga pagbabago sa network habang tumatakbo ang VM.</string>
+    <string name="vs_wifi_speed">Limit ng bilis</string>
+    <string name="vs_wifi_speed_hint">hal. 50</string>
+    <string name="vs_wifi_speed_none">Walang limit</string>
+    <string name="vs_wifi_speed_set">Bilis ng link %1$s</string>
+    <string name="vs_wifi_speed_error">Maglagay ng numero (hanggang 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Ito ay A/B update (payload.bin). Para mulian gawin ang lumang %1$s image kailangan ng app ang buong firmware na pinag-importan ng VM na ito (ang OTA zip o payload.bin nito). Binabasa lang ito at kailangan ng libreng espasyo habang tumatakbo ang update.</string>
+    <string name="vs_ota_pick_base">Pumili ng base firmware…</string>
+    <string name="vs_ota_base_chosen">Napili ang base firmware (i-tap para baguhin)</string>
+    <string name="vs_wifi_band">Frequency band</string>
+    <string name="vs_wifi_standard">Wi-Fi standard</string>
+    <string name="ota_auto_title">Update ng system</string>
+    <string name="ota_auto_preparing">Sinusuri ang update package…</string>
+    <string name="ota_auto_working">Ini-install ang update… %1$s</string>
+    <string name="ota_auto_failed_title">Hindi na-install ang update</string>
+    <string name="ota_auto_failed">%1$s\n\nNanatili ang system na gaya ng dati.</string>
+    <string name="ota_auto_boot">Simulan ang system</string>
+    <string name="ota_auto_recovery">Buksan ang recovery</string>
+    <string name="th_brand_other">Iba pang brand</string>
+    <string name="sk_dpi">Densidad (dpi)</string>
+    <string name="sk_dpi_sub">Walang laman = awtomatiko: ang totoong teleponong pinangalanan ng skin na ito, kung wala, tantiya mula sa laki.</string>
+    <string name="sk_dpi_auto">Walang laman = awtomatiko (%1$d dpi para sa ganitong laki).</string>
+    <string name="sk_cutout">Cutout ng camera</string>
+    <string name="sk_cutout_none">Wala</string>
+    <string name="sk_cutout_notch">Notch (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Butas sa gitna (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Butas sa kaliwa (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Drop notch</string>
+    <string name="sk_overlay_pick">Overlay na larawan…</string>
+    <string name="sk_overlay_remove">Alisin ang overlay</string>
+    <string name="sk_overlay_note">Isang PNG na may transparent na bahagi, naka-stretch sa screen ng system ng skin na ito at iginuhit pagkatapos ng cutout. Guhit lang: nakikita pa rin ng system ang buong screen.</string>
+    <string name="nav_dock">I-dock ang lumulutang na button bar</string>
+    <string name="vs_sec_emulation">Emulation</string>
+    <string name="vs_sec_memory">Memory</string>
+    <string name="vs_sec_os_behavior">Pag-uugali ng OS</string>
+    <string name="vs_sec_hardware">Hardware</string>
+    <string name="vs_sec_os_image">OS image</string>
+    <string name="vs_sec_input">Input</string>
+    <string name="vs_sec_debug">Debug</string>
+    <string name="vs_vpn">Mga app na VPN</string>
+    <string name="vs_vpn_sub">Pinapayagan ang VPN app sa loob ng system na gumawa ng sariling tunnel. Habang aktibo ang tunnel, dumadaan dito ang TCP, UDP at DNS (IPv4 at IPv6). Naka-off habang naka-on ang HTTP debugger. Ilalapat sa susunod na buong start.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Awtomatiko</string>
+
+    <string name="setting_btn_export">I-export…</string>
+
+    <string name="setting_btn_import">I-import…</string>
+
+    <string name="setting_btn_browse">I-browse…</string>
+
+    <string name="setting_btn_reset">I-reset…</string>
+
+    <string name="vm_export_sub">I-save ang VM na ito bilang ‎.aessvm‎ file na maaari mong i-back up o ilipat sa ibang device. Ikaw ang magpapasya kung isasama ang system, mga setting ng VM at data ng user.</string>
+
+    <string name="vm_import_settings_sub">I-load ang mga setting ng VM mula sa ‎.aessvm‎ file papunta sa VM na ito. Hindi nagbabago ang firmware at data ng VM na ito.</string>
+
+    <string name="vmf_browse_sub">Tingnan ang mga file sa loob ng VM na ito. Kopyahin ang mga ito sa iyong device, magdagdag ng file mula rito, at gumawa, magpalit ng pangalan o magbura ng file at folder.</string>
+
+    <string name="vm_reset_sub">Permanenteng binubura ang mga guest app, account, setting at panloob na data (‎/data‎ at ‎/cache‎). Nananatili ang firmware, mga setting ng VM at ang shared SD card folder. Patayin muna ang VM.</string>
+
+    <string name="vmf_import_host">Mag-import ng mga file mula sa device</string>
+
+    <string name="vmf_importing">Nag-i-import ng mga file…</string>
+
+    <string name="vmf_import_destination">Kokopyahin ang mga file sa VM sa ‎/data/local/tmp‎. Itigil muna ang lahat ng tumatakbong VM.</string>
+
+    <string name="vmf_import_done">Nag-import ng %1$d file.</string>
+
+    <string name="vs_skin">Skin ng screen</string>
+
+    <string name="vs_skin_default">Default na skin: %1$s</string>
+
+    <string name="vs_skin_size">Default na screen ng guest: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Resolution ng skin (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Resolution ng skin (walang nakasaad ang skin na ito)</string>
+
+    <string name="th_vm_title">Skin para sa VM na ito</string>
+
+    <string name="th_vm_sub">Pumili ng skin ng device para lang sa VM na ito, o iwanan ang default na skin. Itinatakda ng skin ang screen ng guest sa resolution ng phone o tablet na ipinapakita.</string>
+
+    <string name="th_vm_default">Default na skin</string>
+
+    <string name="th_vm_default_sub">Ngayon: %1$s (pinili sa mga setting ng app)</string>
+
+    <string name="th_default_hint">Ito ang default na skin ng bawat VM; maaaring magsuot ang isang VM ng sarili nitong skin sa mga setting nito. Isinasaad ng bawat skin ang laki ng screen ng guest ng totoong device na ipinapakita.</string>
+
+    <string name="vi_mouse">Mouse</string>
+
+    <string name="vi_mouse_sub">Pinapalitan ng emulated touchpad ang touch screen: ang screen ang magiging mouse pad. Gagana sa susunod na full boot.</string>
+
+    <string name="vi_keyboard_sub">Isang emulated hardware keyboard at isang button ng keyboard (o ang mga key na iginuhit ng skin). Nananatili ang touch at mouse. Gagana sa susunod na full boot.</string>
+
+    <string name="sk_key_mode">Palitan ang display mode</string>
+
+    <string name="sk_key_mode_short">Mode</string>
+
+    <string name="sk_key_spen">S-Pen switch</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen side button</string>
+
+    <string name="sk_key_spen_button_short">Pindutan ng pen</string>
+
+    <string name="sk_keys_keyboard">Mga key ng keyboard</string>
+
+    <string name="sk_keys_keypad">Mga key ng keypad</string>
+
+    <string name="sk_keys_gamepad">Mga key ng gamepad (Xperia Play)</string>
+
+    <string name="sk_keys_back">Bumalik</string>
+
+    <string name="sk_mode_n">Mode %1$d</string>
+
+    <string name="sk_mode_add">Magdagdag ng pangalawang display mode</string>
+
+    <string name="sk_mode_remove">Alisin ang pangalawang display mode</string>
+
+    <string name="sk_pad_sub">Pumili ng key, pagkatapos hilahin ang dilaw na kahon papunta rito sa larawan. Gumagana ito habang nakabukas ang paraang iyon ng input sa mga setting ng machine; hindi bumubukas ang floating window nito.</string>
+
+    <string name="sk_help">Tulong</string>
+
+    <string name="sk_help_next">Susunod</string>
+
+    <string name="sk_help_done">Tapos</string>
+
+    <string name="sk_help_skip">Laktawan</string>
+
+    <string name="sk_help_page">%1$d sa %2$d</string>
+
+    <string name="sk_help_1_t">1. Idagdag ang larawan ng phone</string>
+
+    <string name="sk_help_2_t">2. Iayos ang screen</string>
+
+    <string name="sk_help_3_t">3. Resolution at density</string>
+
+    <string name="sk_help_4_t">4. Mga key sa larawan</string>
+
+    <string name="sk_help_5_t">5. LED, cutout at estilo</string>
+
+    <string name="sk_help_6_t">6. Pangalawang display mode (opsyonal)</string>
+
+    <string name="sk_help_1">I-tap ang "Magdagdag ng bagong PNG" (kanan sa baba) at pumili ng larawan ng phone. Pinakamainam ang PNG na transparent ang screen. Sinusubukan ng app na hanapin mismo ang screen.</string>
+
+    <string name="sk_help_2">Ang asul na bahagi ang pinagpapakitaan ng screen ng guest. Hilahin ito para ilipat, hilahin ang puting tuldok sa sulok para baguhin ang laki. Ang "Hanapin ang screen nang awtomatiko" sa ⋮ menu ay sumusubok muli.</string>
+
+    <string name="sk_help_3">I-tap ang "Pumili ng resolution" (kaliwa sa baba) at itakda ang laki at dpi ng screen na mayroon ang phone sa larawan. Pinapanatili ng asul na bahagi ang hugis habang binabago ang laki. Iwanang blangko ang dpi para sa awtomatikong halaga.</string>
+
+    <string name="fb_title_save">I-save sa folder</string>
+
+    <string name="fb_file_name">Pangalan ng file</string>
+
+    <string name="fb_replace_title">Palitan ang file?</string>
+
+    <string name="fb_replace_text">May %1$s na sa folder na ito. Palitan?</string>
+
+    <string name="fb_replace">Palitan</string>
+
+    <string name="fb_not_writable">Hindi maisusulatan ang folder na ito. Pumili ng iba.</string>
+
+    <string name="fb_search_truncated">Ipinapakita ang unang %1$d tugma. Mag-type ng mas marami sa pangalan para paliitin ang paghahanap.</string>
+
+    <string name="m_install_app">Mag-install ng app mula sa phone…</string>
+
+    <string name="m_install_app_sub">Kopyahin sa system ang APK ng app na naka-install na sa phone na ito at i-install ito.</string>
+
+    <string name="m_install_app_title">Pumili ng app mula sa phone na ito</string>
+
+    <string name="m_install_app_search">Maghanap ng apps</string>
+
+    <string name="m_install_app_empty">Walang nahanap na app</string>
+
+    <string name="m_install_app_done">Na-install ang %1$s</string>
+
+    <string name="m_install_app_start">Ini-install ang %1$s…</string>
+
+    <string name="m_install_app_no_apk">Hindi mabasa ang APK ng app na ito</string>
+
+    <string name="m_install_obb">Kinokopya ang data ng laro…</string>
+
+    <string name="m_install_bundle_empty">Walang nahanap na maaaring i-install na APK sa file na ito</string>
+
+    <string name="m_install_bundle_needs_api21">Hinahati ang file na ito sa ilang APK at nangangailangan ng Android 5.0 o mas bago</string>
+
+    <string name="m_install_abi_hint">Hindi tugma ang native libraries ng app (%1$s) sa system na ito, kaya maaaring hindi ito tumakbo.</string>
+
+    <string name="catalog_search">Maghanap ng ROM</string>
+
+    <string name="catalog_search_hint">Pangalan, bersyon, may-akda, paglalarawan</string>
+
+    <string name="catalog_search_close">Isara ang paghahanap</string>
+
+    <string name="catalog_search_clear">Burahin ang paghahanap</string>
+
+    <string name="catalog_search_empty">Walang ROM na tumutugma sa paghahanap mo.</string>
+
+    <string name="vmf_add_from_device">Magdagdag ng file mula sa device</string>
+
+    <string name="vmf_replace_from_device">Palitan mula sa device</string>
+
+    <string name="vmf_replace_confirm_title">Palitan ang file?</string>
+
+    <string name="vmf_replace_confirm">Palitan ang «%1$s» sa VM ng «%2$s» mula sa device? Mawawala ang lumang nilalaman.</string>
+
+    <string name="vmf_result_added">Naidagdag: %1$d. Ang nakuhang pangalan ay binigyan ng numero.</string>
+
+    <string name="vmf_result_replaced">Pinalitan ang «%1$s».</string>
+
+    <string name="vmf_working_add">Nagdadagdag…</string>
+
+    <string name="vmf_working_replace">Pinapalitan…</string>
+
+    <string name="sk_help_6">Ang "Magdagdag ng pangalawang display mode" sa ⋮ menu ay nagbibigay sa skin ng ibang anyo, halimbawa nakalabas na keyboard o bukás na foldable. Lumipat sa Mode 1 at Mode 2 gamit ang chips para i-edit ang bawat isa, at magdagdag ng "Palitan ang display mode" key sa bawat isa para makapagpalit ang VM. I-tap ang I-save kapag tapos na. Ang tulong na ito ay laging nasa likod ng ? sa itaas.</string>
+
+    <string name="vmf_replace_not_file">Karaniwang file lang ang maaaring palitan.</string>
+
+    <string name="vi_xperia_play_sub">Nagrerehistro ang slider switch ng Xperia Play sa guest at nagdadagdag ng button sa navigation bar na naglalabas at nagpapasok ng keypad. Habang nakalabas, may lumulutang na gamepad na nagpapadala ng mga key sa guest, at nakikita ng firmware na bukas ang slider (nilalaktawan ang keyguard). Hindi ginagaya ang analog touchpads. Para lang sa R800; kailangan ng buong restart ng VM.</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d resulta</item>
+        <item quantity="other">%d resulta</item>
+    </plurals>
+
+    <string name="sk_help_4">Sa ⋮ menu, piliin ang "Magdagdag ng hardware key": Back, Home, keyboard, keypad, gamepad o S-Pen switch. May lumalabas na dilaw na kahon sa ilalim ng screen: hilahin ito papunta sa button sa larawan at baguhin ang laki. Ang pagpindot sa lugar na iyon sa VM ay pumipindot sa key, at hindi lumalabas ang floating window nito. I-tap ang kahon para piliin, pagkatapos ay "Alisin ang piniling key".</string>
+
+    <string name="sk_help_5">Hilahin ang pulang LED tuldok sa kinaroroonan ng notification light ng phone. Ang icon ng sliders (kanan sa baba) ay nagbubukas ng mga kulay, sulok ng screen, camera cutout at overlay na larawan.</string>
+
+    <string name="vi_xperia_play">Slider at gamepad ng Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Ilabas ang gamepad ng Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan renderer</string>
+    <string name="vs_vulkan_sub">Nagbibigay sa 64-bit na guest ng Android 7.0+ ng Vulkan 1.0 driver na tumatakbo sa GPU ng telepono. Eksperimental: hindi pa nasusubukan sa totoong telepono. Magkakabisa sa susunod na pagsisimula.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Hanggang 32 UTF-16 unit, o 96 UTF-8 byte para sa ilang pangalang Unicode</string>
+    <string name="m_sms_sender_hint">Maglagay ng numero ng telepono o pangalan ng nagpadala. Ang mga pangalang lampas sa limitasyon ng modem ay diretso sa inbox ng guest.</string>
+    <string name="m_sms_inbox_saved">Naidagdag ang SMS sa inbox ng guest</string>
 </resources>

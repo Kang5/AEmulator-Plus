@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Forma do ecrã</string>
+    <string name="sk_round">Ecrã redondo</string>
+    <string name="sk_round_sub">O convidado aparece através de um círculo (um relógio). Os cantos da área do ecrã continuam a ser a imagem do skin e os toques aí não chegam ao convidado. O ecrã do convidado fica quadrado.</string>
+    <string name="sk_rotation">Rodar o ecrã</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Desenha o ecrã do convidado rodado no sentido horário dentro da área do ecrã, como um ecrã montado de lado no telemóvel. O toque acompanha-o. Só a imagem é rodada: a ROM, a sua orientação e a sua resolução mantêm-se, e as capturas de ecrã conservam a orientação própria do convidado. A seta no editor mostra para onde aponta o topo do ecrã do convidado.</string>
+    <string name="sk_soft">Botões de software</string>
+    <string name="sk_soft_sub">Remove deste skin as teclas Voltar, Início e Menu da própria aplicação e não acrescenta nada à imagem. A barra de navegação no ecrã é ativada automaticamente sempre que este skin é mostrado, independentemente da definição da barra de navegação da VM.</string>
+</resources>

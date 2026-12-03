@@ -49,4 +49,13 @@ Templates: `${host} ${path} ${method} ${url} ${query.X} ${form.X} ${header.X} ${
 * An app that pins its server's certificate or ships its own trust list refuses the CA: the log says "TLS handshake with the guest
   failed"; add the host to `tlsPassthrough`.
 * qemu engine: only ports 80/443 and the extra ports are seen; hard-coded IP addresses (no DNS) are seen without a host name.
+* Android 17 guests: apps that target API 37 require Certificate Transparency for every certificate that chains to a system-store
+  CA, and the debugger's certificates carry no SCTs. Android switches CT enforcement off when the device has no CT log list, so
+  while the debugger is on the guest's lists (`data/misc/keychain/ct/*/current/log_list.{json,ctfb}` and any copy under the Conscrypt
+  module or `system/etc`) are renamed to `*.aemu-ct-off` at each start and put back when the debugger is off. The log says
+  which lists were set aside, or that there was none. If a guest still refuses the CA, look at that line first.
+* Chrome, Cronet and WebView refuse a leaf certificate valid for more than 398 days (`net::ERR_CERT_VALIDITY_TOO_LONG`), and on Android that
+  rule also applies to a CA put into the system store. So a client that speaks TLS 1.2 or newer gets a leaf that starts 30 days before the host's
+  now and lasts 397 days (minted in memory on demand, renewed after 300 days); only a TLS 1.0/1.1-only client (very old firmware, clock often
+  wrong, no such rule) gets the 1970 to 2049 window. The CA itself keeps 1970 to 2049.
 * SSL 3.0-only clients are not served. Android 1.x `cacerts.bks` is only rewritten when it is a plain certificate store.

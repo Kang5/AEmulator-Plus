@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Forma de la pantalla</string>
+    <string name="sk_round">Pantalla redonda</string>
+    <string name="sk_round_sub">El invitado se muestra a través de un círculo (un reloj). Las esquinas del área de pantalla siguen siendo la imagen del skin, y los toques allí no llegan al invitado. La pantalla del invitado se hace cuadrada.</string>
+    <string name="sk_rotation">Girar la pantalla</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Dibuja la pantalla del invitado girada en sentido horario dentro del área de pantalla, como una pantalla montada de lado en el teléfono. El tacto la sigue. Solo se gira la imagen: la ROM, su orientación y su resolución se mantienen, y las capturas conservan la orientación propia del invitado. La flecha del editor muestra hacia dónde apunta la parte superior de la pantalla del invitado.</string>
+    <string name="sk_soft">Botones de software</string>
+    <string name="sk_soft_sub">Quita de este skin las teclas propias de la app Atrás, Inicio y Menú y no añade nada a la imagen. La barra de navegación en pantalla se activa automáticamente siempre que se muestre este skin, sea cual sea el ajuste de barra de navegación de la VM.</string>
+</resources>

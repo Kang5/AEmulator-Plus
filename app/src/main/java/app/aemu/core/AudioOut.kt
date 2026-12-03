@@ -16,7 +16,7 @@ import java.io.FileInputStream
 class AudioOut(
     private val paths: VmPaths,
     private val log: (String) -> Unit,
-    private val rate: Int = RATE,
+    val rate: Int = RATE,
     /** guest PCM channel; MediaTek keeps /dev/eac for its own driver, so ours is /dev/aemu_pcm there */
     private val dev: String = "dev/eac",
 ) {

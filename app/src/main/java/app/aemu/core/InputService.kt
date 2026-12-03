@@ -3,6 +3,12 @@ package app.aemu.core
 
 import android.os.Process
 import android.os.SystemClock
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
+import android.system.StructPollfd
+import java.io.File
+import java.io.FileDescriptor
 import java.io.OutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -162,6 +168,49 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
             } finally { list.remove(me); me.close() }
         }
     private val padServer = deviceServer("dev/aemu_touchpad", "touchpad", padClients)
+
+    /**
+     * Added for AEmulator Plus, 2026-11-30. Windows 10 Mobile "Project A": the guest has no evdev touch screen. Windows sends every
+     * app's input over its "UserInput" ADSS channel as 28-byte records (seven native-endian int32: type KEY 0 / TOUCH 1 / FOCUS 2 /
+     * SCROLL 3 / HOVER 4, state, id or scancode, absX, absY, relX, relY; touch state 0 = up, 2 = down or move). The guest shim
+     * (adss.h) connects to dev/aemu_adssinput and copies the records into the UserInput channels, so touch and keys go there.
+     */
+    @Volatile var astoria = false
+    private val adssClients = CopyOnWriteArrayList<Client>()
+    private val adssServer = deviceServer("dev/aemu_adssinput", "adss input", adssClients)
+    private val adssDown = HashMap<Int, P>()
+
+    private fun adssRecord(type: Int, state: Int, id: Int, x: Int, y: Int): ByteArray =
+        ByteBuffer.allocate(28).order(ByteOrder.nativeOrder()).apply {
+            putInt(type); putInt(state); putInt(id); putInt(x); putInt(y); putInt(0); putInt(0)
+        }.array()
+
+    @Synchronized
+    private fun adssTouch(now: List<P>) {
+        val live = now.take(5)
+        val out = java.io.ByteArrayOutputStream()
+        for ((id, last) in adssDown.toList()) if (live.none { it.id == id }) { out.write(adssRecord(1, 0, id, last.x, last.y)); adssDown.remove(id) }
+        for (p in live) { out.write(adssRecord(1, 2, p.id, p.x, p.y)); adssDown[p.id] = p }
+        if (out.size() > 0) { val a = out.toByteArray(); record(a); sent++; for (c in adssClients) c.post(a) }
+    }
+
+    /** Windows virtual-key codes: the firmware's AppTemplate.kl is a VK -> Android key map (HOME is 44, BACK 166, volume 174/175). */
+    private val linuxToVk: Map<Int, Int> by lazy {
+        val m = HashMap<Int, Int>()
+        m[KEY_HOME] = 44; m[172] = 44; m[158] = 166; m[114] = 174; m[115] = 175; m[113] = 173
+        m[1] = 27; m[14] = 8; m[15] = 9; m[28] = 13; m[57] = 32; m[111] = 46
+        m[103] = 38; m[108] = 40; m[105] = 37; m[106] = 39
+        for ((i, c) in "1234567890".withIndex()) m[2 + i] = c.code
+        for ((row, start) in listOf("QWERTYUIOP" to 16, "ASDFGHJKL" to 30, "ZXCVBNM" to 44)) for ((i, c) in row.withIndex()) m[start + i] = c.code
+        m
+    }
+
+    private fun adssKey(code: Int, down: Boolean) {
+        val vk = linuxToVk[code] ?: return      // Menu, App switch and the like have no Windows key behind them
+        val a = adssRecord(0, if (down) 1 else 0, vk, 0, 0)
+        record(a); sent++
+        for (c in adssClients) c.post(a)
+    }
     private val keyboardServer = deviceServer("dev/aemu_keyboard", "keyboard", keyboardClients)
 
     /**
@@ -418,6 +467,8 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
         serveMouseKeyboard()
         serveSpen()
         serveSlider()
+        astoria = HyperVGraphics.isTree(paths.root)   // every boot path calls serve(), not only the one GuestVm sets it in
+        if (astoria) adssServer.start(log)
         val ok = server.start(log)
         if (trackballEnabled) {
             // An emulator-owned node: no vendor library or original image is patched.
@@ -457,9 +508,12 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
     }
 
     fun stop() {
+        sink?.let { runCatching { Os.close(it) } }
+        sink = null
         server.stop()
         trackballServer.stop()
-        padServer.stop(); keyboardServer.stop(); penServer.stop()
+        padServer.stop(); keyboardServer.stop(); penServer.stop(); adssServer.stop()
+        adssClients.forEach { it.close() }; adssClients.clear(); adssDown.clear()
         (padClients + keyboardClients + penClients).forEach { it.close() }
         padClients.clear(); keyboardClients.clear(); penClients.clear()
         trackballClients.forEach { runCatching { it.out.close() } }
@@ -470,7 +524,19 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
 
     @Synchronized
     fun touch(now: List<P>, force: Boolean = false) {
-        if (!touchEnabled) { pending = null; return }
+        if (astoria) { adssTouch(now); return }
+        val recoverySink = sink
+
+        if (!touchEnabled || (clients.isEmpty() && (recoverySink == null || !recoveryFifoHasReader(recoverySink)))) {
+            pending = null
+            lastSentPts = emptyList()
+            lastIds = emptyList()
+            wasDown = false
+            slotTrackingId.fill(-1)
+            bActive = false
+            bId = -1
+            return
+        }
         // Real touch panels report only when a finger moves. A held finger (typing on the soft keyboard) used to
         // be re-sent as identical frames; 1.5/1.6 hand every one to the IME window and wait for it to finish the
         // event, so a slow IME (AxT9) fell behind and the whole screen stopped taking input.
@@ -521,7 +587,32 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
     }
 
     /** Extra consumer of the raw input_event stream (recovery mode: a FIFO the guest reads as /dev/input/event0). */
-    @Volatile var sink: java.io.OutputStream? = null
+    @Volatile private var sink: FileDescriptor? = null
+
+    fun openRecoveryFifo(file: File) {
+        val flags = OsConstants.O_NONBLOCK or OsConstants.O_CLOEXEC
+        val bootstrapReader: FileDescriptor
+
+        Os.mkfifo(file.path, "600".toInt(8))
+        bootstrapReader = Os.open(file.path, OsConstants.O_RDONLY or flags, 0)
+        try {
+            sink = Os.open(file.path, OsConstants.O_WRONLY or flags, 0)
+        } finally {
+            Os.close(bootstrapReader)
+        }
+    }
+
+    private fun recoveryFifoHasReader(fd: FileDescriptor): Boolean {
+        val status = StructPollfd()
+        val errors = OsConstants.POLLERR or OsConstants.POLLHUP or OsConstants.POLLNVAL
+
+        status.fd = fd
+        status.events = OsConstants.POLLOUT.toShort()
+        return runCatching {
+            Os.poll(arrayOf(status), 0)
+            (status.revents.toInt() and errors) == 0
+        }.getOrDefault(false)
+    }
 
     /**
      * The recovery behind [sink] reads touch as multitouch protocol B (LG's swipe gestures): ABS_MT_SLOT, a
@@ -645,6 +736,7 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
     fun typeKey(code: Int, down: Boolean) = sendKey(code, down, viaKeyboard = mouseEnabled || keyboardEnabled)
 
     private fun sendKey(code: Int, down: Boolean, viaKeyboard: Boolean) {
+        if (astoria) { adssKey(code, down); return }
         val b = ByteBuffer.allocate(2 * EV).order(ByteOrder.LITTLE_ENDIAN)
         put(b, EV_KEY, keyAlias[code] ?: code, if (down) 1 else 0)
         put(b, EV_SYN, SYN_REPORT, 0)
@@ -805,10 +897,15 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
         b.flip(); b.get(a); b.clear()
         // the FIFO is non-blocking: while the recovery is not reading yet (or stalls) a full pipe drops events
         // instead of freezing the UI thread; a frame is below PIPE_BUF, so it is written whole or not at all
-        sink?.let { s ->
-            try { s.write(a); s.flush() } catch (e: java.io.IOException) {
-                val full = (e.cause as? android.system.ErrnoException)?.errno == android.system.OsConstants.EAGAIN
-                if (!full) sink = null
+        sink?.let { fd ->
+            if (!recoveryFifoHasReader(fd)) return@let
+            try {
+                Os.write(fd, a, 0, a.size)
+            } catch (e: ErrnoException) {
+                if (e.errno != OsConstants.EAGAIN && e.errno != OsConstants.EPIPE && sink === fd) {
+                    sink = null
+                    runCatching { Os.close(fd) }
+                }
             }
         }
         val w = widen(a)
@@ -833,7 +930,7 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
     }
     @Synchronized fun recentEvents(): List<String> = recent.toList()
 
-    fun inputModeInfo(): String = "mouse=$mouseEnabled keyboardInput=$keyboardEnabled touchpad=${padClients.size} keyboard=${keyboardClients.size} spen=$spenEnabled mode=$spenMode clients=${penClients.size} xperiaPlay=$xperiaPlayEnabled slider=${if (sliderOpen) "open" else "shut"} sliderClients=${sliderClients.size}"
+    fun inputModeInfo(): String = "mouse=$mouseEnabled keyboardInput=$keyboardEnabled touchpad=${padClients.size} keyboard=${keyboardClients.size} spen=$spenEnabled mode=$spenMode clients=${penClients.size} adss=${adssClients.size} xperiaPlay=$xperiaPlayEnabled slider=${if (sliderOpen) "open" else "shut"} sliderClients=${sliderClients.size}"
 
     fun clientInfo(): String = clients.joinToString { "pid ${it.pid}${if (it.dropped > 0) " (dropped ${it.dropped} frames: guest does not read this descriptor)" else ""}" }
 

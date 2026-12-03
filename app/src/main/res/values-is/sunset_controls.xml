@@ -19,6 +19,8 @@
     <string name="nav_left">D-pad vinstri</string>
     <string name="nav_right">D-pad hægri</string>
     <string name="nav_center">D-pad miðja</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Stýrikúla</string>
     <string name="nav_trackball_sub">Strjúktu um hringinn fyrir ofan leiðsagnarstikuna til að rúlla; ýttu til að velja.</string>
     <string name="nav_dpad_mode">Örvatakkahamur</string>

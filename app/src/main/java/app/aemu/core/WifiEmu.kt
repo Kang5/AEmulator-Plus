@@ -19,6 +19,11 @@ import java.util.Properties
 object WifiEmu {
     const val DEFAULT_SSID = "AEmulator-WiFi"
     const val SSID_MAX_BYTES = 32
+    const val LONG_SSID_MIN_API = 34
+    private const val SSID_MAX_TEXT_UNITS = 32
+    private const val EMULATED_SSID_MAX_BYTES = SSID_MAX_TEXT_UNITS * 3
+
+    fun ssidMaxBytes(api: Int): Int = if (api >= LONG_SSID_MIN_API) EMULATED_SSID_MAX_BYTES else SSID_MAX_BYTES
     const val PASSWORD_MIN = 8
     const val PASSWORD_MAX = 63
 
@@ -74,18 +79,21 @@ object WifiEmu {
     fun offered(img: GuestImage, binder64: Boolean = false) =
         supported(img.effective(binder64).engine, img.api, recovery = false, nativeUi = false)
 
-    /** SSID: any printable text, at most 32 bytes in UTF-8 (the 802.11 limit); never cut in the middle of a character. */
-    fun cleanSsid(v: String): String {
+    fun cleanSsid(v: String, api: Int = 0): String {
         val sb = StringBuilder()
+        val maxBytes = ssidMaxBytes(api)
         var bytes = 0
         var i = 0
         while (i < v.length) {
             val cp = v.codePointAt(i)
-            i += Character.charCount(cp)
-            if (cp < 0x20 || cp == 0x7f || Character.isISOControl(cp)) continue
+            val units = Character.charCount(cp)
             val n = String(Character.toChars(cp)).toByteArray(Charsets.UTF_8).size
-            if (bytes + n > SSID_MAX_BYTES) break
-            sb.appendCodePoint(cp); bytes += n
+
+            i += units
+            if (Character.isISOControl(cp)) continue
+            if (bytes + n > maxBytes || sb.length + units > SSID_MAX_TEXT_UNITS) break
+            sb.appendCodePoint(cp)
+            bytes += n
         }
         return sb.toString()
     }
@@ -158,8 +166,8 @@ object WifiEmu {
     }
 
     /** What the guest service reads. An invalid passphrase (1..7 characters) is not silently turned into an open network. */
-    fun properties(s: VmSettings): Properties {
-        val ssid = cleanSsid(s.wifiSsid).ifEmpty { DEFAULT_SSID }
+    fun properties(s: VmSettings, api: Int = 0): Properties {
+        val ssid = cleanSsid(s.wifiSsid, api).ifEmpty { DEFAULT_SSID }
         return Properties().apply {
             setProperty("ssid", ssid)
             setProperty("secured", secured(s).toString())
@@ -179,9 +187,9 @@ object WifiEmu {
             setProperty("rssi", rssiFor(s.wifiSignal).toString())
             setProperty("speed", "72")
             setProperty("frequency", when (s.wifiBand) { WifiBand.GHZ24 -> "2437"; WifiBand.GHZ6 -> "5955"; else -> "5180" })
-            val extras = usableExtras(s)
+            val extras = usableExtras(s, api)
             if (extras.isNotEmpty()) setProperty("extras", extras.joinToString("\n") {
-                val n = cleanSsid(it.ssid)
+                val n = cleanSsid(it.ssid, api)
                 val sec = if (it.security == WifiSecurity.NONE) "none" else it.security.id
                 "${hex(n)}|${if (it.security == WifiSecurity.NONE) "" else hex(it.password)}|${rssiFor(it.signal)}|${bssid(n)}|$sec|${speedKbps(it.speed) ?: 0}|${it.band.id}|${it.standard.id}"
             })
@@ -199,16 +207,19 @@ object WifiEmu {
     private fun hex(v: String) = v.toByteArray(Charsets.UTF_8).joinToString("") { "%02x".format(it) }
 
     /** The extra networks that can actually be offered: named, a valid passphrase, no repeated name. */
-    fun usableExtras(s: VmSettings): List<WifiNetworkDef> {
-        val seen = HashSet<String>().apply { add(cleanSsid(s.wifiSsid).ifEmpty { DEFAULT_SSID }) }
-        return s.wifiExtra.take(MAX_EXTRA).filter { cleanSsid(it.ssid).isNotEmpty() && credentialValid(it.security, it.password) && speedValid(it.speed) && seen.add(cleanSsid(it.ssid)) }
+    fun usableExtras(s: VmSettings, api: Int = 0): List<WifiNetworkDef> {
+        val seen = hashSetOf(cleanSsid(s.wifiSsid, api).ifEmpty { DEFAULT_SSID })
+
+        return s.wifiExtra.take(MAX_EXTRA).filter {
+            val ssid = cleanSsid(it.ssid, api)
+
+            ssid.isNotEmpty() && credentialValid(it.security, it.password) && speedValid(it.speed) && seen.add(ssid)
+        }
     }
 
     /** Whether every extra network on the screen is complete (a name, no short passphrase, no duplicate name). */
-    fun extrasValid(s: VmSettings): Boolean {
-        val names = HashSet<String>().apply { add(cleanSsid(s.wifiSsid)) }
-        return s.wifiExtra.all { cleanSsid(it.ssid).isNotEmpty() && credentialValid(it.security, it.password) && speedValid(it.speed) && names.add(cleanSsid(it.ssid)) }
-    }
+    fun extrasValid(s: VmSettings, api: Int = 0): Boolean =
+        usableExtras(s, api).size == s.wifiExtra.size
 
     /** dBm for [bars] of 4: Android's calculateSignalLevel maps -100..-55 dBm onto the bars, -48 is "full" (the old fixed value). */
     fun rssiFor(bars: Int): Int = when (bars.coerceIn(1, MAX_BARS)) { 1 -> -84; 2 -> -74; 3 -> -63; else -> -48 }
@@ -216,12 +227,13 @@ object WifiEmu {
     fun encode(p: Properties): ByteArray = ByteArrayOutputStream().also { p.store(it, "AEmulator Wi-Fi") }.toByteArray()
 
     /** Writes (or, when emulation is off or impossible, removes) the settings file of the guest in [root]. */
-    fun write(root: File, s: VmSettings, active: Boolean) {
+    fun write(root: File, s: VmSettings, active: Boolean, api: Int = 0) {
         val f = File(root, FILE)
+        val tmp = File(f.parentFile, f.name + ".tmp")
+
         if (!active) { f.delete(); return }
         f.parentFile?.mkdirs()
-        val tmp = File(f.parentFile, f.name + ".tmp")
-        tmp.writeBytes(encode(properties(s)))
+        tmp.writeBytes(encode(properties(s, api)))
         tmp.setReadable(true, false)
         if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f) }
     }

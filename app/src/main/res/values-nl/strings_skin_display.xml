@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Schermvorm</string>
+    <string name="sk_round">Rond scherm</string>
+    <string name="sk_round_sub">De gast verschijnt door een cirkel (een horloge). De hoeken van het schermgebied blijven het skinbeeld en aanrakingen daar bereiken de gast niet. Het gastscherm wordt vierkant gemaakt.</string>
+    <string name="sk_rotation">Scherm draaien</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Tekent het scherm van de gast met de klok mee gedraaid binnen het schermgebied, als een scherm dat zijwaarts in de telefoon is gemonteerd. Aanraking volgt mee. Alleen het beeld wordt gedraaid: de ROM, de oriëntatie en de resolutie blijven zoals ze zijn, en schermafbeeldingen behouden de eigen oriëntatie van de gast. De pijl in de editor toont waar de bovenkant van het gastscherm naartoe wijst.</string>
+    <string name="sk_soft">Softwareknoppen</string>
+    <string name="sk_soft_sub">Verwijdert de eigen Terug-, Home- en Menutoetsen van de app uit deze skin en voegt niets toe aan het beeld. De navigatiebalk op het scherm wordt automatisch ingeschakeld wanneer deze skin wordt getoond, ongeacht de instelling voor de navigatiebalk van de VM.</string>
+</resources>

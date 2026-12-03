@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad вліво</string>
     <string name="nav_right">D-pad вправо</string>
     <string name="nav_center">D-pad центр</string>
+    <string name="nav_call">Виклик</string>
+    <string name="nav_end_call">Завершити виклик</string>
     <string name="nav_trackball">Трекбол</string>
     <string name="nav_trackball_sub">Проведіть пальцем по колу над панеллю навігації, щоб покотити; торкніться, щоб вибрати.</string>
     <string name="nav_dpad_mode">Режим клавіш зі стрілками</string>

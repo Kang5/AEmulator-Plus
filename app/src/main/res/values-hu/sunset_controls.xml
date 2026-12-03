@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad balra</string>
     <string name="nav_right">D-pad jobbra</string>
     <string name="nav_center">D-pad közép</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Húzza az ujját a navigációs sáv feletti körön a gördítéshez; koppintson a kiválasztáshoz.</string>
     <string name="nav_dpad_mode">Nyílbillentyű mód</string>

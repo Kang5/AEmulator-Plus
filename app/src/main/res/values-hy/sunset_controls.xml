@@ -19,6 +19,8 @@
     <string name="nav_left">D-pad ձախ</string>
     <string name="nav_right">D-pad աջ</string>
     <string name="nav_center">D-pad կենտրոն</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Թրեքբոլ</string>
     <string name="nav_trackball_sub">Սահեցրեք մատը նավիգացիոն վահանակից վերև գտնվող շրջանի վրա՝ գլորելու համար. հպեք՝ ընտրելու համար։</string>
     <string name="nav_dpad_mode">Սլաքների ստեղների ռեժիմ</string>

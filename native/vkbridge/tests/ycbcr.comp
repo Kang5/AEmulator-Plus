@@ -1,0 +1,9 @@
+#version 450
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 0) uniform sampler2D tex;       // an immutable sampler with a ycbcr conversion
+layout(std430, set = 0, binding = 1) buffer Out { uint px[]; } dst;
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    vec4 c = textureLod(tex, (vec2(p) + 0.5) / 8.0, 0.0);
+    dst.px[p.y * 8 + p.x] = packUnorm4x8(c);
+}

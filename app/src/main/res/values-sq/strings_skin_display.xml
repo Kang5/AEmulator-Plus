@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Forma e ekranit</string>
+    <string name="sk_round">Ekran i rrumbullakët</string>
+    <string name="sk_round_sub">I ftuari shfaqet përmes një rrethi (një ore). Qoshet e zonës së ekranit mbeten imazhi i skinit dhe prekjet atje nuk i arrijnë të ftuarit. Ekrani i të ftuarit bëhet katror.</string>
+    <string name="sk_rotation">Rrotullo ekranin</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">E vizaton ekranin e të ftuarit të rrotulluar në kahun e akrepave të orës brenda zonës së ekranit, si një ekran i montuar anash në telefon. Prekja e ndjek. Rrotullohet vetëm imazhi: ROM-i, orientimi dhe rezolucioni i tij mbeten siç janë, dhe pamjet e ekranit ruajnë orientimin e vetë të ftuarit. Shigjeta në redaktues tregon ku drejtohet maja e ekranit të të ftuarit.</string>
+    <string name="sk_soft">Butona softuerikë</string>
+    <string name="sk_soft_sub">Heq nga ky skin tastet e vetë aplikacionit Prapa, Kreu dhe Menuja dhe nuk shton asgjë në imazh. Shiriti i navigimit në ekran aktivizohet automatikisht sa herë që shfaqet ky skin, pavarësisht nga cilësimi i shiritit të navigimit të VM-së.</string>
+</resources>

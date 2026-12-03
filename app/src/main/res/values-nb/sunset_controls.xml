@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad venstre</string>
     <string name="nav_right">D-pad høyre</string>
     <string name="nav_center">D-pad midten</string>
+    <string name="nav_call">Ring</string>
+    <string name="nav_end_call">Legg på</string>
     <string name="nav_trackball">Styrekule</string>
     <string name="nav_trackball_sub">Sveip i sirkelen over navigasjonslinjen for å rulle; trykk for å velge.</string>
     <string name="nav_dpad_mode">Piltastmodus</string>

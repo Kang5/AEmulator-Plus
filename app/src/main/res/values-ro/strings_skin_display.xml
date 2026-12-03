@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Forma ecranului</string>
+    <string name="sk_round">Ecran rotund</string>
+    <string name="sk_round_sub">Oaspetele apare printr-un cerc (un ceas). Colțurile zonei ecranului rămân imaginea skin-ului, iar atingerile de acolo nu ajung la oaspete. Ecranul oaspetelui devine pătrat.</string>
+    <string name="sk_rotation">Rotește ecranul</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Desenează ecranul oaspetelui rotit în sensul acelor de ceasornic în zona ecranului, ca un ecran montat lateral în telefon. Atingerea îl urmează. Se rotește doar imaginea: ROM-ul, orientarea și rezoluția lui rămân neschimbate, iar capturile de ecran păstrează orientarea proprie a oaspetelui. Săgeata din editor arată încotro indică partea de sus a ecranului oaspetelui.</string>
+    <string name="sk_soft">Butoane software</string>
+    <string name="sk_soft_sub">Elimină din acest skin tastele proprii ale aplicației Înapoi, Acasă și Meniu și nu adaugă nimic la imagine. Bara de navigare de pe ecran se activează automat ori de câte ori este afișat acest skin, indiferent de setarea barei de navigare a VM-ului.</string>
+</resources>

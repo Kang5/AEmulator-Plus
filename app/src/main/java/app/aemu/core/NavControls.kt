@@ -5,7 +5,9 @@ enum class NavButton(val id: String, val scanCode: Int) {
     BACK("back", 158), HOME("home", 102), RECENTS("recents", 580), MENU("menu", 139),
     SEARCH("search", 217), POWER("power", 116), VOLUME_DOWN("volume_down", 114),
     VOLUME_UP("volume_up", 115), UP("up", 103), DOWN("down", 108),
-    LEFT("left", 105), RIGHT("right", 106), CENTER("center", 353);
+    LEFT("left", 105), RIGHT("right", 106), CENTER("center", 353),
+    /** Green and red phone keys of feature-phone era handsets: KEY_SEND (CALL) and KEY_END (ENDCALL). */
+    CALL("call", 231), END_CALL("end_call", 107);
 }
 
 object NavControls {

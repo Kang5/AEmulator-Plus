@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekran şekli</string>
+    <string name="sk_round">Yuvarlak ekran</string>
+    <string name="sk_round_sub">Konuk bir daire (saat) içinden görünür. Ekran alanının köşeleri skin resmi olarak kalır ve oradaki dokunuşlar konuğa ulaşmaz. Konuk ekranı kare yapılır.</string>
+    <string name="sk_rotation">Ekranı döndür</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Konuğun ekranını ekran alanı içinde saat yönünde döndürülmüş olarak çizer, telefonda yan monte edilmiş bir ekran gibi. Dokunma onu izler. Yalnızca görüntü döndürülür: ROM, yönü ve çözünürlüğü olduğu gibi kalır ve ekran görüntüleri konuğun kendi yönünü korur. Düzenleyicideki ok, konuk ekranının üstünün nereye baktığını gösterir.</string>
+    <string name="sk_soft">Yazılım düğmeleri</string>
+    <string name="sk_soft_sub">Bu skinden uygulamanın kendi Geri, Ana Sayfa ve Menü tuşlarını kaldırır ve resme hiçbir şey eklemez. Bu skin gösterildiğinde, VM\'nin gezinme çubuğu ayarı ne olursa olsun ekrandaki gezinme çubuğu otomatik olarak açılır.</string>
+</resources>

@@ -587,4 +587,265 @@
     <string name="vs_gl_trace_sub">Κρατά στη μνήμη τις τελευταίες 16.000 κλήσεις της γέφυρας GPU με το σφάλμα GL και την κατάσταση κάθε σχεδίασης και τις προσθέτει στην εξαγωγή αρχείων καταγραφής ως gl-trace.txt. Επιβραδύνει ελαφρώς τη σχεδίαση, οπότε συνήθως αφήστε το ανενεργό. Ανοίξτε την οθόνη που σχεδιάζεται λάθος και μετά εξαγάγετε τα αρχεία καταγραφής. Ισχύει στην επόμενη εκκίνηση.</string>
     <string name="vs_folder_share">Κοινή χρήση φακέλου</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Πρόσθετες ιδιότητες εκκίνησης</string>
+    <string name="vs_boot_props_sub">Ένα key=value ανά γραμμή, περνά στο σύστημα κατά την εκκίνηση όπως κάνει ο bootloader του τηλεφώνου (το MIUI επιλέγει από αυτά όνομα, περιοχή, ταπετσαρίες και προεγκατεστημένες εφαρμογές). Αντιγράψτε τα από το πραγματικό τηλέφωνο με getprop, π.χ. ro.boot.hwc, ro.boot.hwversion και ro.boot.product.hardware.sku. Εφαρμόζεται στην επόμενη εκκίνηση.</string>
+    <string name="vs_wifi_network_n">Δίκτυο %1$d</string>
+    <string name="vs_wifi_extra_dup">Αυτό το όνομα χρησιμοποιείται ήδη από άλλο δίκτυο</string>
+    <string name="vs_wifi_extra_remove">Αφαίρεση</string>
+    <string name="vs_wifi_count">Αριθμός δικτύων</string>
+    <string name="vs_wifi_count_sub">+ προσθέτει δίκτυο στο τέλος, − αφαιρεί το τελευταίο</string>
+    <string name="vs_wifi_security">Ασφάλεια</string>
+    <string name="vs_wifi_sec_none">Κανένα (ανοιχτό)</string>
+    <string name="vs_wifi_secure_sub">8–63 χαρακτήρες</string>
+    <string name="vs_wifi_password_need">Χρησιμοποιήστε 8–63 χαρακτήρες</string>
+    <string name="vs_wifi_auto">Αυτόματη σύνδεση</string>
+    <string name="vs_wifi_auto_sub">Συνδέεται με το πρώτο δίκτυο κατά την εκκίνηση. Ανενεργό: η VM ξεκινά χωρίς Wi-Fi (χωρίς internet) μέχρι να συνδεθείτε σε κάποιο από τις δικές της ρυθμίσεις. Οι αλλαγές στα δίκτυα ισχύουν όσο η VM τρέχει.</string>
+    <string name="vs_wifi_speed">Όριο ταχύτητας</string>
+    <string name="vs_wifi_speed_hint">π.χ. 50</string>
+    <string name="vs_wifi_speed_none">Χωρίς όριο</string>
+    <string name="vs_wifi_speed_set">Ταχύτητα σύνδεσης %1$s</string>
+    <string name="vs_wifi_speed_error">Πληκτρολογήστε αριθμό (έως 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Είναι ενημέρωση A/B (payload.bin). Για να ξαναχτιστεί η παλιά εικόνα %1$s, η εφαρμογή χρειάζεται το πλήρες firmware από το οποίο εισήχθη αυτό το VM (το OTA zip ή payload.bin του). Διαβάζεται μόνο και απαιτεί ελεύθερο χώρο κατά την ενημέρωση.</string>
+    <string name="vs_ota_pick_base">Επιλογή βασικού firmware…</string>
+    <string name="vs_ota_base_chosen">Επιλέχθηκε βασικό firmware (πατήστε για αλλαγή)</string>
+    <string name="vs_wifi_band">Ζώνη συχνοτήτων</string>
+    <string name="vs_wifi_standard">Πρότυπο Wi-Fi</string>
+    <string name="ota_auto_title">Ενημέρωση συστήματος</string>
+    <string name="ota_auto_preparing">Έλεγχος του πακέτου ενημέρωσης…</string>
+    <string name="ota_auto_working">Εγκατάσταση της ενημέρωσης… %1$s</string>
+    <string name="ota_auto_failed_title">Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης</string>
+    <string name="ota_auto_failed">%1$s\n\nΤο σύστημα έμεινε όπως ήταν.</string>
+    <string name="ota_auto_boot">Εκκίνηση συστήματος</string>
+    <string name="ota_auto_recovery">Άνοιγμα recovery</string>
+    <string name="th_brand_other">Άλλες μάρκες</string>
+    <string name="sk_dpi">Πυκνότητα (dpi)</string>
+    <string name="sk_dpi_sub">Κενό = αυτόματο: το πραγματικό τηλέφωνο από το οποίο πήρε το όνομα το skin, αλλιώς εκτίμηση από το μέγεθος.</string>
+    <string name="sk_dpi_auto">Κενό = αυτόματο (%1$d dpi για αυτό το μέγεθος).</string>
+    <string name="sk_cutout">Αποκοπή κάμερας</string>
+    <string name="sk_cutout_none">Κανένα</string>
+    <string name="sk_cutout_notch">Εγκοπή (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Οπή στο κέντρο (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Οπή αριστερά (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Σταγονοειδής εγκοπή</string>
+    <string name="sk_overlay_pick">Εικόνα επικάλυψης…</string>
+    <string name="sk_overlay_remove">Αφαίρεση επικάλυψης</string>
+    <string name="sk_overlay_note">Ένα PNG με διαφανείς περιοχές, τεντωμένο πάνω από την οθόνη του συστήματος αυτού του skin και σχεδιασμένο μετά την αποκοπή. Μόνο σχέδιο: το σύστημα βλέπει ακόμη όλη την οθόνη.</string>
+    <string name="nav_dock">Αγκύρωση της αιωρούμενης γραμμής κουμπιών</string>
+    <string name="vs_sec_emulation">Εξομοίωση</string>
+    <string name="vs_sec_memory">Μνήμη</string>
+    <string name="vs_sec_os_behavior">Συμπεριφορά λειτουργικού</string>
+    <string name="vs_sec_hardware">Υλικό</string>
+    <string name="vs_sec_os_image">Εικόνα λειτουργικού</string>
+    <string name="vs_sec_input">Είσοδος</string>
+    <string name="vs_sec_debug">Αποσφαλμάτωση</string>
+    <string name="vs_vpn">Εφαρμογές VPN</string>
+    <string name="vs_vpn_sub">Επιτρέπει σε εφαρμογή VPN μέσα στο σύστημα να φτιάξει το τούνελ της. Όσο το τούνελ είναι ενεργό, TCP, UDP και DNS (IPv4 και IPv6) περνούν από αυτό. Ανενεργό όσο είναι ενεργός ο HTTP debugger. Ισχύει στην επόμενη πλήρη εκκίνηση.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Αυτόματα</string>
+
+    <string name="setting_btn_export">Εξαγωγή…</string>
+
+    <string name="setting_btn_import">Εισαγωγή…</string>
+
+    <string name="setting_btn_browse">Περιήγηση…</string>
+
+    <string name="setting_btn_reset">Επαναφορά…</string>
+
+    <string name="vm_export_sub">Αποθηκεύστε αυτό το VM ως αρχείο ‎.aessvm‎ που μπορείτε να κρατήσετε αντίγραφο ή να μεταφέρετε σε άλλη συσκευή. Εσείς επιλέγετε αν θα περιληφθούν το σύστημα, οι ρυθμίσεις του VM και τα δεδομένα χρήστη.</string>
+
+    <string name="vm_import_settings_sub">Φορτώστε τις ρυθμίσεις του VM από αρχείο ‎.aessvm‎ σε αυτό το VM. Το firmware και τα δεδομένα αυτού του VM δεν αλλάζουν.</string>
+
+    <string name="vmf_browse_sub">Περιηγηθείτε στα αρχεία αυτού του VM. Αντιγράψτε τα στη συσκευή σας, προσθέστε αρχεία από αυτήν και δημιουργήστε, μετονομάστε ή διαγράψτε αρχεία και φακέλους.</string>
+
+    <string name="vm_reset_sub">Διαγράφει οριστικά τις εφαρμογές του guest, τους λογαριασμούς, τις ρυθμίσεις και τα εσωτερικά δεδομένα (‎/data‎ και ‎/cache‎). Το firmware, οι ρυθμίσεις του VM και ο κοινόχρηστος φάκελος κάρτας SD διατηρούνται. Κλείστε πρώτα το VM.</string>
+
+    <string name="vmf_import_host">Εισαγωγή αρχείων από τη συσκευή</string>
+
+    <string name="vmf_importing">Εισαγωγή αρχείων…</string>
+
+    <string name="vmf_import_destination">Τα αρχεία αντιγράφονται στο VM στο ‎/data/local/tmp‎. Σταματήστε πρώτα όλα τα VM που εκτελούνται.</string>
+
+    <string name="vmf_import_done">Εισήχθησαν %1$d αρχεία.</string>
+
+    <string name="vs_skin">Θέμα οθόνης</string>
+
+    <string name="vs_skin_default">Προεπιλεγμένο θέμα: %1$s</string>
+
+    <string name="vs_skin_size">Προεπιλεγμένη οθόνη guest: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Ανάλυση θέματος (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Ανάλυση θέματος (το θέμα δεν ορίζει καμία)</string>
+
+    <string name="th_vm_title">Θέμα για αυτό το VM</string>
+
+    <string name="th_vm_sub">Επιλέξτε θέμα συσκευής μόνο για αυτό το VM ή κρατήστε το προεπιλεγμένο. Το θέμα ορίζει την οθόνη του guest στην ανάλυση του τηλεφώνου ή tablet που δείχνει.</string>
+
+    <string name="th_vm_default">Προεπιλεγμένο θέμα</string>
+
+    <string name="th_vm_default_sub">Τώρα: %1$s (επιλέχθηκε στις ρυθμίσεις της εφαρμογής)</string>
+
+    <string name="th_default_hint">Αυτό είναι το προεπιλεγμένο θέμα κάθε VM· ένα VM μπορεί να φορά το δικό του θέμα στις ρυθμίσεις του. Κάθε θέμα αναφέρει το μέγεθος οθόνης guest της πραγματικής συσκευής που δείχνει.</string>
+
+    <string name="vi_mouse">Ποντίκι</string>
+
+    <string name="vi_mouse_sub">Ένα εξομοιωμένο touchpad αντικαθιστά την οθόνη αφής: η οθόνη γίνεται επιφάνεια ποντικιού. Ισχύει στην επόμενη πλήρη εκκίνηση.</string>
+
+    <string name="vi_keyboard_sub">Ένα εξομοιωμένο πληκτρολόγιο υλικού και ένα κουμπί πληκτρολογίου (ή τα πλήκτρα που σχεδιάζει ένα θέμα). Η αφή και το ποντίκι μένουν όπως είναι. Ισχύει στην επόμενη πλήρη εκκίνηση.</string>
+
+    <string name="sk_key_mode">Εναλλαγή λειτουργίας οθόνης</string>
+
+    <string name="sk_key_mode_short">Λειτουργία</string>
+
+    <string name="sk_key_spen">Διακόπτης S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Πλαϊνό κουμπί S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Πλήκτρο πένας</string>
+
+    <string name="sk_keys_keyboard">Πλήκτρα πληκτρολογίου</string>
+
+    <string name="sk_keys_keypad">Πλήκτρα αριθμητικού πληκτρολογίου</string>
+
+    <string name="sk_keys_gamepad">Πλήκτρα gamepad (Xperia Play)</string>
+
+    <string name="sk_keys_back">Πίσω</string>
+
+    <string name="sk_mode_n">Λειτουργία %1$d</string>
+
+    <string name="sk_mode_add">Προσθήκη δεύτερης λειτουργίας οθόνης</string>
+
+    <string name="sk_mode_remove">Αφαίρεση δεύτερης λειτουργίας οθόνης</string>
+
+    <string name="sk_pad_sub">Επιλέξτε ένα πλήκτρο και σύρετε το κίτρινο πλαίσιο πάνω του στην εικόνα. Λειτουργεί όσο αυτή η μέθοδος εισόδου είναι ενεργή στις ρυθμίσεις της μηχανής· το πλωτό παράθυρό της δεν ανοίγει.</string>
+
+    <string name="sk_help">Βοήθεια</string>
+
+    <string name="sk_help_next">Επόμενο</string>
+
+    <string name="sk_help_done">Τέλος</string>
+
+    <string name="sk_help_skip">Παράλειψη</string>
+
+    <string name="sk_help_page">%1$d από %2$d</string>
+
+    <string name="sk_help_1_t">1. Προσθέστε τη φωτογραφία του τηλεφώνου</string>
+
+    <string name="sk_help_2_t">2. Προσαρμόστε την οθόνη</string>
+
+    <string name="sk_help_3_t">3. Ανάλυση και πυκνότητα</string>
+
+    <string name="sk_help_4_t">4. Πλήκτρα στην εικόνα</string>
+
+    <string name="sk_help_5_t">5. LED, εγκοπή και στυλ</string>
+
+    <string name="sk_help_6_t">6. Δεύτερη λειτουργία οθόνης (προαιρετικό)</string>
+
+    <string name="sk_help_1">Πατήστε «Προσθήκη νέου PNG» (κάτω δεξιά) και επιλέξτε φωτογραφία τηλεφώνου. Ένα PNG με διαφανή οθόνη λειτουργεί καλύτερα. Η εφαρμογή προσπαθεί να βρει μόνη της την οθόνη.</string>
+
+    <string name="sk_help_2">Η μπλε περιοχή είναι όπου εμφανίζεται η οθόνη του guest. Σύρετέ την για μετακίνηση, σύρετε μια λευκή κουκκίδα γωνίας για αλλαγή μεγέθους. Το «Εύρεση οθόνης αυτόματα» στο μενού ⋮ δοκιμάζει ξανά.</string>
+
+    <string name="sk_help_3">Πατήστε «Επιλογή ανάλυσης» (κάτω αριστερά) και ορίστε μέγεθος οθόνης και dpi που είχε το τηλέφωνο στην εικόνα. Η μπλε περιοχή κρατά αυτό το σχήμα κατά την αλλαγή μεγέθους. Αφήστε το dpi κενό για αυτόματη τιμή.</string>
+
+    <string name="fb_title_save">Αποθήκευση σε φάκελο</string>
+
+    <string name="fb_file_name">Όνομα αρχείου</string>
+
+    <string name="fb_replace_title">Αντικατάσταση αρχείου;</string>
+
+    <string name="fb_replace_text">Το %1$s υπάρχει ήδη σε αυτόν τον φάκελο. Αντικατάσταση;</string>
+
+    <string name="fb_replace">Αντικατάσταση</string>
+
+    <string name="fb_not_writable">Δεν είναι δυνατή η εγγραφή σε αυτόν τον φάκελο. Επιλέξτε άλλον.</string>
+
+    <string name="fb_search_truncated">Εμφανίζονται τα πρώτα %1$d αποτελέσματα. Πληκτρολογήστε περισσότερα από το όνομα για να περιορίσετε την αναζήτηση.</string>
+
+    <string name="m_install_app">Εγκατάσταση εφαρμογής από το τηλέφωνο…</string>
+
+    <string name="m_install_app_sub">Αντιγράψτε το APK μιας εφαρμογής που είναι ήδη εγκατεστημένη σε αυτό το τηλέφωνο στο σύστημα και εγκαταστήστε την.</string>
+
+    <string name="m_install_app_title">Επιλέξτε μια εφαρμογή από αυτό το τηλέφωνο</string>
+
+    <string name="m_install_app_search">Αναζήτηση εφαρμογών</string>
+
+    <string name="m_install_app_empty">Δεν βρέθηκαν εφαρμογές</string>
+
+    <string name="m_install_app_done">Το %1$s εγκαταστάθηκε</string>
+
+    <string name="m_install_app_start">Εγκατάσταση του %1$s…</string>
+
+    <string name="m_install_app_no_apk">Δεν είναι δυνατή η ανάγνωση του APK αυτής της εφαρμογής</string>
+
+    <string name="m_install_obb">Αντιγραφή δεδομένων παιχνιδιού…</string>
+
+    <string name="m_install_bundle_empty">Δεν βρέθηκε APK για εγκατάσταση σε αυτό το αρχείο</string>
+
+    <string name="m_install_bundle_needs_api21">Αυτό το αρχείο χωρίζεται σε πολλά APK και απαιτεί Android 5.0 ή νεότερο</string>
+
+    <string name="m_install_abi_hint">Οι native βιβλιοθήκες της εφαρμογής (%1$s) δεν ταιριάζουν με αυτό το σύστημα, οπότε μπορεί να μην τρέξει.</string>
+
+    <string name="catalog_search">Αναζήτηση ROM</string>
+
+    <string name="catalog_search_hint">Όνομα, έκδοση, συγγραφέας, περιγραφή</string>
+
+    <string name="catalog_search_close">Κλείσιμο αναζήτησης</string>
+
+    <string name="catalog_search_clear">Εκκαθάριση αναζήτησης</string>
+
+    <string name="catalog_search_empty">Κανένα ROM δεν ταιριάζει με την αναζήτηση.</string>
+
+    <string name="vmf_add_from_device">Προσθήκη αρχείου από τη συσκευή</string>
+
+    <string name="vmf_replace_from_device">Αντικατάσταση από τη συσκευή</string>
+
+    <string name="vmf_replace_confirm_title">Αντικατάσταση αρχείου;</string>
+
+    <string name="vmf_replace_confirm">Αντικατάσταση του «%1$s» στο VM με «%2$s» από τη συσκευή; Το παλιό περιεχόμενο χάνεται.</string>
+
+    <string name="vmf_result_added">Προστέθηκαν: %1$d. Ένα κατειλημμένο όνομα πήρε αριθμό.</string>
+
+    <string name="vmf_result_replaced">Αντικαταστάθηκε το «%1$s».</string>
+
+    <string name="vmf_working_add">Προσθήκη…</string>
+
+    <string name="vmf_working_replace">Αντικατάσταση…</string>
+
+    <string name="sk_help_6">Το «Προσθήκη δεύτερης λειτουργίας οθόνης» στο μενού ⋮ δίνει στο θέμα άλλη εμφάνιση, π.χ. βγαλμένο πληκτρολόγιο ή ανοιχτή αναδιπλούμενη συσκευή. Εναλλάξτε Λειτουργία 1 και Λειτουργία 2 με τα chips για να επεξεργαστείτε καθεμία και προσθέστε σε καθεμία ένα πλήκτρο «Εναλλαγή λειτουργίας οθόνης» ώστε το VM να μπορεί να τις αλλάζει. Πατήστε Αποθήκευση όταν τελειώσετε. Αυτή η βοήθεια είναι πάντα πίσω από το ? στην κορυφή.</string>
+
+    <string name="vmf_replace_not_file">Μόνο ένα κανονικό αρχείο μπορεί να αντικατασταθεί.</string>
+
+    <string name="vi_xperia_play_sub">Καταχωρεί τον διακόπτη ολισθητή του Xperia Play στον guest και προσθέτει κουμπί στη γραμμή πλοήγησης που βγάζει και μπάζει το αριθμητικό πληκτρολόγιο. Όσο είναι έξω, ένα πλωτό gamepad στέλνει τα πλήκτρα του στον guest και το firmware βλέπει τον ολισθητή ανοιχτό (το κλείδωμα παρακάμπτεται). Τα αναλογικά touchpads δεν εξομοιώνονται. Μόνο για R800· απαιτεί πλήρη επανεκκίνηση του VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d αποτέλεσμα</item>
+        <item quantity="other">%d αποτελέσματα</item>
+    </plurals>
+
+    <string name="sk_help_4">Από το μενού ⋮ επιλέξτε «Προσθήκη πλήκτρου υλικού»: Back, Home, πληκτρολόγιο, αριθμητικό πληκτρολόγιο, gamepad ή διακόπτη S-Pen. Κάτω από την οθόνη εμφανίζεται κίτρινο πλαίσιο: σύρετέ το πάνω στο κουμπί της εικόνας και αλλάξτε μέγεθος. Το άγγιγμα αυτού του σημείου στο VM πατάει το πλήκτρο και το πλωτό παράθυρό του δεν εμφανίζεται. Πατήστε ένα πλαίσιο για επιλογή, μετά «Αφαίρεση επιλεγμένου πλήκτρου».</string>
+
+    <string name="sk_help_5">Σύρετε την κόκκινη κουκκίδα LED εκεί όπου είναι το φως ειδοποιήσεων του τηλεφώνου. Το εικονίδιο ρυθμιστικών (κάτω δεξιά) ανοίγει χρώματα, γωνίες οθόνης, την εγκοπή κάμερας και εικόνα επικάλυψης.</string>
+
+    <string name="vi_xperia_play">Ολισθητής και gamepad του Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Βγάλτε το gamepad του Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Renderer Vulkan</string>
+    <string name="vs_vulkan_sub">Δίνει στους 64-bit επισκέπτες Android 7.0+ ένα πρόγραμμα οδήγησης Vulkan 1.0 που τρέχει στη GPU του τηλεφώνου. Πειραματικό: δεν έχει δοκιμαστεί ακόμη σε πραγματικό τηλέφωνο. Ισχύει στην επόμενη εκκίνηση.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Έως 32 μονάδες UTF-16 ή 96 byte UTF-8 για ορισμένα ονόματα Unicode</string>
+    <string name="m_sms_sender_hint">Εισαγάγετε έναν αριθμό τηλεφώνου ή όνομα αποστολέα. Ονόματα πέρα από τα όρια του μόντεμ πηγαίνουν απευθείας στα εισερχόμενα του επισκέπτη.</string>
+    <string name="m_sms_inbox_saved">Το SMS προστέθηκε στα εισερχόμενα του επισκέπτη</string>
 </resources>

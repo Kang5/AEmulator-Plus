@@ -1881,5 +1881,828 @@
    0.0002785173710435629
   ],
   "skinOverlay": "skin-redmi-9a-overlay.png"
+ },
+ {
+  "id": "skin-galaxy-j2-prime",
+  "name": "Galaxy J2 Prime",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-j2-prime.png",
+  "screenCorner": 8,
+  "skinScreen": [
+   0.06333333253860474,
+   0.11700159311294556,
+   0.9366666674613953,
+   0.8863041996955872
+  ],
+  "skinWidth": 540,
+  "skinHeight": 960,
+  "skinKeys": [
+   {
+    "key": "home",
+    "area": [
+     0.39499202370643616,
+     0.9179573655128479,
+     0.6056015491485596,
+     0.9546230435371399
+    ]
+   },
+   {
+    "key": "back",
+    "area": [
+     0.7160569429397583,
+     0.8999999761581421,
+     0.8562044501304626,
+     0.9656776189804077
+    ]
+   },
+   {
+    "key": "recents",
+    "area": [
+     0.13999243080615997,
+     0.8999999761581421,
+     0.2806871831417084,
+     0.9681949019432068
+    ]
+   }
+  ],
+  "skinLed": [
+   0.18376424908638,
+   0.04170702397823334
+  ]
+ },
+ {
+  "id": "skin-galaxy-j8",
+  "name": "Galaxy J8",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-j8.png",
+  "screenCorner": 0,
+  "skinScreen": [
+   0.05000000074505806,
+   0.06075882911682129,
+   0.949999988079071,
+   0.9376587271690369
+  ],
+  "skinWidth": 720,
+  "skinHeight": 1480,
+  "skinKeys": [],
+  "skinLed": [
+   0.16417816281318665,
+   0.04067032039165497
+  ]
+ },
+ {
+  "id": "skin-galaxy-note-4",
+  "name": "Galaxy Note 4",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-note-4.png",
+  "screenCorner": 0,
+  "skinScreen": [
+   0.04333333298563957,
+   0.08890783786773682,
+   0.9599999785423279,
+   0.9195955991744995
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2560,
+  "skinDensity": 560,
+  "skinKeys": [
+   {
+    "key": "home",
+    "area": [
+     0.3895243704319,
+     0.9291785955429077,
+     0.6122543215751648,
+     0.970024585723877
+    ]
+   },
+   {
+    "key": "back",
+    "area": [
+     0.7423560619354248,
+     0.9235392808914185,
+     0.86461341381073,
+     0.9781966805458069
+    ]
+   },
+   {
+    "key": "recents",
+    "area": [
+     0.129764124751091,
+     0.9277560710906982,
+     0.26541435718536377,
+     0.975942075252533
+    ]
+   },
+   {
+    "key": "spen",
+    "area": [
+     0.800167441368103,
+     0.9783851504325867,
+     0.911045491695404,
+     0.999679446220398
+    ]
+   }
+  ],
+  "skinLed": [
+   0.1596062332391739,
+   0.039989668875932693
+  ]
+ },
+ {
+  "id": "skin-galaxy-note-5",
+  "name": "Galaxy Note 5",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-note-5.png",
+  "screenCorner": 0,
+  "skinScreen": [
+   0.02666666731238365,
+   0.09156489372253418,
+   0.9700000286102295,
+   0.9183034896850586
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2560,
+  "skinDensity": 560,
+  "skinKeys": [
+   {
+    "key": "home",
+    "area": [
+     0.39100563526153564,
+     0.9290211796760559,
+     0.5976408123970032,
+     0.9739466905593872
+    ]
+   },
+   {
+    "key": "back",
+    "area": [
+     0.7225797772407532,
+     0.9247540235519409,
+     0.8582358360290527,
+     0.9825007915496826
+    ]
+   },
+   {
+    "key": "menu",
+    "area": [
+     0.1380339413881302,
+     0.9233171939849854,
+     0.2854546308517456,
+     0.9831180572509766
+    ]
+   },
+   {
+    "key": "spen",
+    "area": [
+     0.8481419682502747,
+     0.9668782353401184,
+     0.9701012372970581,
+     0.9955156445503235
+    ]
+   }
+  ],
+  "skinLed": [
+   0.1712864637374878,
+   0.036402422934770584
+  ]
+ },
+ {
+  "id": "skin-galaxy-note-8",
+  "name": "Galaxy Note 8",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-note-8.png",
+  "screenCorner": 16,
+  "skinScreen": [
+   0.023333333432674408,
+   0.050590306520462036,
+   0.9800000190734863,
+   0.9509364366531372
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2960,
+  "skinDensity": 560,
+  "skinKeys": [],
+  "skinLed": [
+   0.167465940117836,
+   0.03231227025389671
+  ]
+ },
+ {
+  "id": "skin-galaxy-note-9",
+  "name": "Galaxy Note 9",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-note-9.png",
+  "screenCorner": 16,
+  "skinScreen": [
+   0.029999999329447746,
+   0.047588050365448,
+   0.9700000286102295,
+   0.9634879231452942
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2960,
+  "skinDensity": 560,
+  "skinKeys": [],
+  "skinLed": [
+   0.1723249852657318,
+   0.032837267965078354
+  ]
+ },
+ {
+  "id": "skin-galaxy-s9",
+  "name": "Galaxy S9",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-s9.png",
+  "screenCorner": 31,
+  "skinScreen": [
+   0.03999999910593033,
+   0.05560177564620972,
+   0.9599999785423279,
+   0.9428333044052124
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2960,
+  "skinDensity": 560,
+  "skinKeys": [],
+  "skinLed": [
+   0.17304013669490814,
+   0.03373630344867706
+  ]
+ },
+ {
+  "id": "skin-galaxy-s9-plus",
+  "name": "Galaxy S9+",
+  "brand": "Samsung",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -12632257,
+  "pressGlow": false,
+  "halo": false,
+  "roundedBar": false,
+  "iconScale": 1.159617304801941,
+  "frameColor": -16777216,
+  "frameImage": "skin-galaxy-s9-plus.png",
+  "screenCorner": 34,
+  "skinScreen": [
+   0.02666666731238365,
+   0.05421915650367737,
+   0.9766666889190674,
+   0.9534612894058228
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2960,
+  "skinDensity": 560,
+  "skinKeys": [],
+  "skinLed": [
+   0.15671923756599426,
+   0.030967330560088158
+  ]
+ },
+ {
+  "id": "skin-google-pixel-2-xl",
+  "name": "Google Pixel 2 XL",
+  "brand": "Google",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.1298086643218994,
+  "frameColor": -16777216,
+  "frameImage": "skin-google-pixel-2-xl.png",
+  "screenCorner": 20,
+  "skinScreen": [
+   0.05666666850447655,
+   0.07338711619377136,
+   0.9433333277702332,
+   0.9314515590667725
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2880,
+  "skinDensity": 560,
+  "skinKeys": [],
+  "skinLed": [
+   0.8388890624046326,
+   0.0285833477973938
+  ]
+ },
+ {
+  "id": "skin-google-pixel-3",
+  "name": "Google Pixel 3",
+  "brand": "Google",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.1298086643218994,
+  "frameColor": -16777216,
+  "frameImage": "skin-google-pixel-3.png",
+  "screenCorner": 16,
+  "skinScreen": [
+   0.05000000074505806,
+   0.08040285110473633,
+   0.95333331823349,
+   0.9258373975753784
+  ],
+  "skinWidth": 1080,
+  "skinHeight": 2160,
+  "skinDensity": 440,
+  "skinKeys": [],
+  "skinLed": [
+   0.8618777990341187,
+   0.05388842523097992
+  ]
+ },
+ {
+  "id": "skin-google-pixel-3-xl",
+  "name": "Google Pixel 3 XL",
+  "brand": "Google",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.2870285511016846,
+  "frameColor": -16777216,
+  "frameImage": "skin-google-pixel-3-xl.png",
+  "screenCorner": 16,
+  "skinScreen": [
+   0.04333333298563957,
+   0.02548930048942566,
+   0.949999988079071,
+   0.9307506084442139
+  ],
+  "skinWidth": 1440,
+  "skinHeight": 2960,
+  "skinDensity": 560,
+  "skinKeys": [],
+  "skinLed": [
+   0.490774005651474,
+   0.0004484304809011519
+  ],
+  "skinOverlay": "skin-google-pixel-3-xl-overlay.png"
+ },
+ {
+  "id": "skin-google-pixel-4",
+  "name": "Google Pixel 4",
+  "brand": "Google",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.1298086643218994,
+  "frameColor": -16777216,
+  "frameImage": "skin-google-pixel-4.png",
+  "screenCorner": 38,
+  "skinScreen": [
+   0.036666665226221085,
+   0.059726715087890625,
+   0.9633333086967468,
+   0.9681370258331299
+  ],
+  "skinWidth": 1080,
+  "skinHeight": 2280,
+  "skinDensity": 440,
+  "skinKeys": [],
+  "skinLed": [
+   0.7762657403945923,
+   0.03465261310338974
+  ]
+ },
+ {
+  "id": "skin-google-pixel-5",
+  "name": "Google Pixel 5",
+  "brand": "Google",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.2870285511016846,
+  "frameColor": -16777216,
+  "frameImage": "skin-google-pixel-5.png",
+  "screenCorner": 34,
+  "skinScreen": [
+   0.05000000074505806,
+   0.0280609130859375,
+   0.9466666579246521,
+   0.973562479019165
+  ],
+  "skinWidth": 1080,
+  "skinHeight": 2340,
+  "skinDensity": 432,
+  "skinKeys": [],
+  "skinLed": [
+   0.4986743628978729,
+   0
+  ],
+  "skinOverlay": "skin-google-pixel-5-overlay.png"
+ },
+ {
+  "id": "skin-nokia-lumia-920",
+  "name": "Nokia Lumia 920",
+  "brand": "Nokia",
+  "glyphs": "MATERIAL",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.1298086643218994,
+  "frameColor": -16777216,
+  "frameImage": "skin-nokia-lumia-920.png",
+  "screenCorner": 0,
+  "skinScreen": [
+   0.15467646718025208,
+   0.1009664535522461,
+   0.8629885911941528,
+   0.835421621799469
+  ],
+  "skinWidth": 768,
+  "skinHeight": 1280,
+  "skinDensity": 332,
+  "skinKeys": [
+   {
+    "key": "home",
+    "area": [
+     0.4544357657432556,
+     0.8459432125091553,
+     0.5783355832099915,
+     0.9245300889015198
+    ]
+   },
+   {
+    "key": "back",
+    "area": [
+     0.1826137751340866,
+     0.8483806252479553,
+     0.29708483815193176,
+     0.9219642281532288
+    ]
+   },
+   {
+    "key": "search",
+    "area": [
+     0.7207268476486206,
+     0.8469623923301697,
+     0.8593162894248962,
+     0.9251353144645691
+    ]
+   }
+  ],
+  "skinLed": [
+   0.6362442374229431,
+   0.062467675656080246
+  ]
+ },
+ {
+  "id": "skin-sony-xperia-play",
+  "name": "Sony Xperia Play",
+  "brand": "Sony",
+  "glyphs": "LOLLIPOP",
+  "barColor": -16777216,
+  "iconColor": -1,
+  "pressColor": -14211289,
+  "pressGlow": false,
+  "halo": true,
+  "roundedBar": false,
+  "iconScale": 1.1298086643218994,
+  "frameColor": -16777216,
+  "frameImage": "skin-sony-xperia-play.png",
+  "screenCorner": 0,
+  "skinScreen": [
+   0.08666666597127914,
+   0.1419435739517212,
+   0.9066666960716248,
+   0.8870172500610352
+  ],
+  "skinWidth": 480,
+  "skinHeight": 854,
+  "skinDensity": 213,
+  "skinKeys": [
+   {
+    "key": "home",
+    "area": [
+     0.32978567481040955,
+     0.9245172739028931,
+     0.4923318922519684,
+     0.9445172548294067
+    ]
+   },
+   {
+    "key": "back",
+    "area": [
+     0.14031459391117096,
+     0.9158740043640137,
+     0.3385060131549835,
+     0.9409234523773193
+    ]
+   },
+   {
+    "key": "menu",
+    "area": [
+     0.5085112452507019,
+     0.9215031862258911,
+     0.6572768092155457,
+     0.9452909231185913
+    ]
+   },
+   {
+    "key": "search",
+    "area": [
+     0.6619439125061035,
+     0.9134997129440308,
+     0.8486852645874023,
+     0.9452721476554871
+    ]
+   },
+   {
+    "key": "mode",
+    "area": [
+     0,
+     0.2103714644908905,
+     0.06834015995264053,
+     0.7717375159263611
+    ]
+   }
+  ],
+  "skinLed": [
+   0.1580120176076889,
+   0.09288215637207031
+  ],
+  "skinAlt": {
+   "frameImage": "skin-sony-xperia-play-alt.png",
+   "skinScreen": [
+    0.15000000596046448,
+    0.04025982320308685,
+    0.8966666460037231,
+    0.5322892069816589
+   ],
+   "skinWidth": 854,
+   "skinHeight": 480,
+   "skinKeys": [
+    {
+     "key": "home",
+     "area": [
+      0.9228222370147705,
+      0.28383710980415344,
+      0.9518312215805054,
+      0.375995397567749
+     ]
+    },
+    {
+     "key": "back",
+     "area": [
+      0.9153404831886292,
+      0.37141016125679016,
+      0.946947455406189,
+      0.4822012484073639
+     ]
+    },
+    {
+     "key": "menu",
+     "area": [
+      0.924103319644928,
+      0.19078554213047028,
+      0.9528007507324219,
+      0.285042405128479
+     ]
+    },
+    {
+     "key": "search",
+     "area": [
+      0.9185101389884949,
+      0.07486113160848618,
+      0.9405359625816345,
+      0.18304647505283356
+     ]
+    },
+    {
+     "key": "gamepad:103",
+     "area": [
+      0.14916543662548065,
+      0.6281441450119019,
+      0.21815194189548492,
+      0.7122147083282471
+     ]
+    },
+    {
+     "key": "gamepad:105",
+     "area": [
+      0.08541541546583176,
+      0.6907891631126404,
+      0.15861539542675018,
+      0.7707993984222412
+     ]
+    },
+    {
+     "key": "gamepad:106",
+     "area": [
+      0.20309530198574066,
+      0.6870045065879822,
+      0.2795610725879669,
+      0.7630325555801392
+     ]
+    },
+    {
+     "key": "gamepad:108",
+     "area": [
+      0.15115687251091003,
+      0.7560256719589233,
+      0.20736601948738098,
+      0.8309067487716675
+     ]
+    },
+    {
+     "key": "gamepad:310",
+     "area": [
+      0.12492625415325165,
+      0,
+      0.3171648383140564,
+      0.02841888926923275
+     ]
+    },
+    {
+     "key": "gamepad:311",
+     "area": [
+      0.6603233218193054,
+      0,
+      0.8451268672943115,
+      0.023521125316619873
+     ]
+    },
+    {
+     "key": "gamepad:139",
+     "area": [
+      0.18917909264564514,
+      0.8796074986457825,
+      0.2582515478134155,
+      0.9371333122253418
+     ]
+    },
+    {
+     "key": "gamepad:308",
+     "area": [
+      0.7868829965591431,
+      0.6244979500770569,
+      0.8474012017250061,
+      0.6940184235572815
+     ]
+    },
+    {
+     "key": "gamepad:307",
+     "area": [
+      0.7291783094406128,
+      0.6920111775398254,
+      0.78722083568573,
+      0.7680506706237793
+     ]
+    },
+    {
+     "key": "gamepad:158",
+     "area": [
+      0.844434916973114,
+      0.6883977651596069,
+      0.9134221076965332,
+      0.7702398300170898
+     ]
+    },
+    {
+     "key": "gamepad:232",
+     "area": [
+      0.7862233519554138,
+      0.7610360383987427,
+      0.8489611744880676,
+      0.8369292616844177
+     ]
+    },
+    {
+     "key": "gamepad:314",
+     "area": [
+      0.7277543544769287,
+      0.8866386413574219,
+      0.7922742366790771,
+      0.9410210847854614
+     ]
+    },
+    {
+     "key": "gamepad:315",
+     "area": [
+      0.847719132900238,
+      0.8905824422836304,
+      0.9192978739738464,
+      0.9377030730247498
+     ]
+    },
+    {
+     "key": "center",
+     "area": [
+      0.30013537406921387,
+      0.7266970276832581,
+      0.4496108889579773,
+      0.904090166091919
+     ]
+    },
+    {
+     "key": "center",
+     "area": [
+      0.5472676157951355,
+      0.7344244122505188,
+      0.7016462087631226,
+      0.9107035994529724
+     ]
+    },
+    {
+     "key": "mode",
+     "area": [
+      0.19754277169704437,
+      0.9521453976631165,
+      0.7994402647018433,
+      1
+     ]
+    }
+   ],
+   "skinLed": [
+    0.10066379606723785,
+    0.4643518328666687
+   ]
+  }
  }
 ]

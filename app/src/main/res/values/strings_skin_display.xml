@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round and turned screens of a device skin. Other languages fall back to these until translated. -->
+<resources>
+    <string name="sk_display">Screen shape</string>
+    <string name="sk_round">Round display</string>
+    <string name="sk_round_sub">The guest shows through a circle (a watch). The corners of the screen area stay the skin picture, and touches there are not the guest\'s. The guest screen is made square.</string>
+    <string name="sk_rotation">Turn the display</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Draws the guest\'s display turned clockwise inside the screen area, like a screen mounted sideways in the phone. Touch follows it. Only the picture is turned: the ROM, its orientation and its resolution stay as they are, and screenshots keep the guest\'s own orientation. The arrow in the editor shows where the top of the guest\'s screen points.</string>
+    <string name="sk_soft">Software buttons</string>
+    <string name="sk_soft_sub">Removes the app\'s own Back, Home and Menu keys from this skin and adds nothing to the picture. The on-screen navigation bar is turned on automatically whenever this skin is shown, whatever the VM\'s navigation bar setting is.</string>
+</resources>

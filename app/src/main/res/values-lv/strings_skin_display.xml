@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekrāna forma</string>
+    <string name="sk_round">Apaļš displejs</string>
+    <string name="sk_round_sub">Viesis tiek rādīts caur apli (pulksteni). Ekrāna apgabala stūri paliek skina attēls, un pieskārieni tur viesi nesasniedz. Viesa ekrāns kļūst kvadrātveida.</string>
+    <string name="sk_rotation">Pagriezt displeju</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Zīmē viesa displeju pagrieztu pulksteņrādītāja virzienā ekrāna apgabalā, tā, it kā ekrāns būtu tālrunī ievietots sānis. Pieskāriens tam seko. Tiek pagriezts tikai attēls: ROM, tā orientācija un izšķirtspēja paliek nemainīgas, un ekrānuzņēmumi saglabā paša viesa orientāciju. Bultiņa redaktorā parāda, kurp vērsta viesa ekrāna augšdaļa.</string>
+    <string name="sk_soft">Programmatūras pogas</string>
+    <string name="sk_soft_sub">Noņem no šī skina lietotnes pašas pogas Atpakaļ, Sākums un Izvēlne un neko nepievieno attēlam. Ekrānā redzamā navigācijas josla tiek ieslēgta automātiski, kad vien šis skins tiek rādīts, neatkarīgi no VM navigācijas joslas iestatījuma.</string>
+</resources>

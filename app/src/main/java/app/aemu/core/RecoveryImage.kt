@@ -14,6 +14,7 @@ object RecoveryImage {
     fun dir(paths: VmPaths) = File(paths.dir, "recovery")
     fun installed(paths: VmPaths) = File(dir(paths), "sbin/recovery").isFile
     fun fb(paths: VmPaths) = File(dir(paths), "dev/graphics/fb0")
+    fun framebufferPage(paths: VmPaths) = File(dir(paths), "dev/aemu_fbpage")
 
     enum class Kind { TWRP, ORANGEFOX, CWM, STOCK }
 
@@ -106,12 +107,14 @@ object RecoveryImage {
         val format: Int? = null,
         /** human-readable notes for the VM log */
         val notes: List<String> = emptyList(),
+        val preloadedTouchProtocolB: Boolean = false,
     )
 
     /** Runtime pieces the ramdisk lacks: device nodes qemu emulates, mount points, the shared framebuffer. */
     fun prepare(paths: VmPaths, sdcard: File?, log: (String) -> Unit = {}, api: Int = 0, settings: VmSettings? = null): Prepared {
         val r = dir(paths)
         for (d in listOf("dev/graphics", "dev/input", "tmp", "cache", "data", "system", "sdcard", "proc", "sys", "etc")) File(r, d).mkdirs()
+        runCatching { RandomAccessFile(framebufferPage(paths), "rw").use { it.writeInt(-1) } }
         // no tty0: minui gives up on graphics when it opens one but KDSETMODE fails; without it, it skips the step
         File(r, "dev/tty0").delete()
 
@@ -188,7 +191,7 @@ sysfs /sys sysfs rw,relatime 0 0
     private fun prepareStatic(r: File, log: (String) -> Unit, api: Int): Prepared {
         val bin = File(r, "sbin/recovery")
         val data = runCatching { bin.readBytes() }.getOrNull() ?: return Prepared()
-        if (!isStaticArmElf(data)) return Prepared()
+        if (!isStaticArmElf(data)) return Prepared(preloadedTouchProtocolB = GuestArch.elfInfo(bin) == (1 to GuestArch.EM_ARM))
         val notes = ArrayList<String>()
         // pre-2.3 recoveries draw with libpixelflinger, which assembles scanline code into malloc()ed heap and then calls
         // cacheflush(); qemu-user will not run that non-PROT_EXEC page (SIGSEGV with PC at the start of an rw-p heap range)

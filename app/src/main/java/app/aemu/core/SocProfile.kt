@@ -17,7 +17,7 @@ data class SocCluster(
     val minMhz: Int = 300,
     /**
      * Added 2026-11-27. BogoMIPS this cluster's cpus print when it differs from [SocSpec.bogoMips] (Exynos 5422 dump: A7 2585.19, A15 3380.63);
-     * blank = the spec's value. Only the generic ARMv7 layout reads it.
+     * blank = the spec's value. Only the generic ARMv7 layout and ARM_K30H read it.
      */
     val bogoMips: String = "",
 ) {
@@ -211,9 +211,20 @@ data class ArmKernel(
     val dtCompatible: List<String> = emptyList(),
     /** Added 2026-11-23. True = physical_package_id / core_id / core_siblings follow the clusters (Kirin 980 dump: packages 0, 1, 2; core_id restarts in every cluster). Overrides [packageId]. */
     val packageIdPerCluster: Boolean = false,
+    /**
+     * Added 2026-11-29. With [packageIdPerCluster]: the physical_package_id of every cluster, in the order of [SocSpec.clusters], where the kernel does not number
+     * them in that order (Kirin 920 dump: the A7 cluster is package 1, the A15 cluster package 0; Exynos 5422 prints the same); empty = 0, 1, 2 ...
+     */
+    val packageIds: List<Int> = emptyList(),
+    /**
+     * Added 2026-11-29. False = this kernel prints no "Processor : AArch64 Processor rev N (aarch64)" summary line although [SocSpec.legacyKernel] is set (OnePlus 3T and Galaxy S7 US
+     * dumps, Snapdragon 821 / 820 on kernel 3.18; the Pixel's build of the same kernel does print it). Only the generic layout reads it.
+     */
+    val cpuinfoHeader: Boolean = true,
 ) {
     fun toJson(): JSONObject = JSONObject().put("cpuidleDriver", cpuidleDriver).put("cpufreqDriver", cpufreqDriver).put("governors", governors)
         .put("transitionLatencyNs", transitionLatencyNs).put("dtModel", dtModel).put("dtCompatible", JSONArray(dtCompatible)).put("packageIdPerCluster", packageIdPerCluster)
+        .put("packageIds", JSONArray(packageIds)).put("cpuinfoHeader", cpuinfoHeader)
         .apply { packageId?.let { put("packageId", it) } }
 
     fun sanitized(): ArmKernel = ArmKernel(
@@ -221,7 +232,7 @@ data class ArmKernel(
         governors = SocSpec.line(governors, 120), transitionLatencyNs = transitionLatencyNs.coerceIn(0, 100_000_000),
         packageId = packageId?.coerceIn(-1, 255), dtModel = SocSpec.line(dtModel, 96),
         dtCompatible = dtCompatible.map { SocSpec.line(it, 64) }.filter { it.isNotEmpty() }.take(6),
-        packageIdPerCluster = packageIdPerCluster,
+        packageIdPerCluster = packageIdPerCluster, packageIds = packageIds.map { it.coerceIn(0, 255) }.take(SocProfiles.MAX_CORES), cpuinfoHeader = cpuinfoHeader,
     )
 
     companion object {
@@ -232,6 +243,8 @@ data class ArmKernel(
                 dtModel = it.optString("dtModel", ""),
                 dtCompatible = it.optJSONArray("dtCompatible")?.let { a -> (0 until a.length()).map { i -> a.optString(i, "") } }.orEmpty(),
                 packageIdPerCluster = it.optBoolean("packageIdPerCluster", false),
+                packageIds = it.optJSONArray("packageIds")?.let { a -> (0 until a.length()).map { i -> a.optString(i, "0").toIntOrNull() ?: 0 } }.orEmpty(),
+                cpuinfoHeader = it.optBoolean("cpuinfoHeader", true),
             )
         }
     }
@@ -243,6 +256,9 @@ data class ArmKernel(
  * Galaxy J7 Prime, S7, S8, S9, A8 2018).
  *  - ARM_K30: ARMv7 (or, for [SocSpec.arch] 6, ARMv6 "ARMv6-compatible processor rev N (v6l)" / "CPU architecture: 6TEJ") kernel 2.6.35 / 3.0: "Processor" header, "processor/BogoMIPS" per cpu (none on a single-core kernel), ONE shared
  *    Features / CPU block with a trailing space after the last feature, then Hardware / Revision / Serial.
+ *  - ARM_K30H (added 2026-11-29): the HiSilicon 32-bit big.LITTLE layout of the Honor 6 dump (Kirin 920, kernel 3.10): as ARM_K30, but a BogoMIPS line per cpu
+ *    that differs by cluster (A7 12.80, A15 38.40: [SocCluster.bogoMips]) and, in the one shared block, every field that differs between the clusters printed as
+ *    "a & b" in cluster order (CPU variant "0x0 & 0x3", CPU part "0xc07 & 0xc0f", CPU revision "5 & 3"). The "Processor" header carries the first cluster's revision.
  *  - A64_K310: Samsung arm64 3.10 (Exynos 7420, 7580): "Processor : AArch64 Processor rev N (aarch64)" header, all "processor" lines together, ONE shared
  *    Features (with Samsung's extra 32-bit words and a trailing space) and CPU block of the boot cpu, then "Hardware"; no BogoMIPS; same output to a 32-bit task.
  *  - A64_K310H (added 2026-11-25): the HiSilicon arm64 3.10 layout (Kirin 620 / 650 dumps, Huawei P8 Lite / P9 Lite). Identical to A64_K310 except that
@@ -262,7 +278,7 @@ data class ArmKernel(
  * ARM_K30 also covers the 2.6.3x - 3.4 SMP layout of Tegra 2 / 3 / 4 and Spreadtrum SC68xx (the "classic" layout of the earlier Tegra / Unisoc version).
  */
 enum class CpuinfoStyle(val id: String, val cpuRegs: Boolean = false, val isolated: Boolean = false) {
-    GENERIC(""), ARM_K30("arm_k30"), ARM32("arm32"), A64_K310("a64_k310"), A64_K310H("a64_k310h"), A64_K318("a64_k318"),
+    GENERIC(""), ARM_K30("arm_k30"), ARM_K30H("arm_k30h"), ARM32("arm32"), A64_K310("a64_k310"), A64_K310H("a64_k310h"), A64_K318("a64_k318"),
     A64_K310M("a64_k310m"), A64_K318M("a64_k318m"), A64_K318P("a64_k318p"),
     A64_K44("a64_k44", isolated = true), A64_K49("a64_k49", cpuRegs = true, isolated = true);
     /** True for the layouts [SocProfiles.cpuinfo] prints through its own routine (everything but GENERIC and ARM32). */
@@ -513,7 +529,7 @@ object SocProfiles {
         val trail = if (!v8 && spec.cpuinfoStyle == CpuinfoStyle.ARM32) " " else ""
         return buildString {
             // kernels up to 4.9 print one summary line first ("Processor : AArch64 Processor rev 1 (aarch64)")
-            if (spec.legacyKernel && (aarch64 || !v8))
+            if (spec.legacyKernel && spec.kernel?.cpuinfoHeader != false && (aarch64 || !v8))
                 append("Processor\t: ").append(if (aarch64) "AArch64" else "ARMv7").append(" Processor rev ")
                     .append(spec.clusters.first().revision).append(if (aarch64) " (aarch64)" else " (v7l)").append('\n')
             var n = 0
@@ -568,6 +584,33 @@ object SocProfiles {
                 append("CPU variant\t: ").append(hex(c.variant)).append('\n')
                 append("CPU part\t: ").append(hex(c.part, 3)).append('\n')
                 append("CPU revision\t: ").append(c.revision).append("\n\n")
+                if (spec.hardwareLine) append("Hardware\t: ").append(spec.hardware.ifBlank { spec.model.ifBlank { "unknown" } }).append('\n')
+                for ((k, v) in spec.cpuinfoTail) append(k).append("\t: ").append(v).append('\n')
+                append("Revision\t: ").append(spec.hwRevision.ifBlank { "0000" }).append('\n')
+                append("Serial\t\t: ").append(serialHex(spec.serialNumber)).append('\n')
+            }
+        }
+        if (style == CpuinfoStyle.ARM_K30H) {
+            val first = spec.clusters.first()
+            val specBogo = spec.bogoMips.ifBlank { "38.40" }
+            // "0x0 & 0x3": the values of the clusters in order, each printed once
+            fun joined(f: (SocCluster) -> String) = spec.clusters.map(f).distinct().joinToString(" & ")
+            return buildString {
+                append("Processor\t: ARMv7 Processor rev ").append(first.revision).append(" (v7l)\n")
+                var n = 0
+                for (cl in spec.clusters) repeat(cl.count) {
+                    if (n >= MAX_CORES) return@repeat
+                    append("processor\t: ").append(n++).append('\n')
+                    val bogo = cl.bogoMips.ifBlank { specBogo }
+                    if (!bogo.equals("none", true)) append("BogoMIPS\t: ").append(bogo).append('\n')
+                    append('\n')
+                }
+                append("Features\t: ").append(spec.features.ifBlank { V7 }).append(" \n")
+                append("CPU implementer\t: ").append(joined { hex(it.implementer, 2) }).append('\n')
+                append("CPU architecture: 7\n")
+                append("CPU variant\t: ").append(joined { hex(it.variant) }).append('\n')
+                append("CPU part\t: ").append(joined { hex(it.part, 3) }).append('\n')
+                append("CPU revision\t: ").append(joined { it.revision.toString() }).append("\n\n")
                 if (spec.hardwareLine) append("Hardware\t: ").append(spec.hardware.ifBlank { spec.model.ifBlank { "unknown" } }).append('\n')
                 for ((k, v) in spec.cpuinfoTail) append(k).append("\t: ").append(v).append('\n')
                 append("Revision\t: ").append(spec.hwRevision.ifBlank { "0000" }).append('\n')
@@ -888,6 +931,8 @@ object SocProfiles {
         "pacg", "dcpodp", "sve2", "sveaes", "svepmull", "svebitperm", "svesha3", "svesm4", "flagm2", "frint", "svei8mm", "svef32mm", "svef64mm",
         "svebf16", "i8mm", "bf16", "dgh", "rng", "bti", "mte", "ecv", "afp", "rpres", "mte3", "sme", "smei16i64", "smef64f64", "smei8i32",
         "smef16f32", "smeb16f32", "smef32f32", "smefa64", "wfxt",
+        // Added 2026-11-29 (HWCAP2 bits 32+ of the 6.x kernels; the order is confirmed by the Pixel 11 dump, which prints rprfm sme2 smei16i32 smebi32i32 hbc lrcpc3 in exactly these slots)
+        "ebf16", "sveebf16", "cssc", "rprfm", "sve2p1", "sme2", "sme2p1", "smei16i32", "smebi32i32", "smeb16b16", "smef16f16", "mops", "hbc", "sveb16b16", "lrcpc3",
     )
 
     /** The kgsl clock steps of a GPU whose top clock is [maxMhz] (the shape of the Adreno 630's seven steps: 710 .. 257 MHz). */
@@ -926,6 +971,9 @@ object SocProfiles {
         }
         spec.kernel?.let { k ->
             if (k.cpuidleDriver.isNotBlank()) out["$cpu/cpuidle/current_driver"] = k.cpuidleDriver + "\n"
+            // Changed 2026-11-29: the kernel prints a cpu mask (%*pb) (nr_cpus + 3) / 4 hex digits wide: "3" / "c" on a four-cpu Snapdragon 821 (Pixel and
+            // OnePlus 3T dumps, Galaxy S7), "0f" / "30" / "c0" on six and eight cpus. A fixed width of 2 printed "03" / "0c" there.
+            val maskWidth = (n + 3) / 4
             // cluster of every cpu: start cpu and size
             val starts = ArrayList<Pair<Int, Int>>().also { l -> var f = 0; for (c in spec.clusters) { l += f to c.count; f += c.count } }
             for (i in 0 until n) {
@@ -933,10 +981,10 @@ object SocProfiles {
                     val ci = starts.indexOfLast { it.first <= i }
                     val (from, cnt) = starts[ci]
                     val t = "$cpu/cpu$i/topology"
-                    out["$t/physical_package_id"] = "$ci\n"; out["$t/core_id"] = "${i - from}\n"
-                    out["$t/core_siblings"] = cpuMask(from, cnt).padStart(2, '0') + "\n"
+                    out["$t/physical_package_id"] = "${k.packageIds.getOrNull(ci) ?: ci}\n"; out["$t/core_id"] = "${i - from}\n"
+                    out["$t/core_siblings"] = cpuMask(from, cnt).padStart(maskWidth, '0') + "\n"
                     out["$t/core_siblings_list"] = (if (cnt > 1) "$from-${from + cnt - 1}" else "$from") + "\n"
-                    out["$t/thread_siblings"] = java.lang.Long.toHexString(1L shl i).padStart(2, '0') + "\n"; out["$t/thread_siblings_list"] = "$i\n"
+                    out["$t/thread_siblings"] = java.lang.Long.toHexString(1L shl i).padStart(maskWidth, '0') + "\n"; out["$t/thread_siblings_list"] = "$i\n"
                 } else k.packageId?.let { out["$cpu/cpu$i/topology/physical_package_id"] = "$it\n" }
                 if (k.cpufreqDriver.isNotBlank()) {
                     val f = "$cpu/cpu$i/cpufreq"

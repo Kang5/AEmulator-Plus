@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad ဘယ်</string>
     <string name="nav_right">D-pad ညာ</string>
     <string name="nav_center">D-pad အလယ်</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">ထရက်ခ်ဘောလ်</string>
     <string name="nav_trackball_sub">လှိမ့်ရန် လမ်းညွှန်ဘားအပေါ်ရှိ စက်ဝိုင်းကို ပွတ်ဆွဲပါ၊ ရွေးရန် နှိပ်ပါ။</string>
     <string name="nav_dpad_mode">မြားခလုတ်မုဒ်</string>

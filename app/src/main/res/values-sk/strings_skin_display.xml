@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Tvar obrazovky</string>
+    <string name="sk_round">Okrúhly displej</string>
+    <string name="sk_round_sub">Hosť sa zobrazuje cez kruh (hodinky). Rohy oblasti obrazovky zostávajú obrázkom skinu a dotyky tam k hosťovi nedorazia. Obrazovka hosťa sa stane štvorcovou.</string>
+    <string name="sk_rotation">Otočiť displej</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Vykreslí displej hosťa otočený v smere hodinových ručičiek v rámci oblasti obrazovky, ako obrazovku namontovanú v telefóne nabok. Dotyk ho nasleduje. Otáča sa iba obraz: ROM, jeho orientácia a rozlíšenie zostávajú také, aké sú, a snímky obrazovky si ponechávajú vlastnú orientáciu hosťa. Šípka v editore ukazuje, kam smeruje horná strana obrazovky hosťa.</string>
+    <string name="sk_soft">Softvérové tlačidlá</string>
+    <string name="sk_soft_sub">Odstráni z tohto skinu vlastné tlačidlá aplikácie Späť, Domov a Ponuka a do obrázka nič nepridá. Navigačný panel na obrazovke sa zapne automaticky vždy, keď sa tento skin zobrazí, bez ohľadu na nastavenie navigačného panela VM.</string>
+</resources>

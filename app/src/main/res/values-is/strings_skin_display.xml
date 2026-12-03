@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Lögun skjás</string>
+    <string name="sk_round">Hringlaga skjár</string>
+    <string name="sk_round_sub">Gesturinn birtist í gegnum hring (úr). Hornin á skjásvæðinu haldast sem mynd skinnsins og snerting þar nær ekki til gestsins. Skjár gestsins verður ferningslaga.</string>
+    <string name="sk_rotation">Snúa skjánum</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Teiknar skjá gestsins snúinn réttsælis innan skjásvæðisins, eins og skjá sem er festur á hlið í símanum. Snertingin fylgir. Aðeins myndin snýst: ROM, stefna þess og upplausn haldast óbreytt og skjámyndir halda eigin stefnu gestsins. Örin í ritlinum sýnir hvert efri brún skjás gestsins vísar.</string>
+    <string name="sk_soft">Hugbúnaðarhnappar</string>
+    <string name="sk_soft_sub">Fjarlægir eigin Til baka-, Heim- og Valmyndarhnappa forritsins af þessu skinni og bætir engu við myndina. Leiðsagnarstikan á skjánum er sjálfkrafa kveikt þegar þetta skinn er sýnt, óháð stillingu leiðsagnarstiku sýndarvélarinnar.</string>
+</resources>

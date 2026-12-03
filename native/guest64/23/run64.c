@@ -442,23 +442,35 @@ struct sockaddr_un { u16 family; char path[108]; };
 
 // /dev/graphics/fb0 is a plain file of two RGBX pages (the app's screen view maps it); the guest's gralloc asks
 // the usual fbdev questions, answered here from <root>/dhd.fbgeom ("width height").
-static u32 g_fbw, g_fbh;
+static u32 g_fbw, g_fbh, g_fb_pixel_clock;
 
 static void fb_geom(void) {
     char p[600], t[64];
+    const char *q;
+    long fd, n;
+    u32 w, h;
+    u64 pixel_clock;
+
     memcpy(p, g_root, g_rootlen); memcpy(p + g_rootlen, "/dhd.fbgeom", 12);
-    long fd = S4(NR_openat, AT_FDCWD, p, 0, 0);
+    fd = S4(NR_openat, AT_FDCWD, p, 0, 0);
     g_fbw = 720; g_fbh = 1280;
     if (fd < 0) return;
-    long n = S3(NR_read, fd, t, sizeof t - 1);
+    n = S3(NR_read, fd, t, sizeof t - 1);
     S1(NR_close, fd);
     if (n <= 0) return;
     t[n] = 0;
-    const char *q = t; u32 w = (u32)atou(q);
+    q = t;
+    w = (u32)atou(q);
     while (*q >= '0' && *q <= '9') q++;
     while (*q == ' ') q++;
-    u32 h = (u32)atou(q);
-    if (w && h) { g_fbw = w; g_fbh = h; }
+    h = (u32)atou(q);
+    if (!w || !h) return;
+    g_fbw = w;
+    g_fbh = h;
+    while (*q >= '0' && *q <= '9') q++;
+    while (*q == ' ') q++;
+    pixel_clock = atou(q);
+    if (pixel_clock <= 0xffffffffu) g_fb_pixel_clock = (u32)pixel_clock;
 }
 
 static long fb_ioctl(u32 cmd, u64 arg) {
@@ -469,6 +481,7 @@ static long fb_ioctl(u32 cmd, u64 arg) {
         memset(v, 0, 160);
         v[0] = g_fbw; v[1] = g_fbh; v[2] = g_fbw; v[3] = g_fbh; v[6] = 32;   // one page: gralloc copies each frame in on post
         v[8] = 0; v[9] = 8; v[11] = 8; v[12] = 8; v[14] = 16; v[15] = 8; v[17] = 24; v[18] = 8;   // R, G, B, A
+        v[25] = g_fb_pixel_clock;
         return 0;
     }
     case 0x4602: {                              // FBIOGET_FSCREENINFO
@@ -797,7 +810,9 @@ static u64 storage_bytes(void) {
 static int storage_path(const char *s) {
     return s && (pre(s, "/data") || pre(s, "/storage") || pre(s, "/sdcard") || pre(s, "/mnt/"));
 }
-#define X(i) xl(P(i), b##i, &err)
+#include "../guest_fs.h"
+
+#define X(i) guestfs_at((i) > 0 ? a[(i) - 1] : AT_FDCWD, P(i), b##i, PB(2), &err)
 #define NEEDX(i) const char *h##i = X(i); if (!h##i && P(i)) return err
 
 // /system is a read-only partition on a phone. Here it is a directory of the app, and the guest runs as the app: its
@@ -994,7 +1009,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         }
         NEEDX(1);
         if ((a[2] & (3 | 0100 | 01000)) && in_system(a[0], h1, PB(2))) return -EROFS;
-        return S4(nr, a[0], h1, a[2], a[3]);
+        return guestfs_open(a[0], h1, a[2], a[3], PB(2));
     }
     case NR_newfstatat: {
         // fstat as newer C libraries make it (qemu-arm's does): the same answers as for fstat
@@ -1096,6 +1111,10 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
     case NR_statx: {
         char *b1 = PB(0);
         NEEDX(1);
+        if (nr != NR_statx && !guestfs_write_allowed(a[0], h1,
+                nr == NR_fchmodat || (nr == NR_utimensat && !(a[3] & 0x100)), PB(2))) {
+            return -GUESTFS_EACCES;
+        }
         if ((nr == NR_unlinkat || nr == NR_fchmodat) && in_system(a[0], h1, PB(2))) return -EROFS;
         // Added for AEmulator Plus (2026-11-21): the emulated root keeps the owner bits (vmount.h, vm_mode_fix)
         return S5(nr, a[0], h1, vm_mode_fix(nr, a[0], h1, a[2]), a[3], a[4]);
@@ -1143,20 +1162,43 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
     }
     case NR_symlinkat: {             // target, newdirfd, linkpath: an absolute target is re-rooted
         char *b0 = PB(0), *b2 = PB(1);
-        NEEDX(0); NEEDX(2);
+        const char *h0 = xl(P(0), b0, &err);
+
+        if (!h0 && P(0)) return err;
+        NEEDX(2);
+        if (!guestfs_write_allowed(a[1], h2, 0, PB(2))) return -GUESTFS_EACCES;
         return S3(nr, h0, a[1], h2);
     }
     case NR_linkat: case NR_renameat: case NR_renameat2: {
         char *b1 = PB(0), *b3 = PB(1);
         NEEDX(1); NEEDX(3);
+        if (!guestfs_write_allowed(a[0], h1, nr == NR_linkat && (a[4] & 0x400), PB(2)) ||
+            !guestfs_write_allowed(a[2], h3, 0, PB(2))) return -GUESTFS_EACCES;
         if (nr != NR_linkat && (in_system(a[0], h1, PB(2)) || in_system(a[2], h3, PB(2)))) return -EROFS;
         return S5(nr, a[0], h1, a[2], h3, a[4]);
     }
-    case NR_statfs: case NR_truncate: case NR_chdir:
+    case GUESTFS_FCHDIR:
+        if (!guestfs_owned_fd(a[0], PB(0))) return -GUESTFS_EACCES;
+        return S1(nr, a[0]);
+    case NR_chdir: {
+        char *b0 = PB(0);
+        int owned;
+
+        NEEDX(0);
+        owned = guestfs_target_owned(AT_FDCWD, h0, 1, PB(2));
+        if (owned <= 0) return owned ? owned : -GUESTFS_EACCES;
+        return S1(nr, h0);
+    }
+    case NR_statfs: case NR_truncate:
     case NR_setxattr: case NR_lsetxattr: case NR_getxattr: case NR_lgetxattr: case NR_listxattr: case NR_llistxattr:
     case NR_removexattr: case NR_lremovexattr: {
         char *b0 = PB(0);
         NEEDX(0);
+        if ((nr == NR_truncate || nr == NR_setxattr || nr == NR_lsetxattr ||
+             nr == NR_removexattr || nr == NR_lremovexattr) &&
+            !guestfs_write_allowed(AT_FDCWD, h0, nr != NR_lsetxattr && nr != NR_lremovexattr, PB(2))) {
+            return -GUESTFS_EACCES;
+        }
         long r = S5(nr, h0, a[1], a[2], a[3], a[4]);
         if (nr == NR_statfs && r == 0) {
             // a nearly full phone reads as a nearly full guest disk (no dropbox, low-storage modes): the guest's disk
@@ -1184,6 +1226,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         char *t = PB(0);
         long r = S2(nr, t, PATH_MAX);
         if (r < 0) return r;
+        if (!guestfs_visible(t)) return -GUESTFS_ENOENT;
         unxl(t);
         u64 n = slen(t) + 1;
         if (n > (u64)a[1]) return -34; /* ERANGE */
@@ -1626,7 +1669,7 @@ struct bpf { u16 code; u8 jt, jf; u32 k; };
 static const u8 trapped[] = {
     NR_setxattr, NR_lsetxattr, NR_getxattr, NR_lgetxattr, NR_listxattr, NR_llistxattr, NR_removexattr, NR_lremovexattr,
     NR_getcwd, NR_inotify_add_watch, NR_ioctl, NR_mknodat, NR_mkdirat, NR_unlinkat, NR_symlinkat, NR_linkat,
-    NR_renameat, NR_umount2, NR_mount, NR_statfs, NR_truncate, NR_faccessat, NR_chdir, NR_chroot, NR_fchmodat,
+    NR_renameat, NR_umount2, NR_mount, NR_statfs, NR_truncate, NR_faccessat, NR_chdir, GUESTFS_FCHDIR, NR_chroot, NR_fchmodat,
     NR_fchownat, NR_fchown, NR_openat, NR_readlinkat, NR_newfstatat, NR_fstat, NR_utimensat, NR_capget, NR_capset,
     NR_rt_sigaction, NR_reboot, NR_setregid, NR_setgid, NR_setreuid, NR_setuid, NR_setresuid, NR_getresuid,
     NR_setresgid, NR_getresgid, NR_setfsuid, NR_setfsgid, NR_getgroups, NR_setgroups, NR_getuid, NR_geteuid,
@@ -1763,6 +1806,7 @@ void aemu_main(u64 *sp) {
     if ((r = env_get(envp, "AEMU64_SPEN")) && slen(r) < sizeof g_spen) memcpy(g_spen, r, slen(r) + 1);
     nh_set_env(env_get(envp, "AEMU64_NETDBG"), env_get(envp, "AEMU64_NETDNS"));
     if ((r = env_get(envp, "AEMU64_SDCARD")) && slen(r) < sizeof g_sd) { g_sdlen = slen(r); memcpy(g_sd, r, g_sdlen + 1); }
+    guestfs_start_in_guest();
     if ((r = env_get(envp, "AEMU64_QEMU")) && slen(r) < sizeof g_qemu) memcpy(g_qemu, r, slen(r) + 1);
     if ((r = env_get(envp, "AEMU64_QEMU64")) && slen(r) < sizeof g_qemu64) memcpy(g_qemu64, r, slen(r) + 1);
     if ((r = env_get(envp, "AEMU64_BINDER")) && slen(r) < sizeof g_bsock) memcpy(g_bsock, r, slen(r) + 1);

@@ -118,12 +118,19 @@ data class SkinMode(
     val skinLed: SkinPoint? = null,
     val skinCutout: SkinCutout = SkinCutout.NONE,
     val skinOverlay: String? = null,
+    /** the screen is a circle (a watch): the guest shows through a round window, the corners stay picture */
+    val skinRound: Boolean = false,
+    /** how far the guest's display is turned on the picture, clockwise degrees: 0, 90, 180 or 270. Only a drawing, the guest never knows. */
+    val skinRotation: Int = 0,
 ) {
     val isSkin get() = frameImage != null && skinScreen != null
+    /** [skinRotation] in quarter turns, 0..3 */
+    val skinTurns get() = SkinTurns.of(skinRotation)
 
     /** [t] wearing this look. */
     fun applyTo(t: VmTheme): VmTheme = t.copy(frameImage = frameImage, skinScreen = skinScreen, skinWidth = skinWidth, skinHeight = skinHeight,
-        skinKeys = skinKeys, skinLed = skinLed ?: skinScreen?.let(SkinPoint::aboveScreen), skinCutout = skinCutout, skinOverlay = skinOverlay)
+        skinKeys = skinKeys, skinLed = skinLed ?: skinScreen?.let(SkinPoint::aboveScreen), skinCutout = skinCutout, skinOverlay = skinOverlay,
+        skinRound = skinRound, skinRotation = skinRotation)
 
     fun toJson(): JSONObject = JSONObject().put("frameImage", frameImage ?: JSONObject.NULL)
         .put("skinScreen", skinScreen?.toJson() ?: JSONObject.NULL).put("skinWidth", skinWidth).put("skinHeight", skinHeight)
@@ -131,6 +138,8 @@ data class SkinMode(
         .apply {
             if (skinCutout != SkinCutout.NONE) put("skinCutout", skinCutout.name)
             if (skinOverlay != null) put("skinOverlay", skinOverlay)
+            if (skinRound) put("skinRound", true)
+            if (skinRotation != 0) put("skinRotation", skinRotation)
         }
 
     companion object {
@@ -142,8 +151,22 @@ data class SkinMode(
             skinLed = SkinPoint.fromJson(o.optJSONArray("skinLed")),
             skinCutout = SkinCutout.parse(o.optString("skinCutout")),
             skinOverlay = if (o.isNull("skinOverlay")) null else o.optString("skinOverlay").takeIf { VmTheme.safeFileName(it) },
+            skinRound = o.optBoolean("skinRound"),
+            skinRotation = SkinTurns.degrees(o.optInt("skinRotation")),
         )
     }
+}
+
+/** The display rotation of a skin: quarter turns, clockwise. A drawing on the host only; the guest's framebuffer and touch axes are never changed. */
+object SkinTurns {
+    /** any angle as quarter turns 0..3 (rounded to the nearest quarter) */
+    fun of(degrees: Int): Int = Math.floorMod(Math.round(degrees / 90f), 4)
+    /** any angle as 0, 90, 180 or 270 */
+    fun degrees(angle: Int): Int = of(angle) * 90
+    /** the next rotation in a click-through list: 0 -> 90 -> 180 -> 270 -> 0 */
+    fun next(degrees: Int): Int = degrees((degrees) + 90)
+    /** the size the guest has on the skin's screen: its own, with width and height swapped when the display is turned a quarter or three */
+    fun seen(w: Int, h: Int, degrees: Int): Pair<Int, Int> = if (of(degrees) % 2 == 1) h to w else w to h
 }
 
 object DeviceSkin {
@@ -153,7 +176,18 @@ object DeviceSkin {
     /** Pixel rectangles of one layout, in the coordinates of the area the skin is drawn in. */
     data class Layout(val image: Box, val screen: Box, val guest: Box, val keys: List<Pair<SkinAction, Box>>,
                       /** centre of the LED in pixels, null = the skin gives none (the LED stays at the top centre) */
-                      val led: Pair<Int, Int>? = null)
+                      val led: Pair<Int, Int>? = null,
+                      /** quarter turns clockwise the guest's display is turned on the picture; [guest] is where it is SEEN (already turned) */
+                      val turns: Int = 0) {
+        /**
+         * The box the guest's own view takes before it is turned by [turns]: the same centre as [guest], width and height swapped for a
+         * quarter or three-quarter turn. Rotating that view by turns * 90 degrees around its centre fills [guest] exactly.
+         */
+        val guestView: Box get() = if (turns % 2 == 0) guest else {
+            val cx = guest.left + guest.width / 2f; val cy = guest.top + guest.height / 2f
+            Box((cx - guest.height / 2f).roundToInt(), (cy - guest.width / 2f).roundToInt(), guest.height, guest.width)
+        }
+    }
     data class Box(val left: Int, val top: Int, val width: Int, val height: Int) {
         val right get() = left + width
         val bottom get() = top + height
@@ -165,18 +199,21 @@ object DeviceSkin {
      * kept for the on-screen bar).
      */
     fun layout(areaW: Int, areaH: Int, imageW: Int, imageH: Int, screen: SkinRect, keys: List<SkinKey>,
-               guestW: Int, guestH: Int, offsetX: Int = 0, offsetY: Int = 0, led: SkinPoint? = null): Layout {
+               guestW: Int, guestH: Int, offsetX: Int = 0, offsetY: Int = 0, led: SkinPoint? = null, guestTurns: Int = 0): Layout {
         val scale = minOf(areaW.toFloat() / imageW.coerceAtLeast(1), areaH.toFloat() / imageH.coerceAtLeast(1))
         val iw = imageW * scale; val ih = imageH * scale
         val ix = offsetX + (areaW - iw) / 2f; val iy = offsetY + (areaH - ih) / 2f
         fun box(r: SkinRect) = Box((ix + r.l * iw).roundToInt(), (iy + r.t * ih).roundToInt(),
             (r.width * iw).roundToInt().coerceAtLeast(1), (r.height * ih).roundToInt().coerceAtLeast(1))
         val s = box(screen)
-        val g = minOf(s.width.toFloat() / guestW.coerceAtLeast(1), s.height.toFloat() / guestH.coerceAtLeast(1))
-        val gw = (guestW * g).roundToInt().coerceAtLeast(1); val gh = (guestH * g).roundToInt().coerceAtLeast(1)
+        // a display turned a quarter shows the guest sideways: it is the turned shape that has to fit the screen area
+        val turns = Math.floorMod(guestTurns, 4)
+        val (seenW, seenH) = if (turns % 2 == 1) guestH to guestW else guestW to guestH
+        val g = minOf(s.width.toFloat() / seenW.coerceAtLeast(1), s.height.toFloat() / seenH.coerceAtLeast(1))
+        val gw = (seenW * g).roundToInt().coerceAtLeast(1); val gh = (seenH * g).roundToInt().coerceAtLeast(1)
         return Layout(Box(ix.roundToInt(), iy.roundToInt(), iw.roundToInt(), ih.roundToInt()), s,
             Box(s.left + (s.width - gw) / 2, s.top + (s.height - gh) / 2, gw, gh), keys.map { it.action to box(it.area) },
-            led?.let { (ix + it.x * iw).roundToInt() to (iy + it.y * ih).roundToInt() })
+            led?.let { (ix + it.x * iw).roundToInt() to (iy + it.y * ih).roundToInt() }, turns)
     }
 
     /**

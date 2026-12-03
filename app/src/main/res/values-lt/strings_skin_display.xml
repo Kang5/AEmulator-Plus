@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekrano forma</string>
+    <string name="sk_round">Apvalus ekranas</string>
+    <string name="sk_round_sub">Svečias rodomas pro apskritimą (laikrodį). Ekrano srities kampai lieka skino paveikslėliu, o prisilietimai ten svečio nepasiekia. Svečio ekranas tampa kvadratinis.</string>
+    <string name="sk_rotation">Pasukti ekraną</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Piešia svečio ekraną pasuktą pagal laikrodžio rodyklę ekrano srityje, tarsi telefone šonu įmontuotą ekraną. Palietimas jį seka. Pasukamas tik vaizdas: ROM, jo orientacija ir skiriamoji geba lieka tokie patys, o ekrano nuotraukos išlaiko paties svečio orientaciją. Rodyklė redaktoriuje rodo, kur nukreiptas svečio ekrano viršus.</string>
+    <string name="sk_soft">Programiniai mygtukai</string>
+    <string name="sk_soft_sub">Pašalina iš šio skino programos pačios klavišus „Atgal“, „Pagrindinis“ ir „Meniu“ ir nieko neprideda prie vaizdo. Ekrane rodoma naršymo juosta įjungiama automatiškai, kai tik rodomas šis skinas, nepaisant VM naršymo juostos nustatymo.</string>
+</resources>

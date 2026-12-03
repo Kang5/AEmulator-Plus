@@ -167,8 +167,21 @@ static uint32_t udiv(uint32_t n, uint32_t d) {
     return q;
 }
 
-/* the same numbers the fb HAL derives from fb0, so the two agree on the refresh rate and the density */
+/* Added for AEmulator Plus (2026-12-03): spoofed physical density, see hwcomposer.c (ro.aemu.dpi_x / ro.aemu.dpi_y, dpi * 1000) */
+static uint32_t dpi_prop(const char *name, uint32_t fallback) {
+    char v[92]; long n = 0;   /* no "= {0}": that is a memset call, which this guest's import list (build-zig.sh) does not allow; v is read only after a successful get, which NUL-terminates it */
+    if (__system_property_get(name, v) <= 0) return fallback;
+    for (int i = 0; v[i] >= '0' && v[i] <= '9'; i++) { n = n * 10 + (v[i] - '0'); if (n > 2000000) return fallback; }
+    return (n >= 20000 && n <= 1500000) ? (uint32_t)n : fallback;
+}
+static void read_fb_raw(void);
 static void read_fb(void) {
+    read_fb_raw();
+    g.xdpi1000 = dpi_prop("ro.aemu.dpi_x", g.xdpi1000);
+    g.ydpi1000 = dpi_prop("ro.aemu.dpi_y", g.ydpi1000);
+}
+/* the same numbers the fb HAL derives from fb0, so the two agree on the refresh rate and the density */
+static void read_fb_raw(void) {
     g.w = 540; g.h = 960; g.period_ns = DEFAULT_PERIOD_NS; g.xdpi1000 = g.ydpi1000 = 160000;
     int fd = open("/dev/graphics/fb0", O_RDONLY);
     if (fd < 0) fd = open("/dev/fb0", O_RDONLY);

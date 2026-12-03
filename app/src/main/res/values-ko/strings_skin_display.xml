@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">화면 모양</string>
+    <string name="sk_round">원형 디스플레이</string>
+    <string name="sk_round_sub">게스트가 원형(시계)을 통해 표시됩니다. 화면 영역의 모서리는 스킨 이미지로 남으며, 그곳의 터치는 게스트에 전달되지 않습니다. 게스트 화면은 정사각형이 됩니다.</string>
+    <string name="sk_rotation">디스플레이 회전</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">화면 영역 안에서 게스트 디스플레이를 시계 방향으로 회전하여 그립니다. 휴대전화에 옆으로 장착된 화면과 같습니다. 터치도 그에 따라갑니다. 회전되는 것은 화면 이미지뿐입니다. ROM, 방향, 해상도는 그대로이며 스크린샷은 게스트 자체의 방향을 유지합니다. 편집기의 화살표는 게스트 화면의 위쪽이 가리키는 방향을 보여 줍니다.</string>
+    <string name="sk_soft">소프트웨어 버튼</string>
+    <string name="sk_soft_sub">이 스킨에서 앱 자체의 뒤로, 홈, 메뉴 키를 제거하며 이미지에는 아무것도 추가하지 않습니다. 이 스킨이 표시될 때마다 VM의 탐색 바 설정과 관계없이 화면 탐색 바가 자동으로 켜집니다.</string>
+</resources>

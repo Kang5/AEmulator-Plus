@@ -585,4 +585,265 @@
     <string name="vs_gl_trace_sub">GPU körpüsünün son 16 000 çağırışını GL xətası və hər çəkimin vəziyyəti ilə yaddaşda saxlayır və jurnal ixracına gl-trace.txt kimi əlavə edir. Çəkimi azca ləngidir, ona görə adətən söndürülmüş saxlayın. Səhv çəkilən ekranı açın, sonra jurnalları ixrac edin. Növbəti işə salınmada qüvvəyə minir.</string>
     <string name="vs_folder_share">Qovluq paylaşımı</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Əlavə yükləmə xassələri</string>
+    <string name="vs_boot_props_sub">Hər sətirdə bir key=value, telefonun yükləyicisi kimi sistemə ötürülür (MIUI ad, region, divar kağızları və əvvəlcədən quraşdırılmış proqramları bunlardan seçir). Onları real telefondan getprop ilə köçürün, məs. ro.boot.hwc, ro.boot.hwversion, ro.boot.product.hardware.sku. Növbəti yükləmədə tətbiq olunur.</string>
+    <string name="vs_wifi_network_n">Şəbəkə %1$d</string>
+    <string name="vs_wifi_extra_dup">Bu ad artıq başqa şəbəkədə istifadə olunur</string>
+    <string name="vs_wifi_extra_remove">Sil</string>
+    <string name="vs_wifi_count">Şəbəkələrin sayı</string>
+    <string name="vs_wifi_count_sub">+ sona şəbəkə əlavə edir, − sonuncunu silir</string>
+    <string name="vs_wifi_security">Təhlükəsizlik</string>
+    <string name="vs_wifi_sec_none">Yoxdur (açıq)</string>
+    <string name="vs_wifi_secure_sub">8–63 simvol</string>
+    <string name="vs_wifi_password_need">8–63 simvol istifadə edin</string>
+    <string name="vs_wifi_auto">Avtomatik qoşul</string>
+    <string name="vs_wifi_auto_sub">Yükləmədə birinci şəbəkəyə qoşulur. Söndürüldükdə: VM öz parametrlərindən bir şəbəkəyə qoşulana qədər Wi-Fi-siz (internetsiz) başlayır. Şəbəkə dəyişiklikləri VM işləyərkən tətbiq olunur.</string>
+    <string name="vs_wifi_speed">Sürət limiti</string>
+    <string name="vs_wifi_speed_hint">məs. 50</string>
+    <string name="vs_wifi_speed_none">Limit yoxdur</string>
+    <string name="vs_wifi_speed_set">Bağlantı sürəti %1$s</string>
+    <string name="vs_wifi_speed_error">Rəqəm yazın (2000 Gbps-ə qədər)</string>
+    <string name="vs_ota_needs_base">Bu A/B yeniləməsidir (payload.bin). Köhnə %1$s obrazını yenidən qurmaq üçün tətbiqə bu VM-in idxal olunduğu tam proqram təminatı lazımdır (OTA zip və ya payload.bin). Yalnız oxunur və yeniləmə zamanı boş yer tələb edir.</string>
+    <string name="vs_ota_pick_base">Əsas proqram təminatını seç…</string>
+    <string name="vs_ota_base_chosen">Əsas proqram təminatı seçildi (dəyişmək üçün toxunun)</string>
+    <string name="vs_wifi_band">Tezlik diapazonu</string>
+    <string name="vs_wifi_standard">Wi-Fi standartı</string>
+    <string name="ota_auto_title">Sistem yeniləməsi</string>
+    <string name="ota_auto_preparing">Yeniləmə paketi yoxlanılır…</string>
+    <string name="ota_auto_working">Yeniləmə quraşdırılır… %1$s</string>
+    <string name="ota_auto_failed_title">Yeniləmə quraşdırıla bilmədi</string>
+    <string name="ota_auto_failed">%1$s\n\nSistem olduğu kimi qaldı.</string>
+    <string name="ota_auto_boot">Sistemi başlat</string>
+    <string name="ota_auto_recovery">Recovery-ni aç</string>
+    <string name="th_brand_other">Digər brendlər</string>
+    <string name="sk_dpi">Sıxlıq (dpi)</string>
+    <string name="sk_dpi_sub">Boş = avtomatik: bu adı daşıyan real telefon, əks halda ölçüdən təxmin.</string>
+    <string name="sk_dpi_auto">Boş = avtomatik (bu ölçü üçün %1$d dpi).</string>
+    <string name="sk_cutout">Kamera kəsikliyi</string>
+    <string name="sk_cutout_none">Yoxdur</string>
+    <string name="sk_cutout_notch">Çentik (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Mərkəzi deşik (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Sol deşik (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Damcı çentik</string>
+    <string name="sk_overlay_pick">Üstqat şəkli…</string>
+    <string name="sk_overlay_remove">Üstqatı sil</string>
+    <string name="sk_overlay_note">Şəffaf sahələri olan PNG, bu skin-in sistem ekranı üzərinə uzadılır və kəsikdən sonra çəkilir. Yalnız rəsm: sistem bütün ekranı görməyə davam edir.</string>
+    <string name="nav_dock">Üzən düymə çubuğunu lövbərlə</string>
+    <string name="vs_sec_emulation">Emulyasiya</string>
+    <string name="vs_sec_memory">Yaddaş</string>
+    <string name="vs_sec_os_behavior">OS davranışı</string>
+    <string name="vs_sec_hardware">Aparat təminatı</string>
+    <string name="vs_sec_os_image">OS obrazı</string>
+    <string name="vs_sec_input">Giriş</string>
+    <string name="vs_sec_debug">Sazlama</string>
+    <string name="vs_vpn">VPN proqramları</string>
+    <string name="vs_vpn_sub">Sistemin içindəki VPN proqramına öz tunelini yaratmağa imkan verir. Tunel açıq olduqda TCP, UDP və DNS (IPv4 və IPv6) ondan keçir. HTTP debaqeri işləyərkən söndürülür. Növbəti tam başlatmada tətbiq olunur.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Avtomatik</string>
+
+    <string name="setting_btn_export">İxrac et…</string>
+
+    <string name="setting_btn_import">İdxal et…</string>
+
+    <string name="setting_btn_browse">Bax…</string>
+
+    <string name="setting_btn_reset">Sıfırla…</string>
+
+    <string name="vm_export_sub">Bu VM-i ehtiyat nüsxə kimi saxlaya və ya başqa cihaza köçürə biləcəyiniz ‎.aessvm‎ faylı kimi yadda saxla. Sistemi, VM ayarlarını və istifadəçi məlumatlarını daxil edib-etməməyi sən seçirsən.</string>
+
+    <string name="vm_import_settings_sub">Bu VM-in ayarlarını ‎.aessvm‎ faylından yüklə. Bu VM-in proqram təminatı və məlumatları dəyişmir.</string>
+
+    <string name="vmf_browse_sub">Bu VM-in içindəki fayllara bax. Onları cihazına köçür, cihazdan fayl əlavə et, fayl və qovluqları yarat, adını dəyiş və ya sil.</string>
+
+    <string name="vm_reset_sub">Qonaq tətbiqlərini, hesabları, ayarları və daxili məlumatları (‎/data‎ və ‎/cache‎) birdəfəlik silir. Proqram təminatı, VM ayarları və paylaşılan SD kart qovluğu qalır. Əvvəlcə VM-i söndür.</string>
+
+    <string name="vmf_import_host">Cihazdan fayl idxal et</string>
+
+    <string name="vmf_importing">Fayllar idxal olunur…</string>
+
+    <string name="vmf_import_destination">Fayllar VM-ə ‎/data/local/tmp‎ yerinə köçürülür. Əvvəlcə bütün işləyən VM-ləri dayandır.</string>
+
+    <string name="vmf_import_done">%1$d fayl idxal edildi.</string>
+
+    <string name="vs_skin">Ekran qabı</string>
+
+    <string name="vs_skin_default">Standart qab: %1$s</string>
+
+    <string name="vs_skin_size">Standart qonaq ekranı: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Qabın ölçüsü (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Qabın ölçüsü (bu qab heç bir ölçü göstərmir)</string>
+
+    <string name="th_vm_title">Bu maşın üçün qab</string>
+
+    <string name="th_vm_sub">Yalnız bu maşın üçün cihaz qabı seç və ya standart qabı saxla. Qab qonaq ekranını təmsil etdiyi telefon və ya planşetin ölçüsünə uyğunlaşdırır.</string>
+
+    <string name="th_vm_default">Standart qab</string>
+
+    <string name="th_vm_default_sub">İndi: %1$s (tətbiq ayarlarında seçilib)</string>
+
+    <string name="th_default_hint">Bu hər maşının standart qabıdır; hər maşın öz ayarlarında öz qabını geyə bilər. Hər qab təmsil etdiyi real cihazın qonaq ekran ölçüsünü göstərir.</string>
+
+    <string name="vi_mouse">Siçan</string>
+
+    <string name="vi_mouse_sub">Emulyasiya olunan toxunma paneli toxunma ekranını əvəz edir: ekran siçan altlığına çevrilir. Növbəti tam yükləmədə qüvvəyə minir.</string>
+
+    <string name="vi_keyboard_sub">Emulyasiya olunan aparat klaviaturası və klaviatura düyməsi (və ya qabın çəkdiyi düymələr). Toxunma və siçan olduğu kimi qalır. Növbəti tam yükləmədə qüvvəyə minir.</string>
+
+    <string name="sk_key_mode">Ekran rejimini dəyiş</string>
+
+    <string name="sk_key_mode_short">Rejim</string>
+
+    <string name="sk_key_spen">S-Pen açarı</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen yan düyməsi</string>
+
+    <string name="sk_key_spen_button_short">Qələm düyməsi</string>
+
+    <string name="sk_keys_keyboard">Klaviatura düymələri</string>
+
+    <string name="sk_keys_keypad">Rəqəm klaviaturasının düymələri</string>
+
+    <string name="sk_keys_gamepad">Qeympad düymələri (Xperia Play)</string>
+
+    <string name="sk_keys_back">Geri</string>
+
+    <string name="sk_mode_n">Rejim %1$d</string>
+
+    <string name="sk_mode_add">İkinci ekran rejimi əlavə et</string>
+
+    <string name="sk_mode_remove">İkinci ekran rejimini sil</string>
+
+    <string name="sk_pad_sub">Bir düymə seç, sonra sarı qutunu şəkildəki həmin düymənin üzərinə sürüklə. Maşının ayarlarında həmin giriş üsulu aktiv olduqda işləyir; onun üzən pəncərəsi açılmır.</string>
+
+    <string name="sk_help">Kömək</string>
+
+    <string name="sk_help_next">Növbəti</string>
+
+    <string name="sk_help_done">Hazırdır</string>
+
+    <string name="sk_help_skip">Keç</string>
+
+    <string name="sk_help_page">%1$d / %2$d</string>
+
+    <string name="sk_help_1_t">1. Telefon şəklini əlavə et</string>
+
+    <string name="sk_help_2_t">2. Ekranı uyğunlaşdır</string>
+
+    <string name="sk_help_3_t">3. Ölçü və sıxlıq</string>
+
+    <string name="sk_help_4_t">4. Şəkildəki düymələr</string>
+
+    <string name="sk_help_5_t">5. LED, kəsik və üslub</string>
+
+    <string name="sk_help_6_t">6. İkinci ekran rejimi (istəyə bağlı)</string>
+
+    <string name="sk_help_1">"Yeni PNG əlavə et" (sağ alt) düyməsinə toxun və telefon şəkli seç. Şəffaf ekranlı PNG ən yaxşısıdır. Tətbiq ekranı özü tapmağa çalışır.</string>
+
+    <string name="sk_help_2">Mavi sahə qonağın ekranının göstərildiyi yerdir. Onu sürükləyərək köçür, ölçüsünü dəyişmək üçün küncdəki ağ nöqtəni dart. ⋮ menyusundakı "Ekranı avtomatik tap" yenidən cəhd edir.</string>
+
+    <string name="sk_help_3">"Ölçü seç" (sol alt) düyməsinə toxun və şəkildəki telefonun ekran ölçüsünü və dpi-ni təyin et. Mavi sahə ölçünü dəyişərkən bu formanı saxlayır. Avtomatik dəyər üçün dpi-ni boş burax.</string>
+
+    <string name="fb_title_save">Qovluğa saxla</string>
+
+    <string name="fb_file_name">Fayl adı</string>
+
+    <string name="fb_replace_title">Fayl dəyişdirilsin?</string>
+
+    <string name="fb_replace_text">%1$s artıq bu qovluqda var. Dəyişdirilsin?</string>
+
+    <string name="fb_replace">Dəyişdir</string>
+
+    <string name="fb_not_writable">Bu qovluğa yazmaq mümkün deyil. Başqa qovluq seç.</string>
+
+    <string name="fb_search_truncated">İlk %1$d uyğunluq göstərilir. Axtarışı daraltmaq üçün adın daha çoxunu yaz.</string>
+
+    <string name="m_install_app">Telefondan tətbiq quraşdır…</string>
+
+    <string name="m_install_app_sub">Bu telefonda artıq quraşdırılmış tətbiqin APK-sını sistemə köçür və quraşdır.</string>
+
+    <string name="m_install_app_title">Bu telefondan bir tətbiq seç</string>
+
+    <string name="m_install_app_search">Tətbiqlərdə axtar</string>
+
+    <string name="m_install_app_empty">Tətbiq tapılmadı</string>
+
+    <string name="m_install_app_done">%1$s quraşdırıldı</string>
+
+    <string name="m_install_app_start">%1$s quraşdırılır…</string>
+
+    <string name="m_install_app_no_apk">Bu tətbiqin APK-sı oxuna bilmir</string>
+
+    <string name="m_install_obb">Oyun məlumatları köçürülür…</string>
+
+    <string name="m_install_bundle_empty">Bu faylda quraşdırıla bilən APK tapılmadı</string>
+
+    <string name="m_install_bundle_needs_api21">Bu fayl bir neçə APK-ya bölünüb və Android 5.0 və ya daha yenisini tələb edir</string>
+
+    <string name="m_install_abi_hint">Tətbiqin yerli kitabxanaları (%1$s) bu sistemə uyğun deyil, buna görə işləməyə bilər.</string>
+
+    <string name="catalog_search">ROM axtar</string>
+
+    <string name="catalog_search_hint">Ad, versiya, müəllif, təsvir</string>
+
+    <string name="catalog_search_close">Axtarışı bağla</string>
+
+    <string name="catalog_search_clear">Axtarışı təmizlə</string>
+
+    <string name="catalog_search_empty">Axtarışına uyğun ROM yoxdur.</string>
+
+    <string name="vmf_add_from_device">Cihazdan fayl əlavə et</string>
+
+    <string name="vmf_replace_from_device">Cihazdan dəyişdir</string>
+
+    <string name="vmf_replace_confirm_title">Fayl dəyişdirilsin?</string>
+
+    <string name="vmf_replace_confirm">VM-dəki «%1$s» cihazdakı «%2$s» ilə dəyişdirilsin? Köhnə məzmun itiriləcək.</string>
+
+    <string name="vmf_result_added">Əlavə edildi: %1$d. Tutulmuş ada nömrə verildi.</string>
+
+    <string name="vmf_result_replaced">«%1$s» dəyişdirildi.</string>
+
+    <string name="vmf_working_add">Əlavə edilir…</string>
+
+    <string name="vmf_working_replace">Dəyişdirilir…</string>
+
+    <string name="sk_help_6">⋮ menyusundakı «İkinci ekran rejimi əlavə et» qaba başqa görünüş verir, məsələn açılmış klaviatura və ya açılmış qatlanan cihaz. Redaktə etmək üçün çiplərlə Rejim 1 və Rejim 2 arasında keç, hər birinə «Ekran rejimini dəyiş» düyməsi əlavə et ki, VM onları dəyişə bilsin. Bitirdikdə Saxla düyməsini bas. Bu kömək həmişə yuxarıdakı ? arxasındadır.</string>
+
+    <string name="vmf_replace_not_file">Yalnız adi fayl dəyişdirilə bilər.</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play-in sürüşdürmə açarını qonaqda qeydiyyata alır və naviqasiya panelinə klaviaturanı çıxarıb girən düymə əlavə edir. Çıxarılmış halda üzən qeympad düymələrini qonağa göndərir və proqram təminatı sürüşdürməni açıq görür (ekran kilidi keçilir). Analoq toxunma panelləri simulyasiya olunmur. Yalnız R800 üçün; VM-in tam yenidən işə salınması lazımdır.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d nəticə</item>
+        <item quantity="other">%d nəticə</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ menyusundan "Aparat düyməsi əlavə et" seç: Back, Home, klaviatura, rəqəm klaviaturası, qeympad düyməsi və ya S-Pen açarı. Ekranın altında sarı qutu çıxır: onu şəkildəki düymənin üstünə sürüklə və ölçüsünü dəyiş. Maşında həmin yerə toxunmaq düyməni basır və onun üzən pəncərəsi görünmür. Qutunu seçmək üçün ona toxun, silmək üçün "Seçilmiş düyməni sil".</string>
+
+    <string name="sk_help_5">Qırmızı LED nöqtəsini telefonun bildiriş işığının yerinə sürüklə. Sürgü nişanı (sağ alt) rəngləri, ekran künclərini, kamera kəsiyini və üstqat şəklini açır.</string>
+
+    <string name="vi_xperia_play">Xperia Play sürüşdürməsi və qeympad</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play qeympadını çıxar</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan render mühərriki</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64-bit qonaqlara telefonun GPU-sunda işləyən Vulkan 1.0 drayveri verir. Eksperimental: hələ real telefonda sınaqdan keçirilməyib. Növbəti başlatmada qüvvəyə minir.</string>
+    <string name="vs_wifi_emulated_ssid_sub">32 UTF-16 vahidinə qədər və ya bəzi Unicode adları üçün 96 UTF-8 bayt</string>
+    <string name="m_sms_sender_hint">Telefon nömrəsi və ya göndərən adı daxil edin. Modemin limitlərini aşan adlar birbaşa qonaq gələnlər qutusuna düşür.</string>
+    <string name="m_sms_inbox_saved">SMS qonağın gələnlər qutusuna əlavə edildi</string>
 </resources>

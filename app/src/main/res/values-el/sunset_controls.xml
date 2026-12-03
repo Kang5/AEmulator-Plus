@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad αριστερά</string>
     <string name="nav_right">D-pad δεξιά</string>
     <string name="nav_center">D-pad κέντρο</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Σύρετε στον κύκλο πάνω από τη γραμμή πλοήγησης για κύλιση· πατήστε για επιλογή.</string>
     <string name="nav_dpad_mode">Λειτουργία πλήκτρων βελών</string>

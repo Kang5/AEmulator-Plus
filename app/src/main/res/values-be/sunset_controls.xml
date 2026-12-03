@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad улева</string>
     <string name="nav_right">D-pad управа</string>
     <string name="nav_center">D-pad цэнтр</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Трэкбол</string>
     <string name="nav_trackball_sub">Правядзіце па крузе над панэллю навігацыі, каб пракруціць; націсніце, каб выбраць.</string>
     <string name="nav_dpad_mode">Рэжым стрэлак</string>

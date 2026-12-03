@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad kairėn</string>
     <string name="nav_right">D-pad dešinėn</string>
     <string name="nav_center">D-pad centras</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Rutulys</string>
     <string name="nav_trackball_sub">Braukite apskritimą virš naršymo juostos, kad riedėtų; palieskite, kad pasirinktumėte.</string>
     <string name="nav_dpad_mode">Rodyklių klavišų režimas</string>

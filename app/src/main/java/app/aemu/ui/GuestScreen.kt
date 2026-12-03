@@ -6,12 +6,15 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
+import android.os.SystemClock
 
 import android.view.MotionEvent
 import android.view.View
 import app.aemu.core.InputService
 import java.io.File
 import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
 
@@ -23,7 +26,11 @@ import java.nio.channels.FileChannel
  */
 class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
     var input: InputService? = null
+    /** A fully round display (see SkinCutoutView): a touch that starts in the corners, outside the largest circle of the screen, lands on the bezel and is not the guest's. */
+    @Volatile var roundTouch = false
     var fb: File? = null
+    var framebufferPage: File? = null
+    var hostRefreshRate: (() -> Float)? = null
     @Volatile var passthrough = false
         set(v) { field = v; postInvalidate() }
     /** Added for AEmulator Plus (2026-11-19): the screen was set up for the in-app GPU bridge (KK engine, API < 21). The bridge is only
@@ -36,12 +43,12 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
     @Volatile var shown = 0L
         private set
     @Volatile var rings = 0L
+        private set
     /** the count of frames the GLES bridge put on the screen itself (GlHost.presented); while it moves, this view is clear */
     var direct: (() -> Long)? = null
     private var directSeen = 0L
     private var directAt = 0L
     private var directFrames = 0L
-    /** 2 = the guest flips between two pages by panning (recovery's minui); show the one it wrote last */
     var pages = 1
     /** Broadcom V3D firmware: SurfaceFlinger pans between several pages of fb0 (the file holds 4 here); count them from the file size and follow the page written last */
     var autoPages = false
@@ -82,11 +89,11 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
     private val postBuf = java.nio.ByteBuffer.allocate(16).order(java.nio.ByteOrder.LITTLE_ENDIAN)
     private var argb: IntArray? = null
     private var page = 0
-    /** the page of a two-page fb0 that was written last (0 for single-page buffers) */
     val shownPage: Int get() = page
 
     private var bmp: Bitmap? = null
     private var buf: MappedByteBuffer? = null
+    private var framebufferPageBuffer: ByteBuffer? = null
     private var raf: RandomAccessFile? = null
     private var mappedIno = 0L
     private var lastHash = 0L
@@ -94,6 +101,18 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
     private var countSeen = 0
     private var changed = 0L
     private var changedAt = 0L
+    private data class FrameSample(
+        val endMs: Long,
+        val durationMs: Long,
+        val gpu: Long,
+        val framebuffer: Long,
+        val hostHz: Float?,
+    )
+    private val frameSamples = ArrayDeque<FrameSample>(30)
+    private var sampleStart = 0L
+    private var sampleShown = 0L
+    private var sampleGpu = 0L
+    private var gpuShown = 0L
     private var quiet = 0
     @Volatile private var live = false
     private val gate = Object()
@@ -106,30 +125,74 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
         live = true
         Thread({
             while (live) {
+                val before = rings
+
                 runCatching { tick() }
-                synchronized(gate) { runCatching { gate.wait(if (quiet > 30 || (passthrough && direct != null)) 16L else 5L) } }
+                sampleFrames()
+                synchronized(gate) {
+                    if (before == rings) runCatching {
+                        gate.wait(if (quiet > 30 || (passthrough && direct != null)) 16L else 5L)
+                    }
+                }
             }
         }, "guest-fb").apply { isDaemon = true; start() }
     }
 
     fun stop() { live = false }
 
+    fun frameTiming(): String = synchronized(frameSamples) {
+        buildString {
+            appendLine("end_uptime_ms duration_ms gpu_frames_submitted framebuffer_updates phone_display_mode_hz")
+            for (sample in frameSamples) {
+                appendLine("${sample.endMs} ${sample.durationMs} ${sample.gpu} ${sample.framebuffer} ${sample.hostHz ?: "unknown"}")
+            }
+        }
+    }
+
+    private fun sampleFrames() {
+        val now = SystemClock.uptimeMillis()
+        val duration = now - sampleStart
+        if (sampleStart != 0L && duration < 1000) return
+        if (sampleStart != 0L) {
+            val gpu = gpuShown - sampleGpu
+            val framebuffer = shown - sampleShown - gpu
+            val sample = FrameSample(now, duration, gpu, framebuffer, runCatching { hostRefreshRate?.invoke() }.getOrNull())
+            synchronized(frameSamples) {
+                if (frameSamples.size == 30) frameSamples.removeFirst()
+                frameSamples.addLast(sample)
+            }
+        }
+        sampleStart = now
+        sampleShown = shown
+        sampleGpu = gpuShown
+    }
+
     /** Copy of the last frame shown from fb0 (software path); null in GPU passthrough or before the first frame. */
     fun snapshot(): Bitmap? = if (passthrough) null else bmp?.copy(Bitmap.Config.ARGB_8888, false)
 
     fun poke() { quiet = 0; synchronized(gate) { gate.notifyAll() } }
 
+    fun framePosted() {
+        synchronized(gate) {
+            rings++
+            quiet = 0
+            gate.notifyAll()
+        }
+    }
+
     private fun tick() {
         val d = direct
         if (d != null) {
             val n = d()
-            val now = System.currentTimeMillis()
+            val now = SystemClock.elapsedRealtime()
             if (n < directSeen) { directSeen = n; passthrough = false; lastHash = 0 }      // (the guest started again)
             else if (n != directSeen) {
                 directFrames += n - directSeen
+                gpuShown += n - directSeen
                 shown += n - directSeen
                 directSeen = n
-                if (!passthrough) { passthrough = true; countSeen = fbCount(); directFrames = 0; directAt = now }
+                countSeen = fbCount()
+                if (!passthrough) { passthrough = true; directFrames = 0; directAt = now }
                 if (now - directAt > 1000) { fps = directFrames * 1000f / (now - directAt); directFrames = 0; directAt = now; android.util.Log.d("aemu-screen", "gpu %.1f fps".format(fps)) }
             } else if (passthrough) {
                 if (now - directAt > 1000) { fps = 0f; directAt = now }
@@ -158,9 +221,13 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
         val b = buf ?: return
         val bitmap = bmp ?: return
         val two = pages >= 2 && b.capacity() >= pixels * 2
-        if (two) {
+        val pageCount = if (two) (b.capacity() / pixels).toInt().coerceIn(2, 8) else 1
+        val postedPage = if (two) recoveryPage(pageCount) else null
+        if (postedPage != null) {
+            page = postedPage
+        } else if (two) {
             // several pages: follow the one whose content changed most recently
-            val n = (b.capacity() / pixels).toInt().coerceIn(2, 8)
+            val n = pageCount
             for (pg in 0 until n) {
                 var hh = 0L
                 var j = (pg * pixels).toInt()
@@ -244,12 +311,24 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
                 changed++
                 trace(bitmap)
                 shown++
-                val now = System.currentTimeMillis()
+                val now = SystemClock.elapsedRealtime()
                 if (changedAt == 0L) changedAt = now
                 if (now - changedAt > 1000) { fps = changed * 1000f / (now - changedAt); changed = 0; changedAt = now; android.util.Log.d("aemu-screen", "fb0 %.1f fps".format(fps)) }
             }
-            postInvalidate()
+            postInvalidateOnAnimation()
         }
+    }
+
+    private fun recoveryPage(pageCount: Int): Int? {
+        val file = framebufferPage ?: return null
+        val record = framebufferPageBuffer ?: runCatching {
+            RandomAccessFile(file, "r").use {
+                if (it.length() >= Int.SIZE_BYTES) {
+                    it.channel.map(FileChannel.MapMode.READ_ONLY, 0, Int.SIZE_BYTES.toLong()).order(ByteOrder.LITTLE_ENDIAN)
+                } else null
+            }
+        }.getOrNull()?.also { framebufferPageBuffer = it } ?: return null
+        return record.getInt(0).takeIf { it in 0 until pageCount }
     }
 
     /** A look at the second half of the 16-bit area (4 times a second at most); see [logoAuto]. The 16 bytes after the first page hold the composer's frame counter. */
@@ -340,6 +419,11 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
         poke()
         if (width <= 0 || height <= 0) return false
         val act = e.actionMasked
+        if (roundTouch && act == MotionEvent.ACTION_DOWN) {
+            val r = minOf(width, height) / 2f
+            val dx = e.x - width / 2f; val dy = e.y - height / 2f
+            if (dx * dx + dy * dy > r * r) return false
+        }
         if (inp.spenRouting) {
             // S-Pen mode: these touches are the pen's (one contact, with pressure and hover); the guest's touch screen stays quiet
             val liftedIndex = if (act == MotionEvent.ACTION_POINTER_UP) e.actionIndex else -1

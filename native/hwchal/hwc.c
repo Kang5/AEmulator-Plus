@@ -157,6 +157,14 @@ static long hz_prop(const char *name) {
     for (int i = 0; v[i] >= '0' && v[i] <= '9'; i++) { n = n * 10 + (v[i] - '0'); if (n > 100000) return 0; }
     return (n >= 10 && n <= 1000) ? n : 0;
 }
+/* Added for AEmulator Plus (2026-12-03): the screen's physical density, spoofed. The app sets ro.aemu.dpi_x / ro.aemu.dpi_y (VM settings >
+ * Hardware > Screen size) to dpi * 1000. Unset or outside 20..1500 dpi: 160 dpi, as before. No division: see hz_to_ns. */
+static int32_t dpi_prop(const char *name, int32_t fallback) {
+    char v[92] = {0}; long n = 0;
+    if (__system_property_get(name, v) <= 0) return fallback;
+    for (int i = 0; v[i] >= '0' && v[i] <= '9'; i++) { n = n * 10 + (v[i] - '0'); if (n > 2000000) return fallback; }
+    return (n >= 20000 && n <= 1500000) ? (int32_t)n : fallback;
+}
 /* 1e9 / hz by shift-and-subtract: a 32-bit ARMv7-A core has no divide instruction, and the guest's libc exports no __aeabi_idiv, so a
  * runtime "/" here would leave an undefined helper in the module (the build scripts refuse that). */
 static long hz_to_ns(long hz) {
@@ -381,7 +389,8 @@ static int hwc_get_attributes(struct hwc *d, int disp, uint32_t config, const ui
     case 1: values[i] = (int32_t)g_report_ns; break;
     case 2: values[i] = d->w; break;
     case 3: values[i] = d->h; break;
-    case 4: case 5: values[i] = 160000; break;      /* as the plain framebuffer reports; the density is a property */
+    case 4: values[i] = dpi_prop("ro.aemu.dpi_x", 160000); break;   /* as the plain framebuffer reports; the density is a property */
+    case 5: values[i] = dpi_prop("ro.aemu.dpi_y", 160000); break;
     default: values[i] = 0;
     }
     return 0;

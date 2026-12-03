@@ -19,6 +19,8 @@
     <string name="nav_left">D-pad vasemmalle</string>
     <string name="nav_right">D-pad oikealle</string>
     <string name="nav_center">D-pad keskelle</string>
+    <string name="nav_call">Soita</string>
+    <string name="nav_end_call">Lopeta puhelu</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Vierittämällä navigointipalkin yläpuolella olevaa ympyrää pyöräytät palloa; napauttamalla valitset.</string>
     <string name="nav_dpad_mode">Nuolinäppäintila</string>

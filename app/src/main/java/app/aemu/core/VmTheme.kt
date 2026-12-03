@@ -56,6 +56,15 @@ data class VmTheme(
     val skinOverlay: String? = null,
     /** where the emulated LED sits on the skin picture; a skin saved without it gets the spot above its screen when read */
     val skinLed: SkinPoint? = null,
+    /** the screen of the skin is a circle (a watch): the guest shows through a round window */
+    val skinRound: Boolean = false,
+    /** the guest's display is turned on the skin picture, clockwise degrees (0, 90, 180, 270): the ROM is not touched, only the way it is drawn */
+    val skinRotation: Int = 0,
+    /**
+     * "Software buttons" mode: the skin carries no keys of the app's own (no Back / Home / Menu zones on its picture) and the
+     * on-screen navigation bar is always shown while the skin is, whatever the VM's navigation bar setting says.
+     */
+    val skinSoftButtons: Boolean = false,
     /**
      * The skin's second display mode, or null (the usual case: a skin has one look). A key zone "mode" on either look switches
      * to the other: a phone with a slide-out keyboard open or shut, a foldable folded or unfolded. It has its own picture, screen,
@@ -69,6 +78,8 @@ data class VmTheme(
     val brand: String? = null,
 ) {
     val isSkin get() = frameImage != null && skinScreen != null
+    /** [skinRotation] in quarter turns, 0..3 */
+    val skinTurns get() = SkinTurns.of(skinRotation)
 
     /** The picker list the theme is in. Only [ThemeGroup.CUSTOM] themes can be edited, deleted or added to. */
     val group get() = when {
@@ -90,6 +101,9 @@ data class VmTheme(
             if (skinDensity > 0) put("skinDensity", skinDensity)
             if (skinCutout != SkinCutout.NONE) put("skinCutout", skinCutout.name)
             if (skinOverlay != null) put("skinOverlay", skinOverlay)
+            if (skinRound) put("skinRound", true)
+            if (skinRotation != 0) put("skinRotation", skinRotation)
+            if (skinSoftButtons) put("skinSoftButtons", true)
             if (skinAlt != null) put("skinAlt", skinAlt.toJson())
         }
 
@@ -103,7 +117,11 @@ data class VmTheme(
     fun withLook(m: SkinMode): VmTheme = m.applyTo(this)
 
     /** The part of this theme that differs between the two display modes. */
-    fun look(): SkinMode = SkinMode(frameImage, skinScreen, skinWidth, skinHeight, skinKeys, skinLed, skinCutout, skinOverlay)
+    fun look(): SkinMode = SkinMode(frameImage, skinScreen, skinWidth, skinHeight, skinKeys, skinLed, skinCutout, skinOverlay, skinRound, skinRotation)
+
+    /** This theme in software buttons mode: the app's own navigation key zones are taken off both looks and nothing is added. */
+    fun withSoftButtons(): VmTheme = copy(skinSoftButtons = true, skinKeys = skinKeys.filter { it.action !is SkinAction.Nav },
+        skinAlt = skinAlt?.let { a -> a.copy(skinKeys = a.skinKeys.filter { it.action !is SkinAction.Nav }) })
 
     /** The key zones of both looks: what the skin can do whichever look is showing. */
     fun allKeys(): List<SkinKey> = skinKeys + skinAlt?.skinKeys.orEmpty()
@@ -143,6 +161,9 @@ data class VmTheme(
                 skinDensity = o.optInt("skinDensity").takeIf { it in 80..1000 } ?: 0,
                 skinCutout = SkinCutout.parse(o.optString("skinCutout")),
                 skinOverlay = if (o.isNull("skinOverlay")) null else o.optString("skinOverlay").takeIf { safeFileName(it) },
+                skinRound = o.optBoolean("skinRound"),
+                skinRotation = SkinTurns.degrees(o.optInt("skinRotation")),
+                skinSoftButtons = o.optBoolean("skinSoftButtons"),
                 skinAlt = o.optJSONObject("skinAlt")?.let(SkinMode::fromJson)?.takeIf { it.isSkin },
                 brand = cleanBrand(o.optString("brand")),
             ).withLed()

@@ -590,4 +590,265 @@
     <string name="vs_gl_trace_sub">Uchováva v pamäti posledných 16 000 volaní mosta GPU vrátane chyby GL a stavu každého vykreslenia a pridáva ich do exportu logu ako gl-trace.txt. Mierne spomaľuje vykresľovanie, preto ho bežne nechajte vypnuté. Otvorte obrazovku, ktorá sa kreslí zle, a potom exportujte logy. Prejaví sa pri nasledujúcom spustení.</string>
     <string name="vs_folder_share">Zdieľanie priečinka</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Ďalšie vlastnosti pri spustení</string>
+    <string name="vs_boot_props_sub">Jeden key=value na riadok, odovzdáva sa systému pri spustení ako pri bootloaderi telefónu (MIUI podľa nich volí názov, región, tapety a predinštalované aplikácie). Skopírujte ich z reálneho telefónu pomocou getprop, napr. ro.boot.hwc, ro.boot.hwversion a ro.boot.product.hardware.sku. Prejaví sa pri nasledujúcom spustení.</string>
+    <string name="vs_wifi_network_n">Sieť %1$d</string>
+    <string name="vs_wifi_extra_dup">Tento názov už používa iná sieť</string>
+    <string name="vs_wifi_extra_remove">Odstrániť</string>
+    <string name="vs_wifi_count">Počet sietí</string>
+    <string name="vs_wifi_count_sub">+ pridá sieť na koniec, − odstráni poslednú</string>
+    <string name="vs_wifi_security">Zabezpečenie</string>
+    <string name="vs_wifi_sec_none">Žiadne (otvorená)</string>
+    <string name="vs_wifi_secure_sub">8–63 znakov</string>
+    <string name="vs_wifi_password_need">Použite 8–63 znakov</string>
+    <string name="vs_wifi_auto">Pripájať sa automaticky</string>
+    <string name="vs_wifi_auto_sub">Pripojí sa k prvej sieti pri spustení. Vypnuté: VM štartuje bez Wi-Fi (bez internetu), kým sa nepripojíte k niektorej v jej nastaveniach. Zmeny sietí platia počas behu VM.</string>
+    <string name="vs_wifi_speed">Limit rýchlosti</string>
+    <string name="vs_wifi_speed_hint">napr. 50</string>
+    <string name="vs_wifi_speed_none">Žiadny limit</string>
+    <string name="vs_wifi_speed_set">Rýchlosť spojenia %1$s</string>
+    <string name="vs_wifi_speed_error">Zadajte číslo (až 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Toto je aktualizácia A/B (payload.bin). Na obnovenie starého image %1$s aplikácia potrebuje celý firmware, z ktorého bol tento VM importovaný (jeho OTA zip alebo payload.bin). Len sa číta a počas aktualizácie potrebuje voľné miesto.</string>
+    <string name="vs_ota_pick_base">Vybrať základný firmware…</string>
+    <string name="vs_ota_base_chosen">Základný firmware vybraný (klepnutím zmeníte)</string>
+    <string name="vs_wifi_band">Frekvenčné pásmo</string>
+    <string name="vs_wifi_standard">Štandard Wi-Fi</string>
+    <string name="ota_auto_title">Aktualizácia systému</string>
+    <string name="ota_auto_preparing">Kontrola aktualizačného balíčka…</string>
+    <string name="ota_auto_working">Inštalácia aktualizácie… %1$s</string>
+    <string name="ota_auto_failed_title">Aktualizáciu sa nepodarilo nainštalovať</string>
+    <string name="ota_auto_failed">%1$s\n\nSystém zostal nezmenený.</string>
+    <string name="ota_auto_boot">Spustiť systém</string>
+    <string name="ota_auto_recovery">Otvoriť recovery</string>
+    <string name="th_brand_other">Iné značky</string>
+    <string name="sk_dpi">Hustota (dpi)</string>
+    <string name="sk_dpi_sub">Prázdne = automaticky: skutočný telefón, podľa ktorého je skin pomenovaný, inak odhad z veľkosti.</string>
+    <string name="sk_dpi_auto">Prázdne = automaticky (%1$d dpi pre túto veľkosť).</string>
+    <string name="sk_cutout">Výrez pre kameru</string>
+    <string name="sk_cutout_none">Žiadne</string>
+    <string name="sk_cutout_notch">Výrez (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Dierka v strede (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Dierka vľavo (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Kvapkový výrez</string>
+    <string name="sk_overlay_pick">Obrázok prekrytia…</string>
+    <string name="sk_overlay_remove">Odstrániť prekrytie</string>
+    <string name="sk_overlay_note">PNG s priehľadnými oblasťami, natiahnutý cez obrazovku systému tohto skinu a kreslený po výreze. Iba kresba: systém stále vidí celú obrazovku.</string>
+    <string name="nav_dock">Ukotviť plávajúci panel tlačidiel</string>
+    <string name="vs_sec_emulation">Emulácia</string>
+    <string name="vs_sec_memory">Pamäť</string>
+    <string name="vs_sec_os_behavior">Správanie OS</string>
+    <string name="vs_sec_hardware">Hardvér</string>
+    <string name="vs_sec_os_image">Image OS</string>
+    <string name="vs_sec_input">Vstup</string>
+    <string name="vs_sec_debug">Ladenie</string>
+    <string name="vs_vpn">Aplikácie VPN</string>
+    <string name="vs_vpn_sub">Nechá aplikácii VPN v systéme vytvoriť si vlastný tunel. Kým je tunel aktívny, TCP, UDP a DNS (IPv4 a IPv6) idú cez neho. Vypnuté, kým je zapnutý HTTP debugger. Prejaví sa pri nasledujúcom úplnom spustení.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automaticky</string>
+
+    <string name="setting_btn_export">Exportovať…</string>
+
+    <string name="setting_btn_import">Importovať…</string>
+
+    <string name="setting_btn_browse">Prehľadávať…</string>
+
+    <string name="setting_btn_reset">Obnoviť…</string>
+
+    <string name="vm_export_sub">Uložte túto VM ako súbor ‎.aessvm‎, ktorý si môžete zálohovať alebo preniesť na iné zariadenie. Rozhodnete sa, či zahrnúť systém, nastavenia VM a používateľské dáta.</string>
+
+    <string name="vm_import_settings_sub">Načítajte nastavenia VM zo súboru ‎.aessvm‎ do tejto VM. Firmvér a dáta tejto VM sa nemenia.</string>
+
+    <string name="vmf_browse_sub">Prehliadajte súbory vnútri tejto VM. Skopírujte ich do svojho zariadenia, pridajte súbory zo zariadenia a vytvárajte, premenúvajte alebo mazejte súbory a priečinky.</string>
+
+    <string name="vm_reset_sub">Natrvalo odstráni aplikácie hosťa, účty, nastavenia a interné dáta (‎/data‎ a ‎/cache‎). Firmvér, nastavenia VM a zdieľaný priečinok SD karty zostanú. Najprv VM vypnite.</string>
+
+    <string name="vmf_import_host">Importovať súbory zo zariadenia</string>
+
+    <string name="vmf_importing">Importujú sa súbory…</string>
+
+    <string name="vmf_import_destination">Súbory sa skopírujú do VM na ‎/data/local/tmp‎. Najprv zastavte všetky bežiace VM.</string>
+
+    <string name="vmf_import_done">Importovaných súborov: %1$d.</string>
+
+    <string name="vs_skin">Vzhľad obrazovky</string>
+
+    <string name="vs_skin_default">Predvolený vzhľad: %1$s</string>
+
+    <string name="vs_skin_size">Predvolená obrazovka hosťa: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Rozlíšenie vzhľadu (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Rozlíšenie vzhľadu (tento vzhľad neuvádza žiadne)</string>
+
+    <string name="th_vm_title">Vzhľad pre túto VM</string>
+
+    <string name="th_vm_sub">Vyberte vzhľad zariadenia len pre túto VM, alebo ponechajte predvolený. Vzhľad nastaví obrazovku hosťa na rozlíšenie telefónu či tabletu, ktorý zobrazuje.</string>
+
+    <string name="th_vm_default">Predvolený vzhľad</string>
+
+    <string name="th_vm_default_sub">Teraz: %1$s (zvolené v nastaveniach aplikácie)</string>
+
+    <string name="th_default_hint">Toto je predvolený vzhľad každej VM; VM môže mať vo svojich nastaveniach vlastný vzhľad. Každý vzhľad uvádza veľkosť obrazovky hosťa skutočného zariadenia, ktoré zobrazuje.</string>
+
+    <string name="vi_mouse">Myš</string>
+
+    <string name="vi_mouse_sub">Emulovaná dotyková plocha nahradí dotykovú obrazovku: obrazovka sa stane podložkou myši. Prejaví sa pri najbližšom plnom spustení.</string>
+
+    <string name="vi_keyboard_sub">Emulovaná hardvérová klávesnica a tlačidlo klávesnice (alebo klávesy, ktoré vzhľad kreslí). Dotyk a myš zostávajú ako sú. Prejaví sa pri najbližšom plnom spustení.</string>
+
+    <string name="sk_key_mode">Prepnúť režim zobrazenia</string>
+
+    <string name="sk_key_mode_short">Režim</string>
+
+    <string name="sk_key_spen">Prepínač S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Bočné tlačidlo S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Tlačidlo piera</string>
+
+    <string name="sk_keys_keyboard">Klávesy klávesnice</string>
+
+    <string name="sk_keys_keypad">Klávesy numerickej klávesnice</string>
+
+    <string name="sk_keys_gamepad">Klávesy gamepadu (Xperia Play)</string>
+
+    <string name="sk_keys_back">Späť</string>
+
+    <string name="sk_mode_n">Režim %1$d</string>
+
+    <string name="sk_mode_add">Pridať druhý režim zobrazenia</string>
+
+    <string name="sk_mode_remove">Odstrániť druhý režim zobrazenia</string>
+
+    <string name="sk_pad_sub">Vyberte klávesu a potom pretiahnite žltý rámček na ňu v obrázku. Funguje, kým je tento spôsob zadávania zapnutý v nastaveniach stroja; jeho plávajúce okno sa neotvorí.</string>
+
+    <string name="sk_help">Pomoc</string>
+
+    <string name="sk_help_next">Ďalej</string>
+
+    <string name="sk_help_done">Hotovo</string>
+
+    <string name="sk_help_skip">Preskočiť</string>
+
+    <string name="sk_help_page">%1$d z %2$d</string>
+
+    <string name="sk_help_1_t">1. Pridajte obrázok telefónu</string>
+
+    <string name="sk_help_2_t">2. Upravte obrazovku</string>
+
+    <string name="sk_help_3_t">3. Rozlíšenie a hustota</string>
+
+    <string name="sk_help_4_t">4. Klávesy na obrázku</string>
+
+    <string name="sk_help_5_t">5. LED, výrez a štýl</string>
+
+    <string name="sk_help_6_t">6. Druhý režim zobrazenia (voliteľné)</string>
+
+    <string name="sk_help_1">Klepnite na „Pridať nový PNG“ (vpravo dole) a vyberte obrázok telefónu. Najlepšie funguje PNG s priehľadnou obrazovkou. App sa obrazovku snaží nájsť sám.</string>
+
+    <string name="sk_help_2">Modrá oblasť je miesto, kde sa zobrazuje obrazovka hosťa. Potiahnutím ju posuniete, potiahnutím bieleho bodu v rohu zmeníte veľkosť. „Nájsť obrazovku automaticky“ v ponuke ⋮ to skúsi znova.</string>
+
+    <string name="sk_help_3">Klepnite na „Vybrať rozlíšenie“ (vľavo dole) a nastavte veľkosť obrazovky a dpi, aké mal telefón na obrázku. Modrá oblasť si tento tvar pri zmene veľkosti drží. Pre automatickú hodnotu nechajte dpi prázdne.</string>
+
+    <string name="fb_title_save">Uložiť do priečinka</string>
+
+    <string name="fb_file_name">Názov súboru</string>
+
+    <string name="fb_replace_title">Nahradiť súbor?</string>
+
+    <string name="fb_replace_text">%1$s už v tomto priečinku existuje. Nahradiť?</string>
+
+    <string name="fb_replace">Nahradiť</string>
+
+    <string name="fb_not_writable">Do tohto priečinka sa nedá zapisovať. Vyberte iný.</string>
+
+    <string name="fb_search_truncated">Zobrazených prvých %1$d zhôd. Napíšte viac z názvu na zúženie hľadania.</string>
+
+    <string name="m_install_app">Nainštalovať aplikáciu z telefónu…</string>
+
+    <string name="m_install_app_sub">Skopírujte APK aplikácie už nainštalovanej v tomto telefóne do systému a nainštalujte ju.</string>
+
+    <string name="m_install_app_title">Vyberte aplikáciu z tohto telefónu</string>
+
+    <string name="m_install_app_search">Hľadať aplikácie</string>
+
+    <string name="m_install_app_empty">Nenašli sa žiadne aplikácie</string>
+
+    <string name="m_install_app_done">%1$s nainštalované</string>
+
+    <string name="m_install_app_start">Inštalácia %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK tejto aplikácie sa nedá prečítať</string>
+
+    <string name="m_install_obb">Kopírujú sa dáta hry…</string>
+
+    <string name="m_install_bundle_empty">V tomto súbore nie je APK na inštaláciu</string>
+
+    <string name="m_install_bundle_needs_api21">Tento súbor je rozdelený do niekoľkých APK a vyžaduje Android 5.0 alebo novší</string>
+
+    <string name="m_install_abi_hint">Natívne knižnice aplikácie (%1$s) nezodpovedajú tomuto systému, preto nemusí bežať.</string>
+
+    <string name="catalog_search">Hľadať ROM</string>
+
+    <string name="catalog_search_hint">Názov, verzia, autor, popis</string>
+
+    <string name="catalog_search_close">Zavrieť hľadanie</string>
+
+    <string name="catalog_search_clear">Vymazať hľadanie</string>
+
+    <string name="catalog_search_empty">Žiadna ROM nezodpovedá hľadaniu.</string>
+
+    <string name="vmf_add_from_device">Pridať súbor zo zariadenia</string>
+
+    <string name="vmf_replace_from_device">Nahradiť zo zariadenia</string>
+
+    <string name="vmf_replace_confirm_title">Nahradiť súbor?</string>
+
+    <string name="vmf_replace_confirm">Nahradiť „%1$s“ vo VM súborom „%2$s“ zo zariadenia? Starý obsah sa stratí.</string>
+
+    <string name="vmf_result_added">Pridané: %1$d. Obsadený názov dostal číslo.</string>
+
+    <string name="vmf_result_replaced">Nahradené: „%1$s“.</string>
+
+    <string name="vmf_working_add">Pridávanie…</string>
+
+    <string name="vmf_working_replace">Nahrádzanie…</string>
+
+    <string name="sk_help_6">„Pridať druhý režim zobrazenia“ v ponuke ⋮ dá vzhľadu iný vzhľad, napríklad vysunutú klávesnicu alebo otvorený skladací prístroj. Prepínajte medzi Režimom 1 a Režimom 2 pomocou štítkov, aby ste upravili každý, a pridajte každému klávesu „Prepnúť režim zobrazenia“, aby VM mohol prepínať. Po dokončení klepnite na Uložiť. Táto pomoc je vždy za ? hore.</string>
+
+    <string name="vmf_replace_not_file">Nahradiť možno len bežný súbor.</string>
+
+    <string name="vi_xperia_play_sub">Zaregistruje prepínač posúvača Xperia Play v hosťovi a pridá do navigačnej lišty tlačidlo, ktoré vysúva a zasúva numerickú klávesnicu. Kým je vysunutá, plávajúci gamepad posiela svoje klávesy hosťovi a firmvér vidí posúvač otvorený (zámok obrazovky sa obchádza). Analógové dotykové plochy sa neemulujú. Len pre R800; vyžaduje plný reštart VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d výsledok</item>
+        <item quantity="other">%d výsledkov</item>
+    </plurals>
+
+    <string name="sk_help_4">V ponuke ⋮ zvoľte „Pridať hardvérovú klávesu“: Back, Home, klávesnicu, numerickú klávesnicu, gamepad alebo prepínač S-Pen. Pod obrazovkou sa objaví žltý rámik: pretiahnite ho na tlačidlo v obrázku a zmeňte veľkosť. Dotyk tohto miesta vo VM stlačí klávesu a jej plávajúce okno sa nezobrazí. Klepnutím rámik vyberte, potom „Odstrániť vybranú klávesu“.</string>
+
+    <string name="sk_help_5">Potiahnite červenú LED bodku tam, kde je kontrolka oznámení telefónu. Ikona posúvačov (vpravo dole) otvorí farby, rohy obrazovky, výrez fotoaparátu a obrázok prekrytia.</string>
+
+    <string name="vi_xperia_play">Posuvník a gamepad Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Vysunúť gamepad Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vykresľovač Vulkan</string>
+    <string name="vs_vulkan_sub">Poskytuje 64-bitovým hosťom Android 7.0+ ovládač Vulkan 1.0, ktorý beží na GPU telefónu. Experimentálne: zatiaľ netestované na skutočnom telefóne. Prejaví sa pri ďalšom spustení.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Až 32 jednotiek UTF-16 alebo 96 bajtov UTF-8 pri niektorých názvoch v Unicode</string>
+    <string name="m_sms_sender_hint">Zadajte telefónne číslo alebo meno odosielateľa. Mená presahujúce limity modemu idú priamo do doručenej pošty hosťa.</string>
+    <string name="m_sms_inbox_saved">SMS pridaná do doručenej pošty hosťa</string>
 </resources>

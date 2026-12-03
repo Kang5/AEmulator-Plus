@@ -586,4 +586,265 @@
     <string name="vs_gl_trace_sub">Држи во меморија последните 16 000 повици на GPU-мостот, со GL грешката и состојбата на секое цртање, и ги додава во извозот на дневникот како gl-trace.txt. Малку го забавува цртањето, па обично нека биде исклучено. Отворете го екранот што се црта погрешно, потоа извезете ги дневниците. Се применува при следното стартување.</string>
     <string name="vs_folder_share">Споделување папка</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Дополнителни својства при подигање</string>
+    <string name="vs_boot_props_sub">Еден key=value по ред, се предава на системот при подигање како bootloader на телефон (MIUI избира по нив име, регион, позадини и прединсталирани апликации). Копирајте ги од вистинскиот телефон со getprop, на пр. ro.boot.hwc, ro.boot.hwversion и ro.boot.product.hardware.sku. Се применува при следното подигање.</string>
+    <string name="vs_wifi_network_n">Мрежа %1$d</string>
+    <string name="vs_wifi_extra_dup">Ова име веќе го користи друга мрежа</string>
+    <string name="vs_wifi_extra_remove">Отстрани</string>
+    <string name="vs_wifi_count">Број на мрежи</string>
+    <string name="vs_wifi_count_sub">+ додава мрежа на крајот, − ја отстранува последната</string>
+    <string name="vs_wifi_security">Безбедност</string>
+    <string name="vs_wifi_sec_none">Нема (отворена)</string>
+    <string name="vs_wifi_secure_sub">8–63 знаци</string>
+    <string name="vs_wifi_password_need">Користете 8–63 знаци</string>
+    <string name="vs_wifi_auto">Поврзи се автоматски</string>
+    <string name="vs_wifi_auto_sub">Се поврзува со првата мрежа при подигање. Исклучено: VM стартува без Wi-Fi (без интернет) додека не се поврзете со некоја во неговите поставки. Промените на мрежите важат додека VM работи.</string>
+    <string name="vs_wifi_speed">Ограничување на брзината</string>
+    <string name="vs_wifi_speed_hint">на пр. 50</string>
+    <string name="vs_wifi_speed_none">Без ограничување</string>
+    <string name="vs_wifi_speed_set">Брзина на врската %1$s</string>
+    <string name="vs_wifi_speed_error">Внесете број (до 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Ова е A/B ажурирање (payload.bin). За да се обнови старата слика %1$s апликацијата бара целосен firmware од кој е увезен овој VM (неговиот OTA zip или payload.bin). Само се чита и бара слободен простор додека трае ажурирањето.</string>
+    <string name="vs_ota_pick_base">Изберете основен firmware…</string>
+    <string name="vs_ota_base_chosen">Избран основен firmware (допрете за промена)</string>
+    <string name="vs_wifi_band">Фреквенциски опсег</string>
+    <string name="vs_wifi_standard">Wi-Fi стандард</string>
+    <string name="ota_auto_title">Ажурирање на системот</string>
+    <string name="ota_auto_preparing">Проверка на пакетот за ажурирање…</string>
+    <string name="ota_auto_working">Инсталирање на ажурирањето… %1$s</string>
+    <string name="ota_auto_failed_title">Ажурирањето не можеше да се инсталира</string>
+    <string name="ota_auto_failed">%1$s\n\nСистемот остана непроменет.</string>
+    <string name="ota_auto_boot">Стартувај систем</string>
+    <string name="ota_auto_recovery">Отвори recovery</string>
+    <string name="th_brand_other">Други брендови</string>
+    <string name="sk_dpi">Густина (dpi)</string>
+    <string name="sk_dpi_sub">Празно = автоматски: вистинскиот телефон по кој е именуван овој skin, инаку проценка од големината.</string>
+    <string name="sk_dpi_auto">Празно = автоматски (%1$d dpi за оваа големина).</string>
+    <string name="sk_cutout">Исечок за камера</string>
+    <string name="sk_cutout_none">Нема</string>
+    <string name="sk_cutout_notch">Засек (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Дупка во средина (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Дупка лево (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Капков засек</string>
+    <string name="sk_overlay_pick">Слика за преклопување…</string>
+    <string name="sk_overlay_remove">Отстрани преклопување</string>
+    <string name="sk_overlay_note">PNG со проѕирни области, растегната преку екранот на системот на овој skin и нацртана по исечокот. Само цртеж: системот сè уште го гледа целиот екран.</string>
+    <string name="nav_dock">Прицврсти ја лебдечката лента со копчиња</string>
+    <string name="vs_sec_emulation">Емулација</string>
+    <string name="vs_sec_memory">Меморија</string>
+    <string name="vs_sec_os_behavior">Однесување на ОС</string>
+    <string name="vs_sec_hardware">Хардвер</string>
+    <string name="vs_sec_os_image">Слика на ОС</string>
+    <string name="vs_sec_input">Влез</string>
+    <string name="vs_sec_debug">Дебагирање</string>
+    <string name="vs_vpn">VPN апликации</string>
+    <string name="vs_vpn_sub">Дозволува VPN апликацијата внатре во системот да создаде свој тунел. Додека тунелот е активен, TCP, UDP и DNS (IPv4 и IPv6) одат низ него. Исклучено додека е вклучен HTTP дебагерот. Се применува при следното целосно стартување.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Автоматски</string>
+
+    <string name="setting_btn_export">Извези…</string>
+
+    <string name="setting_btn_import">Увези…</string>
+
+    <string name="setting_btn_browse">Прегледај…</string>
+
+    <string name="setting_btn_reset">Ресетирај…</string>
+
+    <string name="vm_export_sub">Зачувајте ја оваа VM како ‎.aessvm‎ датотека што можете да ја архивирате или преместите на друг уред. Вие одлучувате дали да ги вклучите системот, поставките на VM и корисничките податоци.</string>
+
+    <string name="vm_import_settings_sub">Вчитајте ги поставките на VM од ‎.aessvm‎ датотека во оваа VM. Фирмверот и податоците на оваа VM не се менуваат.</string>
+
+    <string name="vmf_browse_sub">Прегледајте ги датотеките во оваа VM. Копирајте ги на вашиот уред, додајте датотеки од уредот и создавајте, преименувајте или бришете датотеки и папки.</string>
+
+    <string name="vm_reset_sub">Трајно ги брише апликациите на гостинот, сметките, поставките и внатрешните податоци (‎/data‎ и ‎/cache‎). Фирмверот, поставките на VM и споделената папка на SD картичката остануваат. Прво исклучете ја VM.</string>
+
+    <string name="vmf_import_host">Увези датотеки од уредот</string>
+
+    <string name="vmf_importing">Се увезуваат датотеки…</string>
+
+    <string name="vmf_import_destination">Датотеките се копираат во VM на ‎/data/local/tmp‎. Прво запрете ги сите активни VM.</string>
+
+    <string name="vmf_import_done">Увезени датотеки: %1$d.</string>
+
+    <string name="vs_skin">Изглед на екранот</string>
+
+    <string name="vs_skin_default">Стандарден изглед: %1$s</string>
+
+    <string name="vs_skin_size">Стандарден екран на гостинот: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Резолуција на изгледот (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Резолуција на изгледот (овој изглед не наведува)</string>
+
+    <string name="th_vm_title">Изглед за оваа VM</string>
+
+    <string name="th_vm_sub">Изберете изглед на уред само за оваа VM или оставете стандардниот. Изгледот го поставува екранот на гостинот на резолуцијата на телефонот или таблетот што го прикажува.</string>
+
+    <string name="th_vm_default">Стандарден изглед</string>
+
+    <string name="th_vm_default_sub">Сега: %1$s (избрано во поставките на апликацијата)</string>
+
+    <string name="th_default_hint">Ова е стандардниот изглед на секоја VM; VM може да носи свој изглед во своите поставки. Секој изглед ја наведува големината на екранот на гостинот на вистинскиот уред што го прикажува.</string>
+
+    <string name="vi_mouse">Глувче</string>
+
+    <string name="vi_mouse_sub">Емулирана допирна плоча го заменува екранот на допир: екранот станува подлога за глувчето. Се применува при следното целосно подигање.</string>
+
+    <string name="vi_keyboard_sub">Емулирана хардверска тастатура и копче за тастатура (или копчињата што ги црта изгледот). Допирот и глувчето остануваат како што се. Се применува при следното целосно подигање.</string>
+
+    <string name="sk_key_mode">Смени режим на приказ</string>
+
+    <string name="sk_key_mode_short">Режим</string>
+
+    <string name="sk_key_spen">S-Pen прекинувач</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen странично копче</string>
+
+    <string name="sk_key_spen_button_short">Копче за пенкало</string>
+
+    <string name="sk_keys_keyboard">Копчиња за тастатура</string>
+
+    <string name="sk_keys_keypad">Копчиња за бројчен дел</string>
+
+    <string name="sk_keys_gamepad">Копчиња за геймпад (Xperia Play)</string>
+
+    <string name="sk_keys_back">Назад</string>
+
+    <string name="sk_mode_n">Режим %1$d</string>
+
+    <string name="sk_mode_add">Додај втор режим на приказ</string>
+
+    <string name="sk_mode_remove">Отстрани втор режим на приказ</string>
+
+    <string name="sk_pad_sub">Изберете копче, потоа повлечете го жолтото поле врз него на сликата. Работи додека тој начин на внесување е вклучен во поставките на машината; неговиот лебдечки прозорец не се отвора.</string>
+
+    <string name="sk_help">Помош</string>
+
+    <string name="sk_help_next">Следно</string>
+
+    <string name="sk_help_done">Готово</string>
+
+    <string name="sk_help_skip">Прескокни</string>
+
+    <string name="sk_help_page">%1$d од %2$d</string>
+
+    <string name="sk_help_1_t">1. Додајте слика на телефон</string>
+
+    <string name="sk_help_2_t">2. Намести екран</string>
+
+    <string name="sk_help_3_t">3. Резолуција и густина</string>
+
+    <string name="sk_help_4_t">4. Копчиња на сликата</string>
+
+    <string name="sk_help_5_t">5. LED, отсек и стил</string>
+
+    <string name="sk_help_6_t">6. Втор режим на приказ (опционално)</string>
+
+    <string name="sk_help_1">Допрете „Додај нов PNG“ (долу десно) и изберете слика од телефон. Најдобро работи PNG со проѕирен екран. Апликацијата сама се обидува да го најде екранот.</string>
+
+    <string name="sk_help_2">Сината зона е местото каде се прикажува екранот на гостинот. Повлечете го за да го поместите, повлечете бела точка во аголот за да ја смените големината. „Најди екран автоматски“ во менито ⋮ обидува повторно.</string>
+
+    <string name="sk_help_3">Допрете „Избери резолуција“ (долу лево) и поставете ја големината на екранот и dpi што ги имал телефонот на сликата. Сината зона ја задржува оваа форма при промена на големината. Оставете dpi празно за автоматска вредност.</string>
+
+    <string name="fb_title_save">Зачувај во папка</string>
+
+    <string name="fb_file_name">Име на датотека</string>
+
+    <string name="fb_replace_title">Да се замени датотеката?</string>
+
+    <string name="fb_replace_text">%1$s веќе постои во оваа папка. Да се замени?</string>
+
+    <string name="fb_replace">Замени</string>
+
+    <string name="fb_not_writable">Во оваа папка не може да се запишува. Изберете друга.</string>
+
+    <string name="fb_search_truncated">Прикажани се првите %1$d совпаѓања. Внесете повеќе од името за да го стесните пребарувањето.</string>
+
+    <string name="m_install_app">Инсталирај апликација од телефонот…</string>
+
+    <string name="m_install_app_sub">Копирајте го APK-то на апликација веќе инсталирана на овој телефон во системот и инсталирајте ја.</string>
+
+    <string name="m_install_app_title">Изберете апликација од овој телефон</string>
+
+    <string name="m_install_app_search">Пребарај апликации</string>
+
+    <string name="m_install_app_empty">Не се пронајдени апликации</string>
+
+    <string name="m_install_app_done">%1$s е инсталирана</string>
+
+    <string name="m_install_app_start">Се инсталира %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK-то на оваа апликација не може да се прочита</string>
+
+    <string name="m_install_obb">Се копираат податоците од играта…</string>
+
+    <string name="m_install_bundle_empty">Во оваа датотека нема APK за инсталација</string>
+
+    <string name="m_install_bundle_needs_api21">Оваа датотека е поделена на неколку APK и бара Android 5.0 или понов</string>
+
+    <string name="m_install_abi_hint">Нативните библиотеки на апликацијата (%1$s) не одговараат на овој систем, па може да не работи.</string>
+
+    <string name="catalog_search">Пребарај ROM</string>
+
+    <string name="catalog_search_hint">Име, верзија, автор, опис</string>
+
+    <string name="catalog_search_close">Затвори пребарување</string>
+
+    <string name="catalog_search_clear">Исчисти пребарување</string>
+
+    <string name="catalog_search_empty">Ниту еден ROM не одговара на пребарувањето.</string>
+
+    <string name="vmf_add_from_device">Додај датотека од уредот</string>
+
+    <string name="vmf_replace_from_device">Замени од уредот</string>
+
+    <string name="vmf_replace_confirm_title">Да се замени датотеката?</string>
+
+    <string name="vmf_replace_confirm">Да се замени «%1$s» во VM со «%2$s» од уредот? Старата содржина се губи.</string>
+
+    <string name="vmf_result_added">Додадено: %1$d. Зафатеното име доби број.</string>
+
+    <string name="vmf_result_replaced">Заменето: «%1$s».</string>
+
+    <string name="vmf_working_add">Се додава…</string>
+
+    <string name="vmf_working_replace">Се заменува…</string>
+
+    <string name="sk_help_6">„Додај втор режим на приказ“ во менито ⋮ му дава на изгледот друг лик, на пример извлечена тастатура или отворен преклопен уред. Префрлајте помеѓу Режим 1 и Режим 2 со чиповите за да го уредите секој, и додајте на секој копче „Смени режим на приказ“ за VM да може да ги менува. Кога ќе завршите, допрете Зачувај. Оваа помош е секогаш зад ? горе.</string>
+
+    <string name="vmf_replace_not_file">Може да се замени само обична датотека.</string>
+
+    <string name="vi_xperia_play_sub">Регистрира го прекинувачот на лизгачот на Xperia Play во гостинот и додава копче во навигациската лента што ја извлекува и враќа бројната тастатура. Додека е извлечена, лебдечки геймпад ги праќа копчињата до гостинот и фирмверот го гледа лизгачот отворен (заклучувањето се прескокнува). Аналогните допирни плочи не се емулираат. Само за R800; бара целосно рестартирање на VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d резултат</item>
+        <item quantity="other">%d резултати</item>
+    </plurals>
+
+    <string name="sk_help_4">Од менито ⋮ изберете „Додај хардверско копче“: Back, Home, тастатура, бројчен дел, геймпад или S-Pen прекинувач. Под екранот се појавува жолто поле: повлечете го врз копчето на сликата и сменете ја големината. Допирање на тоа место во VM го притиска копчето и неговиот лебдечки прозорец не се прикажува. Допрете поле за да го изберете, потоа „Отстрани го избраното копче“.</string>
+
+    <string name="sk_help_5">Повлечете ја црвената LED точка таму каде што е светлото за известувања на телефонот. Иконата за лизгачи (долу десно) отвора бои, агли на екранот, отсекот за камерата и слика за преклопување.</string>
+
+    <string name="vi_xperia_play">Лизгач и геймпад на Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Извади го геймпадот на Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan рендерер</string>
+    <string name="vs_vulkan_sub">Им дава на 64-битните гости со Android 7.0+ драјвер Vulkan 1.0 што работи на GPU-то на телефонот. Експериментално: сè уште не е тестирано на вистински телефон. Важи при следното стартување.</string>
+    <string name="vs_wifi_emulated_ssid_sub">До 32 единици UTF-16 или 96 бајти UTF-8 за некои имиња во Unicode</string>
+    <string name="m_sms_sender_hint">Внесете телефонски број или име на испраќач. Имињата што ги надминуваат ограничувањата на модемот одат директно во приемното сандаче на гостинот.</string>
+    <string name="m_sms_inbox_saved">SMS е додадена во приемното сандаче на гостинот</string>
 </resources>

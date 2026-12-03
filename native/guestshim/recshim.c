@@ -157,8 +157,38 @@ struct aemu_input_absinfo {
     int resolution;
 };
 
+enum {
+    AEMU_FBIOPUT_VSCREENINFO = 0x4601,
+    AEMU_FBIOPAN_DISPLAY = 0x4606
+};
+
+static int framebuffer_page(const unsigned int *var) {
+    unsigned int height;
+    unsigned int virtual_height;
+    unsigned int offset;
+
+    height = var[1];
+    virtual_height = var[3];
+    offset = var[5];
+    if (!height || virtual_height < height || virtual_height - height < height) return -1;
+    if (offset == 0) return 0;
+    if (offset == height) return 1;
+    return -1;
+}
+
+static void publish_framebuffer_page(int page) {
+    long fd;
+
+    fd = sys3(5, (long)"/dev/aemu_fbpage", 1, 0);
+    if (fd < 0) return;
+    sys3(4, fd, (long)&page, sizeof(page));
+    sys3(6, fd, 0, 0);
+}
+
 EXPORT int ioctl(int fd, unsigned long req, void *arg) {
     unsigned int type = (req >> 8) & 0xFF;
+    int page = -1;
+    long r;
     if (type == 'E') { // Evdev 'E' ioctl family
         unsigned int nr = req & 0xFF;
         unsigned int size = (req >> 16) & 0x3FFF;
@@ -260,8 +290,12 @@ EXPORT int ioctl(int fd, unsigned long req, void *arg) {
         }
         return 0;
     }
-    long r = sys3(54 /* ioctl */, fd, req, (long)arg);
+    if (arg && (req == AEMU_FBIOPUT_VSCREENINFO || req == AEMU_FBIOPAN_DISPLAY)) {
+        page = framebuffer_page(arg);
+    }
+    r = sys3(54, fd, req, (long)arg);
     if (r < 0) return fail(r);
+    if (page >= 0) publish_framebuffer_page(page);
     return (int)r;
 }
 

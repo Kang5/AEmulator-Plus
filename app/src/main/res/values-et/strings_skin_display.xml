@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekraani kuju</string>
+    <string name="sk_round">Ümar ekraan</string>
+    <string name="sk_round_sub">Külaline paistab läbi ringi (kell). Ekraanipiirkonna nurgad jäävad skini pildiks ja puuted seal külalisele ei jõua. Külalise ekraan tehakse ruudukujuliseks.</string>
+    <string name="sk_rotation">Pööra ekraani</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Joonistab külalise ekraani päripäeva pööratuna ekraanipiirkonna sees, nagu küljele paigaldatud ekraani telefonis. Puudutus järgib seda. Pööratakse ainult pilti: ROM, selle suund ja eraldusvõime jäävad samaks ning ekraanipildid säilitavad külalise enda suuna. Nool redaktoris näitab, kuhu külalise ekraani ülaserv osutab.</string>
+    <string name="sk_soft">Tarkvaraklahvid</string>
+    <string name="sk_soft_sub">Eemaldab sellelt skinilt rakenduse enda klahvid Tagasi, Avaleht ja Menüü ning ei lisa pildile midagi. Ekraanil olev navigeerimisriba lülitatakse automaatselt sisse alati, kui seda skini kuvatakse, olenemata VM-i navigeerimisriba sättest.</string>
+</resources>

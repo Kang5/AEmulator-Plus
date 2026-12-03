@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Kształt ekranu</string>
+    <string name="sk_round">Okrągły wyświetlacz</string>
+    <string name="sk_round_sub">Gość jest widoczny przez koło (zegarek). Rogi obszaru ekranu pozostają obrazem skina, a dotyk tam nie dociera do gościa. Ekran gościa staje się kwadratowy.</string>
+    <string name="sk_rotation">Obróć wyświetlacz</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Rysuje wyświetlacz gościa obrócony zgodnie z ruchem wskazówek zegara w obszarze ekranu, jak ekran zamontowany w telefonie bokiem. Dotyk podąża za nim. Obracany jest tylko obraz: ROM, jego orientacja i rozdzielczość pozostają bez zmian, a zrzuty ekranu zachowują własną orientację gościa. Strzałka w edytorze pokazuje, dokąd skierowana jest góra ekranu gościa.</string>
+    <string name="sk_soft">Przyciski programowe</string>
+    <string name="sk_soft_sub">Usuwa z tego skina własne klawisze aplikacji Wstecz, Ekran główny i Menu i niczego nie dodaje do obrazu. Pasek nawigacji na ekranie włącza się automatycznie za każdym razem, gdy ten skin jest wyświetlany, niezależnie od ustawienia paska nawigacji maszyny wirtualnej.</string>
+</resources>

@@ -17,6 +17,8 @@
     <string name="nav_left">Cruceta izquierda</string>
     <string name="nav_right">Cruceta derecha</string>
     <string name="nav_center">Cruceta centro</string>
+    <string name="nav_call">Llamar</string>
+    <string name="nav_end_call">Colgar</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Desliza el dedo por el círculo sobre la barra de navegación para rodar; toca para seleccionar.</string>
     <string name="nav_dpad_mode">Modo de teclas de flecha</string>

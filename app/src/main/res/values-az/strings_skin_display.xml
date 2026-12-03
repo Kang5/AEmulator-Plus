@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekran forması</string>
+    <string name="sk_round">Dairəvi ekran</string>
+    <string name="sk_round_sub">Qonaq dairə (saat) vasitəsilə görünür. Ekran sahəsinin künclərində skin şəkli qalır və oradakı toxunuşlar qonağa çatmır. Qonaq ekranı kvadrat olur.</string>
+    <string name="sk_rotation">Ekranı çevir</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Qonağın ekranını ekran sahəsi daxilində saat əqrəbi istiqamətində çevrilmiş çəkir, sanki telefonda yanlamasına quraşdırılmış ekran kimi. Toxunuş ona uyğun gedir. Yalnız şəkil çevrilir: ROM, onun istiqaməti və ayırdetməsi dəyişmir, ekran görüntüləri isə qonağın öz istiqamətini saxlayır. Redaktordakı ox qonaq ekranının yuxarı hissəsinin hara baxdığını göstərir.</string>
+    <string name="sk_soft">Proqram düymələri</string>
+    <string name="sk_soft_sub">Bu skindən tətbiqin öz Geri, Əsas ekran və Menyu düymələrini silir və şəklə heç nə əlavə etmir. Bu skin göstərilən zaman VM-in naviqasiya paneli ayarından asılı olmayaraq ekrandakı naviqasiya paneli avtomatik açılır.</string>
+</resources>

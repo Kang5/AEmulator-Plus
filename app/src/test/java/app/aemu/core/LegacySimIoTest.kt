@@ -25,6 +25,7 @@ class LegacySimIoTest {
         assertEquals(30, header.hex!!.length)
         assertEquals("000A", header.hex.substring(4, 8))
         assertEquals("04", header.hex.substring(12, 14))
+        assertEquals(header, LegacySimIo.handle(request(0xc0, p3 = 0)))
         val reply = LegacySimIo.handle(request(0xb0))
         val decoded = reply.hex!!.chunked(2).joinToString("") { "${it[1]}${it[0]}" }
         assertEquals(LegacySimIo.ICCID, decoded)

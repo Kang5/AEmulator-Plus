@@ -19,12 +19,16 @@ object Sdcard {
 
     fun setup(ctx: Context, paths: VmPaths, img: GuestImage, log: (String) -> Unit): File? {
         val d = choose(ctx, img, log) ?: return null
-        LAYOUT.forEach { File(d, it).mkdirs() }
+        val readme = contained(d, File(d, "README-AEmulator.txt"))
+        val all = (GUEST_PATHS + img.sdcardPath.trimStart('/')).distinct()
+
+        LAYOUT.forEach { contained(d, File(d, it))?.mkdirs() }
         // Samsung: the card is /mnt/sdcard/external_sd, but qemu maps all of /mnt/sdcard to [d], so the placeholder in the
         // guest tree is hidden and the path does not exist (Settings shows "00"). Create it inside the shared folder.
-        img.sdcardPath.trim('/').takeIf { it.startsWith("mnt/sdcard/") }?.let { File(d, it.removePrefix("mnt/sdcard/")).mkdirs() }
-        val readme = File(d, "README-AEmulator.txt")
-        if (!readme.isFile) runCatching {
+        img.sdcardPath.trim('/').takeIf { it.startsWith("mnt/sdcard/") }?.let {
+            contained(d, File(d, it.removePrefix("mnt/sdcard/")))?.mkdirs()
+        }
+        if (readme != null && !readme.isFile) runCatching {
             readme.writeText(
                 "Shared folder of image \"${img.name}\".\n" +
                     "On the phone: ${d.absolutePath}\n" +
@@ -32,10 +36,15 @@ object Sdcard {
                     "Put APKs, music and photos here, the guest sees them immediately.\n"
             )
         }
-        val all = (GUEST_PATHS + img.sdcardPath.trimStart('/')).distinct()
-        // (the native arm64 engine maps the card inside its runner too: AEMU64_SDCARD)
-        for (rel in all + listOf("storage/self/primary", "mnt/user/0/primary")) placeholder(File(paths.root, rel))
-        for (rel in listOf("mnt/asec", "mnt/obb", "mnt/secure/asec")) File(paths.root, rel).mkdirs()
+        for (rel in all + listOf("storage/self/primary", "mnt/user/0/primary")) {
+            val dir = File(paths.root, rel)
+            val parent = dir.parentFile
+
+            if (parent != null && contained(paths.root, parent) != null) placeholder(dir)
+        }
+        for (rel in listOf("mnt/asec", "mnt/obb", "mnt/secure/asec")) {
+            contained(paths.root, File(paths.root, rel))?.mkdirs()
+        }
         runCatching { File(paths.bin, "sdcard.path").writeText(d.absolutePath + "\n") }
         log("sdcard: ${d.absolutePath} → guest sees ${img.sdcardPath}")
         return d
@@ -57,19 +66,37 @@ object Sdcard {
         }
         ctx.getExternalFilesDir(null)?.let { tries.add(File(it, "sdcard-${img.id}")) }
         tries.add(File(ctx.filesDir.canonicalFile, "sdcard-${img.id}"))   // canonical: see ImageStore.imagesDir
-        for (t in tries) if (writable(t)) return t else log("sdcard: ${t.absolutePath} not writable, trying next")
+        for (candidate in tries) {
+            val parent = candidate.parentFile
+            val canonical = runCatching { candidate.canonicalFile }.getOrNull()
+
+            if (canonical != null && parent != null &&
+                runCatching { canonical == File(parent.canonicalFile, candidate.name) }.getOrDefault(false) &&
+                writable(canonical)) {
+                return canonical
+            }
+            log("sdcard: ${candidate.absolutePath} unavailable, trying next")
+        }
         log("sdcard: no writable location")
         return null
     }
 
+    private fun contained(root: File, file: File): File? = runCatching {
+        file.takeIf { it.canonicalFile.toPath().startsWith(root.canonicalFile.toPath()) }
+    }.getOrNull()
+
     private fun writable(d: File): Boolean = runCatching {
+        val probe: File
+
         d.mkdirs()
         if (!d.isDirectory) return false
-        val p = File(d, ".aemu-probe")
-        p.writeText("ok")
-        val ok = p.length() > 0
-        p.delete()
-        ok
+        probe = File.createTempFile(".aemu-probe-", null, d)
+        try {
+            probe.writeText("ok")
+            probe.length() > 0
+        } finally {
+            probe.delete()
+        }
     }.getOrDefault(false)
 
     /** В дереве гостя на месте точки монтирования должен быть обычный каталог (не ссылка). */

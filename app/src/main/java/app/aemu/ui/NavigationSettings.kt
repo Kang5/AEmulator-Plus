@@ -26,6 +26,8 @@ internal fun NavButton.labelRes(): Int = when (this) {
     NavButton.LEFT -> R.string.nav_left
     NavButton.RIGHT -> R.string.nav_right
     NavButton.CENTER -> R.string.nav_center
+    NavButton.CALL -> R.string.nav_call
+    NavButton.END_CALL -> R.string.nav_end_call
 }
 
 @Composable

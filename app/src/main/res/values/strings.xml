@@ -46,6 +46,8 @@
     <string name="vs_perf">Performance</string>
     <string name="vs_gpu">Phone GPU</string>
     <string name="vs_gpu_sub">Hardware graphics through the GL bridge. Turn off if the picture breaks.</string>
+    <string name="vs_vulkan">Vulkan renderer</string>
+    <string name="vs_vulkan_sub">Gives Android 7.0+ 64-bit guests a Vulkan 1.0 driver that runs on the phone\'s GPU. Experimental: not yet tested on a real phone. Takes effect at the next start.</string>
     <string name="vs_hwui">App hardware acceleration (hwui)</string>
     <string name="vs_hwui_sub">Smoother, but some firmware shows artifacts.</string>
     <string name="vs_jit">Dalvik JIT</string>
@@ -144,7 +146,7 @@
     <string name="vs_ram_custom">Custom</string>
     <string name="vs_ram_custom_hint">Amount</string>
     <string name="vs_network">Reported network</string>
-    <string name="vs_network_sub">What the status bar shows: 2G to LTE. The default is 2G, since not every firmware handles 3G or newer</string>
+    <string name="vs_network_sub">The mobile network technology reported to the guest. Available options depend on the firmware.</string>
     <string name="m_network">Network</string>
     <string name="vs_radio_title">Radio</string>
     <string name="vs_radio">Emulate radio module</string>
@@ -179,6 +181,7 @@
     <string name="vs_wifi_sub">Shows the host\'s internet to the VM as a connected Wi-Fi network instead of Ethernet. Android 2.3 and 4.0–17 (8–17: experimental). Applies at the next boot.</string>
     <string name="vs_wifi_ssid">Network name (SSID)</string>
     <string name="vs_wifi_ssid_sub">Up to 32 bytes</string>
+    <string name="vs_wifi_emulated_ssid_sub">Up to 32 UTF-16 units, or 96 UTF-8 bytes for some Unicode names</string>
     <string name="vs_wifi_ssid_error">The network name cannot be empty</string>
     <string name="vs_wifi_password">Password</string>
     <string name="vs_wifi_password_sub">Leave empty for an open network. WPA2 needs 8–63 characters.</string>
@@ -226,6 +229,8 @@
     <string name="m_failed">Failed</string>
     <string name="m_sms_sent">SMS delivered to inbox</string>
     <string name="m_sms_from">From</string>
+    <string name="m_sms_sender_hint">Enter a phone number or sender name. Names beyond the modem’s limits go straight to the guest inbox.</string>
+    <string name="m_sms_inbox_saved">SMS added to the guest inbox</string>
     <string name="m_sms_body">Message</string>
     <string name="m_send">Send</string>
     <string name="m_charging">Charging</string>

@@ -589,4 +589,265 @@
     <string name="vs_gl_trace_sub">Xotirada GPU ko‘prigining oxirgi 16 000 chaqiruvini GL xatosi va har bir chizish holati bilan saqlaydi va ularni jurnal eksportiga gl-trace.txt sifatida qo‘shadi. Chizishni biroz sekinlashtiradi, shuning uchun odatda o‘chirilgan qoldiring. Noto‘g‘ri chiziladigan ekranni oching, so‘ng jurnallarni eksport qiling. Keyingi ishga tushishda kuchga kiradi.</string>
     <string name="vs_folder_share">Jildni ulashish</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Qoʻshimcha yuklash xossalari</string>
+    <string name="vs_boot_props_sub">Har satrda bitta key=value, telefonning bootloader\'i kabi yuklashda tizimga beriladi (MIUI nom, hudud, fon rasmlari va oldindan o\'rnatilgan ilovalarni shulardan tanlaydi). Ularni haqiqiy telefondan getprop bilan ko\'chiring, mas. ro.boot.hwc, ro.boot.hwversion va ro.boot.product.hardware.sku. Keyingi yuklashda qo\'llanadi.</string>
+    <string name="vs_wifi_network_n">Tarmoq %1$d</string>
+    <string name="vs_wifi_extra_dup">Bu nom allaqachon boshqa tarmoq tomonidan ishlatilmoqda</string>
+    <string name="vs_wifi_extra_remove">Olib tashlash</string>
+    <string name="vs_wifi_count">Tarmoqlar soni</string>
+    <string name="vs_wifi_count_sub">+ oxiriga tarmoq qo\'shadi, − oxirgisini olib tashlaydi</string>
+    <string name="vs_wifi_security">Xavfsizlik</string>
+    <string name="vs_wifi_sec_none">Yo\'q (ochiq)</string>
+    <string name="vs_wifi_secure_sub">8–63 belgi</string>
+    <string name="vs_wifi_password_need">8–63 belgidan foydalaning</string>
+    <string name="vs_wifi_auto">Avtomatik ulanadi</string>
+    <string name="vs_wifi_auto_sub">Yuklashda birinchi tarmoqqa ulanadi. O\'chirilgan: VM o\'z sozlamalarida tarmoqqa ulanmaguncha Wi-Fi\'siz (internetsiz) ishga tushadi. Tarmoq o\'zgarishlari VM ishlayotganda qo\'llanadi.</string>
+    <string name="vs_wifi_speed">Tezlik chegarasi</string>
+    <string name="vs_wifi_speed_hint">mas. 50</string>
+    <string name="vs_wifi_speed_none">Cheklovsiz</string>
+    <string name="vs_wifi_speed_set">Ulanish tezligi %1$s</string>
+    <string name="vs_wifi_speed_error">Raqam kiriting (2000 Gbps gacha)</string>
+    <string name="vs_ota_needs_base">Bu A/B yangilanishi (payload.bin). Eski %1$s obrazini qayta yaratish uchun ilovaga shu VM import qilingan to\'liq firmware kerak (uning OTA zip yoki payload.bin). U faqat o\'qiladi va yangilanish vaqtida bo\'sh joy talab qiladi.</string>
+    <string name="vs_ota_pick_base">Asosiy firmware tanlash…</string>
+    <string name="vs_ota_base_chosen">Asosiy firmware tanlandi (o\'zgartirish uchun bosing)</string>
+    <string name="vs_wifi_band">Chastota diapazoni</string>
+    <string name="vs_wifi_standard">Wi-Fi standarti</string>
+    <string name="ota_auto_title">Tizim yangilanishi</string>
+    <string name="ota_auto_preparing">Yangilanish paketi tekshirilmoqda…</string>
+    <string name="ota_auto_working">Yangilanish o\'rnatilmoqda… %1$s</string>
+    <string name="ota_auto_failed_title">Yangilanish o\'rnatilmadi</string>
+    <string name="ota_auto_failed">%1$s\n\nTizim avvalgidek qoldi.</string>
+    <string name="ota_auto_boot">Tizimni ishga tushirish</string>
+    <string name="ota_auto_recovery">Recovery ochish</string>
+    <string name="th_brand_other">Boshqa brendlar</string>
+    <string name="sk_dpi">Zichlik (dpi)</string>
+    <string name="sk_dpi_sub">Bo\'sh = avtomatik: bu skin nomlangan haqiqiy telefon, aks holda o\'lchamdan taxmin.</string>
+    <string name="sk_dpi_auto">Bo\'sh = avtomatik (bu o\'lcham uchun %1$d dpi).</string>
+    <string name="sk_cutout">Kamera o\'yig\'i</string>
+    <string name="sk_cutout_none">Yo\'q</string>
+    <string name="sk_cutout_notch">O\'yqich (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Markazda teshik (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Chapda teshik (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Tomchi o\'yqich</string>
+    <string name="sk_overlay_pick">Qatlam rasmi…</string>
+    <string name="sk_overlay_remove">Qatlamni olib tashlash</string>
+    <string name="sk_overlay_note">Shaffof sohalari bor PNG, bu skin tizim ekrani ustiga cho\'zilib, o\'yig\'dan keyin chiziladi. Faqat chizma: tizim baribir butun ekranni ko\'radi.</string>
+    <string name="nav_dock">Suzuvchi tugmalar panelini mahkamlash</string>
+    <string name="vs_sec_emulation">Emulyatsiya</string>
+    <string name="vs_sec_memory">Xotira</string>
+    <string name="vs_sec_os_behavior">OS xatti-harakati</string>
+    <string name="vs_sec_hardware">Uskuna</string>
+    <string name="vs_sec_os_image">OS obrazi</string>
+    <string name="vs_sec_input">Kiritish</string>
+    <string name="vs_sec_debug">Debug</string>
+    <string name="vs_vpn">VPN ilovalari</string>
+    <string name="vs_vpn_sub">Tizim ichidagi VPN ilovasiga o\'z tunnelini yaratishga ruxsat beradi. Tunnel ochiq turganda TCP, UDP va DNS (IPv4 va IPv6) undan o\'tadi. HTTP debugger yoniq turganda o\'chiriladi. Keyingi to\'liq ishga tushirishda qo\'llanadi.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Avtomatik</string>
+
+    <string name="setting_btn_export">Eksport…</string>
+
+    <string name="setting_btn_import">Import…</string>
+
+    <string name="setting_btn_browse">Ko\'rish…</string>
+
+    <string name="setting_btn_reset">Tiklash…</string>
+
+    <string name="vm_export_sub">Bu VM ni zaxira nusxasi sifatida saqlash yoki boshqa qurilmaga ko\'chirish mumkin bo\'lgan ‎.aessvm‎ fayli sifatida saqlang. Tizim, VM sozlamalari va foydalanuvchi ma\'lumotlarini qo\'shishni o\'zingiz hal qilasiz.</string>
+
+    <string name="vm_import_settings_sub">Ushbu VM ga ‎.aessvm‎ faylidan VM sozlamalarini yuklang. Bu VM ning proshivkasi va ma\'lumotlari o\'zgarmaydi.</string>
+
+    <string name="vmf_browse_sub">Ushbu VM ichidagi fayllarni ko\'ring. Ularni qurilmangizga nusxalang, qurilmadan fayl qo\'shing, fayl va papkalarni yarating, nomini o\'zgartiring yoki o\'chiring.</string>
+
+    <string name="vm_reset_sub">Mehmon ilovalari, hisoblar, sozlamalar va ichki ma\'lumotlarni (‎/data‎ va ‎/cache‎) butunlay o\'chiradi. Proshivka, VM sozlamalari va umumiy SD karta papkasi saqlanadi. Avval VM ni o\'chiring.</string>
+
+    <string name="vmf_import_host">Qurilmadan fayllarni import qilish</string>
+
+    <string name="vmf_importing">Fayllar import qilinmoqda…</string>
+
+    <string name="vmf_import_destination">Fayllar VM ning ‎/data/local/tmp‎ manziliga nusxalanadi. Avval barcha ishlab turgan VM larni to\'xtating.</string>
+
+    <string name="vmf_import_done">%1$d fayl import qilindi.</string>
+
+    <string name="vs_skin">Ekran qobig\'i</string>
+
+    <string name="vs_skin_default">Standart qobiq: %1$s</string>
+
+    <string name="vs_skin_size">Mehmon ekrani standart: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Qobiq o\'lchamlari (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Qobiq o\'lchamlari (bu qobiq ko\'rsatmaydi)</string>
+
+    <string name="th_vm_title">Bu VM uchun qobiq</string>
+
+    <string name="th_vm_sub">Faqat shu VM uchun qurilma qobig\'ini tanlang yoki standart qobiqni qoldiring. Qobiq mehmon ekranini ko\'rsatilayotgan telefon yoki planshet o\'lchamiga moslaydi.</string>
+
+    <string name="th_vm_default">Standart qobiq</string>
+
+    <string name="th_vm_default_sub">Hozir: %1$s (ilova sozlamalarida tanlangan)</string>
+
+    <string name="th_default_hint">Bu har bir VM ning standart qobig\'i; VM o\'z sozlamalarida o\'z qobig\'ini ishlatishi mumkin. Har bir qobiq ko\'rsatilayotgan haqiqiy qurilmaning mehmon ekrani o\'lchamini bildiradi.</string>
+
+    <string name="vi_mouse">Sichqoncha</string>
+
+    <string name="vi_mouse_sub">Emulyatsiya qilingan touchpad sensorli ekran o\'rnini bosadi: ekran sichqoncha gilami bo\'ladi. Keyingi to\'liq yuklashda kuchga kiradi.</string>
+
+    <string name="vi_keyboard_sub">Emulyatsiya qilingan apparat klaviaturasi va klaviatura tugmasi (yoki qobiq chizadigan tugmalar). Sensor va sichqoncha o\'zgarmaydi. Keyingi to\'liq yuklashda kuchga kiradi.</string>
+
+    <string name="sk_key_mode">Displey rejimini almashtirish</string>
+
+    <string name="sk_key_mode_short">Rejim</string>
+
+    <string name="sk_key_spen">S-Pen almashtirgichi</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen yon tugmasi</string>
+
+    <string name="sk_key_spen_button_short">Qalam tugmasi</string>
+
+    <string name="sk_keys_keyboard">Klaviatura tugmalari</string>
+
+    <string name="sk_keys_keypad">Raqamli klaviatura tugmalari</string>
+
+    <string name="sk_keys_gamepad">Gamepad tugmalari (Xperia Play)</string>
+
+    <string name="sk_keys_back">Orqaga</string>
+
+    <string name="sk_mode_n">Rejim %1$d</string>
+
+    <string name="sk_mode_add">Ikkinchi displey rejimini qo\'shish</string>
+
+    <string name="sk_mode_remove">Ikkinchi displey rejimini olib tashlash</string>
+
+    <string name="sk_pad_sub">Bir tugmani tanlang, so\'ng rasmda sariq katakni uning ustiga tortib olib boring. Bu kiritish usuli qurilma sozlamalarida yoqilgan bo\'lsa ishlaydi; uning suzuvchi oynasi ochilmaydi.</string>
+
+    <string name="sk_help">Yordam</string>
+
+    <string name="sk_help_next">Keyingi</string>
+
+    <string name="sk_help_done">Tayyor</string>
+
+    <string name="sk_help_skip">O\'tkazib yuborish</string>
+
+    <string name="sk_help_page">%1$d / %2$d</string>
+
+    <string name="sk_help_1_t">1. Telefon rasmini qo\'shing</string>
+
+    <string name="sk_help_2_t">2. Ekranni moslashtiring</string>
+
+    <string name="sk_help_3_t">3. O\'lcham va zichlik</string>
+
+    <string name="sk_help_4_t">4. Rasm ustidagi tugmalar</string>
+
+    <string name="sk_help_5_t">5. LED, kesim va uslub</string>
+
+    <string name="sk_help_6_t">6. Ikkinchi displey rejimi (ixtiyoriy)</string>
+
+    <string name="sk_help_1">"Yangi PNG qo\'shish" (o\'ng pastda) ni bosing va telefon rasmini tanlang. Shaffof ekranli PNG eng yaxshi. Ilova ekranни o\'zi topishga urinadi.</string>
+
+    <string name="sk_help_2">Moviy hudud mehmon ekrani ko\'rsatiladigan joy. Ko\'chirish uchun torting, o\'lchamini o\'zgartirish uchun burchakdagi oq nuqtani torting. ⋮ menyusidagi "Ekranни avtomatik topish" yana urinadi.</string>
+
+    <string name="sk_help_3">"O\'lchamni tanlash" (chap pastda) ni bosing va rasmdagi telefonning ekran o\'lchami hamda dpi sini belgilang. Moviy hudud o\'lcham o\'zgarganda bu shaklni saqlaydi. Avtomatik qiymat uchun dpi ni bo\'sh qoldiring.</string>
+
+    <string name="fb_title_save">Papkaga saqlash</string>
+
+    <string name="fb_file_name">Fayl nomi</string>
+
+    <string name="fb_replace_title">Fayl almashtirilsinmi?</string>
+
+    <string name="fb_replace_text">%1$s bu papkada allaqachon bor. Almashtirilsinmi?</string>
+
+    <string name="fb_replace">Almashtirish</string>
+
+    <string name="fb_not_writable">Bu papkaga yozib bo\'lmaydi. Boshqasini tanlang.</string>
+
+    <string name="fb_search_truncated">Birinchi %1$d moslik ko\'rsatilmoqda. Qidiruvni toraytirish uchun nomning ko\'proq qismini yozing.</string>
+
+    <string name="m_install_app">Telefondan ilova o\'rnatish…</string>
+
+    <string name="m_install_app_sub">Bu telefonda allaqachon o\'rnatilgan ilovaning APK sini tizimga nusxalab o\'rnating.</string>
+
+    <string name="m_install_app_title">Bu telefondan ilova tanlang</string>
+
+    <string name="m_install_app_search">Ilovalarni qidirish</string>
+
+    <string name="m_install_app_empty">Ilova topilmadi</string>
+
+    <string name="m_install_app_done">%1$s o\'rnatildi</string>
+
+    <string name="m_install_app_start">%1$s o\'rnatilmoqda…</string>
+
+    <string name="m_install_app_no_apk">Bu ilovaning APK si o\'qilmaydi</string>
+
+    <string name="m_install_obb">O\'yin ma\'lumotlari nusxalanmoqda…</string>
+
+    <string name="m_install_bundle_empty">Bu faylda o\'rnatiladigan APK topilmadi</string>
+
+    <string name="m_install_bundle_needs_api21">Bu fayl bir nechta APK ga bo\'lingan va Android 5.0 yoki yangirog\'ini talab qiladi</string>
+
+    <string name="m_install_abi_hint">Ilovaning native kutubxonalari (%1$s) bu tizimga mos emas, shuning uchun ishlamasligi mumkin.</string>
+
+    <string name="catalog_search">ROM qidirish</string>
+
+    <string name="catalog_search_hint">Nom, versiya, muallif, tavsif</string>
+
+    <string name="catalog_search_close">Qidiruvni yopish</string>
+
+    <string name="catalog_search_clear">Qidiruvni tozalash</string>
+
+    <string name="catalog_search_empty">Qidiruvingizga mos ROM yo\'q.</string>
+
+    <string name="vmf_add_from_device">Qurilmadan fayl qo\'shish</string>
+
+    <string name="vmf_replace_from_device">Qurilmadan almashtirish</string>
+
+    <string name="vmf_replace_confirm_title">Fayl almashtirilsinmi?</string>
+
+    <string name="vmf_replace_confirm">VM dagi «%1$s» ni qurilmadagi «%2$s» bilan almashtirilsinmi? Eski mazmun yo\'qoladi.</string>
+
+    <string name="vmf_result_added">Qo\'shildi: %1$d. Band nomga raqam berildi.</string>
+
+    <string name="vmf_result_replaced">«%1$s» almashtirildi.</string>
+
+    <string name="vmf_working_add">Qo\'shilmoqda…</string>
+
+    <string name="vmf_working_replace">Almashtirilmoqda…</string>
+
+    <string name="sk_help_6">⋮ menyusidagi "Ikkinchi displey rejimini qo\'shish" qobiqqa boshqa ko\'rinish beradi, masalan chiqarilgan klaviatura yoki ochilgan yig\'ma qurilma. Chiplar bilan 1 va 2 rejim o\'rtasida almashib, har birini tahrirlang va har biriga "Displey rejimini almashtirish" tugmasini qo\'shing, shunda VM almashtira oladi. Tugagach Saqlash ni bosing. Bu yordam doim yuqoridagi ? orqasida.</string>
+
+    <string name="vmf_replace_not_file">Faqat oddiy faylni almashtirish mumkin.</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play slayder kalitini mehmon ichida ro\'yxatdan o\'tkazadi va navigatsiya panelida raqamli klaviaturani chiqarib-yig\'uvchi tugma qo\'shadi. Chiqarilgan holatda suzuvchi gamepad tugmalarini mehmonga yuboradi va proshivka slayderni ochiq ko\'radi (ekran qulfi chetlab o\'tiladi). Analog touchpadlar emulyatsiya qilinmaydi. Faqat R800 uchun; VM ni to\'liq qayta ishga tushirish kerak.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d natija</item>
+        <item quantity="other">%d natija</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ menyusidan "Apparat tugmasini qo\'shish" ni tanlang: Back, Home, klaviatura, raqamli klaviatura, gamepad yoki S-Pen almashtirgichi. Ekran ostida sariq katak paydo bo\'ladi: uni rasmdagi tugma ustiga torting va o\'lchamini o\'zgartiring. VM da o\'sha joyga tegish tugmani bosadi va uning suzuvchi oynasi ko\'rinmaydi. Tanlash uchun katakka bosing, so\'ng "Tanlangan tugmani olib tashlash".</string>
+
+    <string name="sk_help_5">Qizil LED nuqtasini telefonning bildirishnoma chirog\'i turgan joyga torting. Slayder belgisi (o\'ng pastda) ranglar, ekran burchaklari, kamera kesimi va ustki qatlam rasmini ochadi.</string>
+
+    <string name="vi_xperia_play">Xperia Play slayderi va gamepad</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play gamepadini chiqarish</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan renderer</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64 bitli mehmonlarga telefonning GPU\'sida ishlaydigan Vulkan 1.0 drayverini beradi. Eksperimental: hali haqiqiy telefonda sinovdan o‘tkazilmagan. Keyingi ishga tushirishda kuchga kiradi.</string>
+    <string name="vs_wifi_emulated_ssid_sub">32 tagacha UTF-16 birlik yoki ba’zi Unicode nomlari uchun 96 UTF-8 bayt</string>
+    <string name="m_sms_sender_hint">Telefon raqami yoki jo‘natuvchi nomini kiriting. Modem chegarasidan oshgan nomlar to‘g‘ridan-to‘g‘ri mehmonning kiruvchi xabarlariga tushadi.</string>
+    <string name="m_sms_inbox_saved">SMS mehmonning kiruvchi xabarlariga qo‘shildi</string>
 </resources>

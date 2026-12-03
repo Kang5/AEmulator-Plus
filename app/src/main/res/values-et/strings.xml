@@ -586,4 +586,265 @@
     <string name="vs_gl_trace_sub">Hoiab mälus viimast 16 000 GPU-silla kutset koos GL-vea ja iga joonistuse olekuga ning lisab need logiekspordile failina gl-trace.txt. Aeglustab joonistamist veidi, seega hoia tavaliselt väljas. Ava vale joonistusega ekraan ja ekspordi seejärel logid. Mõjub järgmisel käivitusel.</string>
     <string name="vs_folder_share">Kausta jagamine</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Täiendavad käivitusomadused</string>
+    <string name="vs_boot_props_sub">Üks key=value rea kohta, antakse süsteemile käivitamisel nagu telefoni bootloader (MIUI valib nende järgi nime, piirkonna, taustapildid ja eelpaigaldatud rakendused). Kopeeri need päris telefonist käsuga getprop, nt ro.boot.hwc, ro.boot.hwversion ja ro.boot.product.hardware.sku. Rakendub järgmisel käivitamisel.</string>
+    <string name="vs_wifi_network_n">Võrk %1$d</string>
+    <string name="vs_wifi_extra_dup">Seda nime kasutab juba teine võrk</string>
+    <string name="vs_wifi_extra_remove">Eemalda</string>
+    <string name="vs_wifi_count">Võrkude arv</string>
+    <string name="vs_wifi_count_sub">+ lisab lõppu võrgu, − eemaldab viimase</string>
+    <string name="vs_wifi_security">Turvalisus</string>
+    <string name="vs_wifi_sec_none">Puudub (avatud)</string>
+    <string name="vs_wifi_secure_sub">8–63 tähemärki</string>
+    <string name="vs_wifi_password_need">Kasuta 8–63 tähemärki</string>
+    <string name="vs_wifi_auto">Ühenda automaatselt</string>
+    <string name="vs_wifi_auto_sub">Ühineb käivitamisel esimese võrguga. Väljas: VM käivitub ilma Wi-Fi (internetita), kuni ühined mõnega selle enda seadetes. Võrkude muudatused kehtivad VM-i töötamise ajal.</string>
+    <string name="vs_wifi_speed">Kiiruspiirang</string>
+    <string name="vs_wifi_speed_hint">nt 50</string>
+    <string name="vs_wifi_speed_none">Piiranguta</string>
+    <string name="vs_wifi_speed_set">Ühenduse kiirus %1$s</string>
+    <string name="vs_wifi_speed_error">Sisesta number (kuni 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">See on A/B värskendus (payload.bin). Vana %1$s kujutise taastamiseks vajab rakendus tervet püsivara, millest see VM imporditi (selle OTA zip või payload.bin). Seda ainult loetakse ja see vajab värskenduse ajal vaba ruumi.</string>
+    <string name="vs_ota_pick_base">Vali baas-püsivara…</string>
+    <string name="vs_ota_base_chosen">Baas-püsivara valitud (muutmiseks puuduta)</string>
+    <string name="vs_wifi_band">Sagedusriba</string>
+    <string name="vs_wifi_standard">Wi-Fi standard</string>
+    <string name="ota_auto_title">Süsteemi värskendus</string>
+    <string name="ota_auto_preparing">Värskenduspaketi kontrollimine…</string>
+    <string name="ota_auto_working">Värskenduse paigaldamine… %1$s</string>
+    <string name="ota_auto_failed_title">Värskendust ei saanud paigaldada</string>
+    <string name="ota_auto_failed">%1$s\n\nSüsteem jäi muutmata.</string>
+    <string name="ota_auto_boot">Käivita süsteem</string>
+    <string name="ota_auto_recovery">Ava recovery</string>
+    <string name="th_brand_other">Muud brändid</string>
+    <string name="sk_dpi">Tihedus (dpi)</string>
+    <string name="sk_dpi_sub">Tühi = automaatne: päris telefon, mille järgi see skin on nimetatud, muidu suurusest hinnang.</string>
+    <string name="sk_dpi_auto">Tühi = automaatne (%1$d dpi selle suuruse jaoks).</string>
+    <string name="sk_cutout">Kaamera väljalõige</string>
+    <string name="sk_cutout_none">Puudub</string>
+    <string name="sk_cutout_notch">Sälk (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Auk keskel (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Auk vasakul (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Tilguti sälk</string>
+    <string name="sk_overlay_pick">Ülekattemustri pilt…</string>
+    <string name="sk_overlay_remove">Eemalda ülekate</string>
+    <string name="sk_overlay_note">Läbipaistvate aladega PNG, venitatud üle selle skini süsteemi ekraani ja joonistatud pärast väljalõiget. Ainult joonis: süsteem näeb endiselt kogu ekraani.</string>
+    <string name="nav_dock">Kinnita ujuv nupuriba</string>
+    <string name="vs_sec_emulation">Emuleerimine</string>
+    <string name="vs_sec_memory">Mälu</string>
+    <string name="vs_sec_os_behavior">OS-i käitumine</string>
+    <string name="vs_sec_hardware">Riistvara</string>
+    <string name="vs_sec_os_image">OS-i kujutis</string>
+    <string name="vs_sec_input">Sisend</string>
+    <string name="vs_sec_debug">Silumine</string>
+    <string name="vs_vpn">VPN-rakendused</string>
+    <string name="vs_vpn_sub">Lubab süsteemis oleval VPN-rakendusel oma tunnel luua. Kuni tunnel on üleval, käivad TCP, UDP ja DNS (IPv4 ja IPv6) selle kaudu. Väljas, kuni HTTP-debugger on sees. Rakendub järgmisel täiskäivitusel.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automaatne</string>
+
+    <string name="setting_btn_export">Ekspordi…</string>
+
+    <string name="setting_btn_import">Impordi…</string>
+
+    <string name="setting_btn_browse">Sirvi…</string>
+
+    <string name="setting_btn_reset">Lähtesta…</string>
+
+    <string name="vm_export_sub">Salvesta see VM ‎.aessvm‎-failina, mida saad varundada või teise seadmesse viia. Sina otsustad, kas lisada süsteem, VM-i seaded ja kasutajaandmed.</string>
+
+    <string name="vm_import_settings_sub">Laadi VM-i seaded ‎.aessvm‎-failist sellesse VM-i. Selle VM-i püsivara ja andmed ei muutu.</string>
+
+    <string name="vmf_browse_sub">Sirvi selle VM-i faile. Kopeeri need oma seadmesse, lisa faile seadmest ning loo, nimeta ümber või kustuta faile ja kaustu.</string>
+
+    <string name="vm_reset_sub">Kustutab jäädavalt külalisrakendused, kontod, seaded ja sisemised andmed (‎/data‎ ja ‎/cache‎). Püsivara, VM-i seaded ja jagatud SD-kaardi kaust jäävad alles. Lülita enne VM välja.</string>
+
+    <string name="vmf_import_host">Impordi failid seadmest</string>
+
+    <string name="vmf_importing">Failide importimine…</string>
+
+    <string name="vmf_import_destination">Failid kopeeritakse VM-i asukohta ‎/data/local/tmp‎. Peatage kõigepealt kõik töötavad VM-id.</string>
+
+    <string name="vmf_import_done">Imporditud faile: %1$d.</string>
+
+    <string name="vs_skin">Ekraaniskin</string>
+
+    <string name="vs_skin_default">Vaikimisi skin: %1$s</string>
+
+    <string name="vs_skin_size">Külalisekraani vaikimisi suurus: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Skini eraldusvõime (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Skini eraldusvõime (see skin ei määra)</string>
+
+    <string name="th_vm_title">Selle VM-i skin</string>
+
+    <string name="th_vm_sub">Vali seadme skin ainult sellele VM-ile või jäta vaikimisi skin. Skin seab külalisekraani selle kujutatava telefoni või tahvelarvuti eraldusvõimele.</string>
+
+    <string name="th_vm_default">Vaikimisi skin</string>
+
+    <string name="th_vm_default_sub">Praegu: %1$s (valitud rakenduse seadetes)</string>
+
+    <string name="th_default_hint">See on iga VM-i vaikimisi skin; VM võib oma seadetes kanda oma skin\'i. Iga skin märgib selle kujutatava päris seadme külalisekraani suuruse.</string>
+
+    <string name="vi_mouse">Hiir</string>
+
+    <string name="vi_mouse_sub">Emuleeritud puuteplaat asendab puuteekraani: ekraanist saab hiirematt. Mõjub järgmisel täielikul käivitusel.</string>
+
+    <string name="vi_keyboard_sub">Emuleeritud riistvaraline klaviatuur ja klaviatuurinupp (või klahvid, mida skin joonistab). Puude ja hiir jäävad endiseks. Mõjub järgmisel täielikul käivitusel.</string>
+
+    <string name="sk_key_mode">Vaheta kuvarežiimi</string>
+
+    <string name="sk_key_mode_short">Režiim</string>
+
+    <string name="sk_key_spen">S-Pen lüliti</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen külgklahv</string>
+
+    <string name="sk_key_spen_button_short">Pliiatsi klahv</string>
+
+    <string name="sk_keys_keyboard">Klaviatuuriklahvid</string>
+
+    <string name="sk_keys_keypad">Numbriklahvid</string>
+
+    <string name="sk_keys_gamepad">Mängupuldi klahvid (Xperia Play)</string>
+
+    <string name="sk_keys_back">Tagasi</string>
+
+    <string name="sk_mode_n">Režiim %1$d</string>
+
+    <string name="sk_mode_add">Lisa teine kuvarežiim</string>
+
+    <string name="sk_mode_remove">Eemalda teine kuvarežiim</string>
+
+    <string name="sk_pad_sub">Vali klahv ja lohista kollane kast pildil selle peale. See töötab, kuni see sisestusviis on masina seadetes sees; selle hõljuvaken ei avane.</string>
+
+    <string name="sk_help">Abi</string>
+
+    <string name="sk_help_next">Edasi</string>
+
+    <string name="sk_help_done">Valmis</string>
+
+    <string name="sk_help_skip">Jäta vahele</string>
+
+    <string name="sk_help_page">%1$d / %2$d</string>
+
+    <string name="sk_help_1_t">1. Lisa telefoni pilt</string>
+
+    <string name="sk_help_2_t">2. Sobita ekraani</string>
+
+    <string name="sk_help_3_t">3. Eraldusvõime ja tihedus</string>
+
+    <string name="sk_help_4_t">4. Klahvid pildil</string>
+
+    <string name="sk_help_5_t">5. LED, väljalõige ja stiil</string>
+
+    <string name="sk_help_6_t">6. Teine kuvarežiim (valikuline)</string>
+
+    <string name="sk_help_1">Puuduta "Lisa uus PNG" (all paremal) ja vali telefoni pilt. Läbipaistva ekraaniga PNG töötab kõige paremini. Rakendus proovib ekraani ise leida.</string>
+
+    <string name="sk_help_2">Sinine ala on koht, kus külalise ekraan kuvatakse. Lohista seda liigutamiseks, suuruse muutmiseks lohista nurgas olevat valget punkti. ⋮ menüü "Leia ekraan automaatselt" proovib uuesti.</string>
+
+    <string name="sk_help_3">Puuduta "Vali eraldusvõime" (all vasakul) ja määra ekraani suurus ja dpi, mis pildil oleval telefonil oli. Sinine ala hoiab seda kuju suuruse muutmisel. Automaatse väärtuse jaoks jäta dpi tühjaks.</string>
+
+    <string name="fb_title_save">Salvesta kausta</string>
+
+    <string name="fb_file_name">Faili nimi</string>
+
+    <string name="fb_replace_title">Kas fail asendada?</string>
+
+    <string name="fb_replace_text">%1$s on selles kaustas juba olemas. Asendada?</string>
+
+    <string name="fb_replace">Asenda</string>
+
+    <string name="fb_not_writable">Sellesse kausta ei saa kirjutada. Vali teine.</string>
+
+    <string name="fb_search_truncated">Kuvatakse esimesed %1$d vastet. Täpsusta otsingut, kirjutades nime rohkem.</string>
+
+    <string name="m_install_app">Paigalda rakendus telefonist…</string>
+
+    <string name="m_install_app_sub">Kopeeri sellesse telefoni juba paigaldatud rakenduse APK süsteemi ja paigalda see.</string>
+
+    <string name="m_install_app_title">Vali rakendus sellest telefonist</string>
+
+    <string name="m_install_app_search">Otsi rakendusi</string>
+
+    <string name="m_install_app_empty">Rakendusi ei leitud</string>
+
+    <string name="m_install_app_done">%1$s paigaldatud</string>
+
+    <string name="m_install_app_start">%1$s paigaldamine…</string>
+
+    <string name="m_install_app_no_apk">Selle rakenduse APK-d ei saa lugeda</string>
+
+    <string name="m_install_obb">Mänguandmete kopeerimine…</string>
+
+    <string name="m_install_bundle_empty">Selles failis pole paigaldatavat APK-d</string>
+
+    <string name="m_install_bundle_needs_api21">See fail on jagatud mitmeks APK-ks ja nõuab Android 5.0 või uuemat</string>
+
+    <string name="m_install_abi_hint">Rakenduse natiivteegid (%1$s) ei sobi selle süsteemiga, seega ei pruugi see töötada.</string>
+
+    <string name="catalog_search">Otsi ROM-e</string>
+
+    <string name="catalog_search_hint">Nimi, versioon, autor, kirjeldus</string>
+
+    <string name="catalog_search_close">Sulge otsing</string>
+
+    <string name="catalog_search_clear">Tühjenda otsing</string>
+
+    <string name="catalog_search_empty">Ükski ROM ei vasta otsingule.</string>
+
+    <string name="vmf_add_from_device">Lisa fail seadmest</string>
+
+    <string name="vmf_replace_from_device">Asenda seadmest</string>
+
+    <string name="vmf_replace_confirm_title">Kas fail asendada?</string>
+
+    <string name="vmf_replace_confirm">Kas asendada VM-is «%1$s» seadmes oleva «%2$s»-ga? Vana sisu läheb kaotsi.</string>
+
+    <string name="vmf_result_added">Lisatud: %1$d. Hõivatud nimi sai numbri.</string>
+
+    <string name="vmf_result_replaced">Asendatud: «%1$s».</string>
+
+    <string name="vmf_working_add">Lisamine…</string>
+
+    <string name="vmf_working_replace">Asendamine…</string>
+
+    <string name="sk_help_6">⋮ menüü „Lisa teine kuvarežiim“ annab skinile teise ilme, näiteks välja lükatud klaviatuuri või lahtise kokkupandava seadme. Režiimide 1 ja 2 vahel saab kiipidega vahetada, et mõlemat muuta, ja lisage kummalegi klahv „Vaheta kuvarežiimi“, et VM saaks neid vahetada. Lõpuks puudutage Salvesta. See abi on alati ülaosas ? taga.</string>
+
+    <string name="vmf_replace_not_file">Asendada saab ainult tavalist faili.</string>
+
+    <string name="vi_xperia_play_sub">Registreerib Xperia Play liuguri lüliti külalises ja lisab navigatsiooniribale nupu, mis lükkab numbriklaviatuuri välja ja sisse. Välja lükatud olekus saadab hõljuv mängupult oma klahvid külalisele ja püsivara näeb liugurit avatuna (lukustus jäetakse vahele). Analoog puuteplaate ei emuleerita. Ainult R800; nõuab VM-i täielikku taaskäivitust.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d tulemus</item>
+        <item quantity="other">%d tulemust</item>
+    </plurals>
+
+    <string name="sk_help_4">Vali ⋮ menüüst "Lisa riistvaraline klahv": Back, Home, klaviatuur, numbriklaviatuur, mängupult või S-Pen lüliti. Ekraani alla ilmub kollane kast: lohista see pildil olevale nupule ja muuda suurust. Selle koha puudutamine VM-is vajutab klahvi ja selle hõljuvaken ei kuvata. Puuduta kasti valimiseks, seejärel "Eemalda valitud klahv".</string>
+
+    <string name="sk_help_5">Lohista punane LED-täpp sinna, kus on telefoni märguandetuli. Liugurite ikoon (all paremal) avab värvid, ekraani nurgad, kaamera väljalõike ja ülekattet pildi.</string>
+
+    <string name="vi_xperia_play">Xperia Play liugur ja mängupult</string>
+
+    <string name="vi_xperia_play_toggle">Lükka Xperia Play mängupult välja</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkani renderdaja</string>
+    <string name="vs_vulkan_sub">Annab 64-bitistele Android 7.0+ külalistele Vulkan 1.0 draiveri, mis töötab telefoni GPU-l. Katseline: pole veel päris telefonis testitud. Jõustub järgmisel käivitamisel.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Kuni 32 UTF-16 ühikut või 96 UTF-8 baiti mõne Unicode\'i nime puhul</string>
+    <string name="m_sms_sender_hint">Sisestage telefoninumber või saatja nimi. Modemi piire ületavad nimed lähevad otse külalise postkasti.</string>
+    <string name="m_sms_inbox_saved">SMS lisati külalise postkasti</string>
 </resources>

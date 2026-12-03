@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">在記憶體中保留 GPU 橋接最近 16,000 次呼叫，包含每次繪製的 GL 錯誤與狀態，並以 gl-trace.txt 加入日誌匯出。會稍微拖慢繪製，平時請保持關閉。先開啟繪製異常的畫面，再匯出日誌。下次啟動生效。</string>
     <string name="vs_folder_share">資料夾共用</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">額外啟動屬性</string>
+    <string name="vs_boot_props_sub">每行一個 key=value，開機時像手機的 bootloader 一樣傳給系統（MIUI 會據此選擇機型名、地區、桌布和預裝應用程式）。用 getprop 從真機複製，例如 ro.boot.hwc、ro.boot.hwversion、ro.boot.product.hardware.sku。下次開機生效。</string>
+    <string name="vs_wifi_network_n">網路 %1$d</string>
+    <string name="vs_wifi_extra_dup">此名稱已被其他網路使用</string>
+    <string name="vs_wifi_extra_remove">移除</string>
+    <string name="vs_wifi_count">網路數量</string>
+    <string name="vs_wifi_count_sub">+ 在結尾新增網路，− 移除最後一個</string>
+    <string name="vs_wifi_security">安全性</string>
+    <string name="vs_wifi_sec_none">無（開放）</string>
+    <string name="vs_wifi_secure_sub">8–63 個字元</string>
+    <string name="vs_wifi_password_need">使用 8–63 個字元</string>
+    <string name="vs_wifi_auto">自動連線</string>
+    <string name="vs_wifi_auto_sub">開機時加入第一個網路。關閉：VM 啟動時沒有 Wi-Fi（無網路），直到你在它自己的設定中加入一個網路。網路變更在 VM 執行期間生效。</string>
+    <string name="vs_wifi_speed">速度限制</string>
+    <string name="vs_wifi_speed_hint">例如 50</string>
+    <string name="vs_wifi_speed_none">不限制</string>
+    <string name="vs_wifi_speed_set">連結速度 %1$s</string>
+    <string name="vs_wifi_speed_error">輸入數字（最多 2000 Gbps）</string>
+    <string name="vs_ota_needs_base">這是 A/B 更新（payload.bin）。要重建舊的 %1$s 映像，應用程式需要這個 VM 匯入時所用的完整韌體（它的 OTA zip 或 payload.bin）。只讀取，更新期間需要可用空間。</string>
+    <string name="vs_ota_pick_base">選擇基礎韌體…</string>
+    <string name="vs_ota_base_chosen">已選擇基礎韌體（點按可變更）</string>
+    <string name="vs_wifi_band">頻段</string>
+    <string name="vs_wifi_standard">Wi-Fi 標準</string>
+    <string name="ota_auto_title">系統更新</string>
+    <string name="ota_auto_preparing">正在檢查更新套件…</string>
+    <string name="ota_auto_working">正在安裝更新… %1$s</string>
+    <string name="ota_auto_failed_title">無法安裝更新</string>
+    <string name="ota_auto_failed">%1$s\n\n系統維持原狀。</string>
+    <string name="ota_auto_boot">啟動系統</string>
+    <string name="ota_auto_recovery">開啟 recovery</string>
+    <string name="th_brand_other">其他品牌</string>
+    <string name="sk_dpi">密度（dpi）</string>
+    <string name="sk_dpi_sub">留空 = 自動：依此面板命名的真機，否則依尺寸估算。</string>
+    <string name="sk_dpi_auto">留空 = 自動（此尺寸為 %1$d dpi）。</string>
+    <string name="sk_cutout">相機開孔</string>
+    <string name="sk_cutout_none">無</string>
+    <string name="sk_cutout_notch">瀏海（iPhone X）</string>
+    <string name="sk_cutout_punch_center">置中挖孔（Galaxy S20）</string>
+    <string name="sk_cutout_punch_left">左側挖孔（Galaxy S10）</string>
+    <string name="sk_cutout_drop">水滴瀏海</string>
+    <string name="sk_overlay_pick">疊加圖片…</string>
+    <string name="sk_overlay_remove">移除疊加</string>
+    <string name="sk_overlay_note">一張帶透明區域的 PNG，鋪在這個面板的系統螢幕之上，在開孔之後繪製。只是繪製：系統仍然看到整個螢幕。</string>
+    <string name="nav_dock">停駐浮動按鈕列</string>
+    <string name="vs_sec_emulation">模擬</string>
+    <string name="vs_sec_memory">記憶體</string>
+    <string name="vs_sec_os_behavior">系統行為</string>
+    <string name="vs_sec_hardware">硬體</string>
+    <string name="vs_sec_os_image">系統映像</string>
+    <string name="vs_sec_input">輸入</string>
+    <string name="vs_sec_debug">偵錯</string>
+    <string name="vs_vpn">VPN 應用程式</string>
+    <string name="vs_vpn_sub">允許系統內的 VPN 應用程式建立自己的通道。通道開啟期間，TCP、UDP 和 DNS（IPv4 與 IPv6）都走通道。HTTP 偵錯工具開啟時關閉。下次完整啟動時生效。</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">自動</string>
+
+    <string name="setting_btn_export">匯出…</string>
+
+    <string name="setting_btn_import">匯入…</string>
+
+    <string name="setting_btn_browse">瀏覽…</string>
+
+    <string name="setting_btn_reset">重設…</string>
+
+    <string name="vm_export_sub">將此虛擬機儲存為 .aessvm 檔案，可備份或搬到其他裝置。是否包含系統、虛擬機設定與使用者資料由你決定。</string>
+
+    <string name="vm_import_settings_sub">從此虛擬機讀取 .aessvm 檔案裡的虛擬機設定。此虛擬機的固件與資料不會改變。</string>
+
+    <string name="vmf_browse_sub">瀏覽此虛擬機內部的檔案。可以把檔案複製到你的裝置、從裝置加入檔案，也能新增、改名或刪除檔案與資料夾。</string>
+
+    <string name="vm_reset_sub">永久刪除訪客應用、帳戶、設定與內部資料（/data 與 /cache）。固件、虛擬機設定和共享 SD 卡資料夾會保留。請先關閉虛擬機。</string>
+
+    <string name="vmf_import_host">從裝置匯入檔案</string>
+
+    <string name="vmf_importing">正在匯入檔案…</string>
+
+    <string name="vmf_import_destination">檔案會複製到虛擬機內的 ‎/data/local/tmp‎。請先停止所有正在運行的虛擬機。</string>
+
+    <string name="vmf_import_done">已匯入 %1$d 個檔案。</string>
+
+    <string name="vs_skin">螢幕外觀</string>
+
+    <string name="vs_skin_default">預設外觀：%1$s</string>
+
+    <string name="vs_skin_size">預設訪客螢幕：%1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">外觀的解析度（%1$d×%2$d）</string>
+
+    <string name="vs_resolution_skin_none">外觀的解析度（此外觀未指定）</string>
+
+    <string name="th_vm_title">此機器的外觀</string>
+
+    <string name="th_vm_sub">只為這台虛擬機選擇裝置外觀，或保留預設外觀。外觀會把訪客螢幕設為所模擬手機或平板的解析度。</string>
+
+    <string name="th_vm_default">預設外觀</string>
+
+    <string name="th_vm_default_sub">目前：%1$s（在應用程式設定中選擇）</string>
+
+    <string name="th_default_hint">這是每台虛擬機的預設外觀；虛擬機可以在自己的設定裡使用專屬外觀。每個外觀都標出它所模擬真實裝置的訪客螢幕尺寸。</string>
+
+    <string name="vi_mouse">滑鼠</string>
+
+    <string name="vi_mouse_sub">模擬觸控板取代觸控螢幕：螢幕變成滑鼠墊。下次完整啟動時生效。</string>
+
+    <string name="vi_keyboard_sub">模擬硬體鍵盤和一個鍵盤按鈕（或外觀繪製的按鍵）。觸控和滑鼠維持原樣。下次完整啟動時生效。</string>
+
+    <string name="sk_key_mode">切換顯示模式</string>
+
+    <string name="sk_key_mode_short">模式</string>
+
+    <string name="sk_key_spen">S-Pen 開關</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen 側鍵</string>
+
+    <string name="sk_key_spen_button_short">筆鍵</string>
+
+    <string name="sk_keys_keyboard">鍵盤按鍵</string>
+
+    <string name="sk_keys_keypad">數字鍵盤按鍵</string>
+
+    <string name="sk_keys_gamepad">遊戲手把按鍵（Xperia Play）</string>
+
+    <string name="sk_keys_back">返回</string>
+
+    <string name="sk_mode_n">模式 %1$d</string>
+
+    <string name="sk_mode_add">新增第二個顯示模式</string>
+
+    <string name="sk_mode_remove">移除第二個顯示模式</string>
+
+    <string name="sk_pad_sub">選擇一個按鍵，然後把圖上的黃色框拖到它上面。該輸入方式在機器設定裡開啟時才會生效；它的浮動視窗不會打開。</string>
+
+    <string name="sk_help">說明</string>
+
+    <string name="sk_help_next">下一步</string>
+
+    <string name="sk_help_done">完成</string>
+
+    <string name="sk_help_skip">略過</string>
+
+    <string name="sk_help_page">第 %1$d / %2$d 頁</string>
+
+    <string name="sk_help_1_t">1. 加入手機圖片</string>
+
+    <string name="sk_help_2_t">2. 調整螢幕</string>
+
+    <string name="sk_help_3_t">3. 解析度與密度</string>
+
+    <string name="sk_help_4_t">4. 圖片上的按鍵</string>
+
+    <string name="sk_help_5_t">5. LED、開孔與樣式</string>
+
+    <string name="sk_help_6_t">6. 第二個顯示模式（選填）</string>
+
+    <string name="sk_help_1">點右下角「加入新 PNG」，選擇一張手機圖片。螢幕透明的 PNG 效果最好。應用程式會自己嘗試找到螢幕位置。</string>
+
+    <string name="sk_help_2">藍色區域就是顯示訪客螢幕的位置。拖動可移動，拖動角上的白點可縮放。⋮ 選單裡的「自動尋找螢幕」會重新嘗試。</string>
+
+    <string name="sk_help_3">點左下角「選擇解析度」，設定圖中手機原有的螢幕尺寸和 dpi。縮放時藍色區域會保持該形狀。dpi 留空表示自動取值。</string>
+
+    <string name="fb_title_save">儲存到資料夾</string>
+
+    <string name="fb_file_name">檔案名稱</string>
+
+    <string name="fb_replace_title">取代檔案？</string>
+
+    <string name="fb_replace_text">%1$s 已存在於此資料夾。要取代嗎？</string>
+
+    <string name="fb_replace">取代</string>
+
+    <string name="fb_not_writable">此資料夾無法寫入。請選擇其他資料夾。</string>
+
+    <string name="fb_search_truncated">僅顯示前 %1$d 個匹配項。多輸入一些名稱可縮小搜尋範圍。</string>
+
+    <string name="m_install_app">從手機安裝應用程式…</string>
+
+    <string name="m_install_app_sub">把本機已安裝應用的 APK 複製進系統並安裝。</string>
+
+    <string name="m_install_app_title">從此手機選擇應用程式</string>
+
+    <string name="m_install_app_search">搜尋應用程式</string>
+
+    <string name="m_install_app_empty">找不到應用程式</string>
+
+    <string name="m_install_app_done">%1$s 已安裝</string>
+
+    <string name="m_install_app_start">正在安裝 %1$s…</string>
+
+    <string name="m_install_app_no_apk">無法讀取此應用程式的 APK</string>
+
+    <string name="m_install_obb">正在複製遊戲資料…</string>
+
+    <string name="m_install_bundle_empty">此檔案中沒有可安裝的 APK</string>
+
+    <string name="m_install_bundle_needs_api21">此檔案被拆分為多個 APK，需要 Android 5.0 或更高版本</string>
+
+    <string name="m_install_abi_hint">應用程式的原生函式庫（%1$s）與此系統不符，可能無法執行。</string>
+
+    <string name="catalog_search">搜尋 ROM</string>
+
+    <string name="catalog_search_hint">名稱、版本、作者、說明</string>
+
+    <string name="catalog_search_close">關閉搜尋</string>
+
+    <string name="catalog_search_clear">清除搜尋</string>
+
+    <string name="catalog_search_empty">沒有符合搜尋的 ROM。</string>
+
+    <string name="vmf_add_from_device">從裝置加入檔案</string>
+
+    <string name="vmf_replace_from_device">從裝置取代</string>
+
+    <string name="vmf_replace_confirm_title">取代檔案？</string>
+
+    <string name="vmf_replace_confirm">用裝置的「%2$s」取代虛擬機中的「%1$s」？舊內容將遺失。</string>
+
+    <string name="vmf_result_added">已加入 %1$d 個。重名檔案自動編號。</string>
+
+    <string name="vmf_result_replaced">已取代「%1$s」。</string>
+
+    <string name="vmf_working_add">正在加入…</string>
+
+    <string name="vmf_working_replace">正在取代…</string>
+
+    <string name="sk_help_6">⋮ 選單裡的「加入第二個顯示模式」會給外觀另一種樣子，例如滑出的鍵盤或展開的折疊機。用晶片在模式 1 和模式 2 之間切換並分別編輯，再給每個模式加一個「切換顯示模式」按鍵，虛擬機就能切換。完成後點儲存。這份說明一直在頂部的 ? 後面。</string>
+
+    <string name="vmf_replace_not_file">只能取代一般檔案。</string>
+
+    <string name="vi_xperia_play_sub">在訪客中註冊 Xperia Play 的滑蓋開關，並在導覽列加一個按鈕來推出、收回數字鍵盤。滑蓋推出時，浮動手把（D-pad、Cross、Circle、Square、Triangle、L、R、Start、Select、Menu、Play）把按鍵送給訪客，固件會看到滑蓋已打開（跳過鎖屏）。類比觸控板不進行模擬。僅適用於 R800 機型；需要完全重新啟動虛擬機。</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d 個 ROM</item>
+        <item quantity="other">%1$d 個 ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d 個 ROM</item>
+        <item quantity="other">%1$d 個 ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d 個結果</item>
+        <item quantity="other">%d 個結果</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ 選單裡選「加入硬體按鍵」：Back、Home、鍵盤、數字鍵盤、手把或 S-Pen 開關。螢幕下方會出現黃色框，把它拖到圖片裡的按鈕上並調整大小。在虛擬機裡觸摸該位置就會按下該鍵，其浮動視窗不再顯示。點一下框可選取它，再用「移除選取的按鍵」刪除。</string>
+
+    <string name="sk_help_5">把紅色 LED 點拖到手機通知燈的位置。滑桿圖示（右下角）可以打開顏色、螢幕圓角、相機開孔和疊加圖片。</string>
+
+    <string name="vi_xperia_play">Xperia Play 滑蓋與手把</string>
+
+    <string name="vi_xperia_play_toggle">滑出 Xperia Play 手把</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan 轉譯器</string>
+    <string name="vs_vulkan_sub">為 Android 7.0+ 64 位元客體提供在手機 GPU 上執行的 Vulkan 1.0 驅動程式。實驗性功能：尚未在真機上測試。下次啟動時生效。</string>
+    <string name="vs_wifi_emulated_ssid_sub">最多 32 個 UTF-16 單位，部分 Unicode 名稱最多 96 個 UTF-8 位元組</string>
+    <string name="m_sms_sender_hint">輸入電話號碼或寄件者名稱。超出數據機限制的名稱會直接進入客體收件匣。</string>
+    <string name="m_sms_inbox_saved">簡訊已新增至客體收件匣</string>
 </resources>

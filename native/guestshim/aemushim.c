@@ -401,8 +401,25 @@ EXPORT int close(int fd) {
     long r = sys3(SYS_close, fd, 0, 0);
     if (r >= 0) bcmgpu_closed(fd);
     if (r >= 0) adss_closed(fd);
+    if (r >= 0) adss_gl_closed(fd);
     if (r >= 0 && fd >= 0 && fd < 3) sys3(SYS_open, (long)"/dev/null", 2 /* O_RDWR */, 0);
     return r >= 0 ? (int)r : (int)fail(r);
+}
+
+/* Added for AEmulator Plus (2026-11-29): AdssOglClient waits for the graphics host with epoll_ctl(EPOLLPRI) / epoll_wait on its
+ * channel descriptor; a socket never raises EPOLLPRI, so adss_gl.h redirects that one registration to a private pipe and turns
+ * the pipe's EPOLLIN back into EPOLLPRI. Everything else goes straight to the kernel. */
+EXPORT int epoll_ctl(int epfd, int op, int fd, void *ev) {
+    long g = adss_gl_epoll_ctl(epfd, op, fd, ev);
+    if (g != -4096) return g < 0 ? (int)fail(g) : (int)g;
+    long r = sys4(251 /* epoll_ctl */, epfd, op, fd, (long)ev);
+    return r < 0 ? (int)fail(r) : (int)r;
+}
+EXPORT int epoll_wait(int epfd, void *evs, int max, int timeout) {
+    long g = adss_gl_epoll_wait(epfd, evs, max, timeout);
+    if (g != -4096) return g < 0 ? (int)fail(g) : (int)g;
+    long r = sys4(252 /* epoll_wait */, epfd, (long)evs, max, timeout);
+    return r < 0 ? (int)fail(r) : (int)r;
 }
 
 /* Added for AEmulator Plus (2026-11-15): the ADSS driver's "read 4 bytes, EOVERFLOW + size" probe (see adss.h). Everything but that

@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad sol</string>
     <string name="nav_right">D-pad sağ</string>
     <string name="nav_center">D-pad orta</string>
+    <string name="nav_call">Ara</string>
+    <string name="nav_end_call">Aramayı bitir</string>
     <string name="nav_trackball">İzleme topu</string>
     <string name="nav_trackball_sub">Yuvarlamak için gezinme çubuğunun üstündeki daire üzerinde kaydırın; seçmek için dokunun.</string>
     <string name="nav_dpad_mode">Ok tuşu modu</string>

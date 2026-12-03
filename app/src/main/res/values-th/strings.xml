@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">เก็บการเรียกบริดจ์ GPU 16,000 ครั้งล่าสุดพร้อมข้อผิดพลาด GL และสถานะของการวาดแต่ละครั้งไว้ในหน่วยความจำ แล้วเพิ่มลงในการส่งออกบันทึกเป็น gl-trace.txt ทำให้วาดช้าลงเล็กน้อย จึงปกติควรปิดไว้ เปิดหน้าจอที่วาดผิด แล้วส่งออกบันทึก มีผลเมื่อเริ่มครั้งถัดไป</string>
     <string name="vs_folder_share">แชร์โฟลเดอร์</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">คุณสมบัติการบูตเพิ่มเติม</string>
+    <string name="vs_boot_props_sub">บรรทัดละหนึ่ง key=value ส่งให้ระบบตอนบูตเหมือน bootloader ของโทรศัพท์ (MIUI เลือกชื่อ ภูมิภาค วอลเปเปอร์ และแอปที่ติดตั้งไว้ล่วงหน้าจากค่าเหล่านี้) คัดลอกจากโทรศัพท์จริงด้วย getprop เช่น ro.boot.hwc, ro.boot.hwversion และ ro.boot.product.hardware.sku มีผลในการบูตครั้งถัดไป</string>
+    <string name="vs_wifi_network_n">เครือข่าย %1$d</string>
+    <string name="vs_wifi_extra_dup">ชื่อนี้ถูกใช้โดยเครือข่ายอื่นแล้ว</string>
+    <string name="vs_wifi_extra_remove">ลบออก</string>
+    <string name="vs_wifi_count">จำนวนเครือข่าย</string>
+    <string name="vs_wifi_count_sub">+ เพิ่มเครือข่ายที่ท้าย, − ลบอันสุดท้าย</string>
+    <string name="vs_wifi_security">ความปลอดภัย</string>
+    <string name="vs_wifi_sec_none">ไม่มี (เปิด)</string>
+    <string name="vs_wifi_secure_sub">8–63 ตัวอักษร</string>
+    <string name="vs_wifi_password_need">ใช้ 8–63 ตัวอักษร</string>
+    <string name="vs_wifi_auto">เชื่อมต่ออัตโนมัติ</string>
+    <string name="vs_wifi_auto_sub">เชื่อมต่อเครือข่ายแรกตอนบูต ปิด: VM เริ่มโดยไม่มี Wi-Fi (ไม่มีอินเทอร์เน็ต) จนกว่าคุณจะเชื่อมต่อเครือข่ายในการตั้งค่าของ VM เอง การเปลี่ยนเครือข่ายมีผลขณะ VM ทำงาน</string>
+    <string name="vs_wifi_speed">จำกัดความเร็ว</string>
+    <string name="vs_wifi_speed_hint">เช่น 50</string>
+    <string name="vs_wifi_speed_none">ไม่จำกัด</string>
+    <string name="vs_wifi_speed_set">ความเร็วลิงก์ %1$s</string>
+    <string name="vs_wifi_speed_error">พิมพ์ตัวเลข (สูงสุด 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">นี่คือการอัปเดต A/B (payload.bin) การสร้างอิมเมจ %1$s เก่าใหม่ต้องใช้เฟิร์มแวร์เต็มที่ VM นี้ถูกนำเข้า (OTA zip หรือ payload.bin ของมัน) อ่านเท่านั้นและต้องมีพื้นที่ว่างระหว่างอัปเดต</string>
+    <string name="vs_ota_pick_base">เลือกเฟิร์มแวร์พื้นฐาน…</string>
+    <string name="vs_ota_base_chosen">เลือกเฟิร์มแวร์พื้นฐานแล้ว (แตะเพื่อเปลี่ยน)</string>
+    <string name="vs_wifi_band">แถบความถี่</string>
+    <string name="vs_wifi_standard">มาตรฐาน Wi-Fi</string>
+    <string name="ota_auto_title">อัปเดตระบบ</string>
+    <string name="ota_auto_preparing">กำลังตรวจสอบแพ็กเกจอัปเดต…</string>
+    <string name="ota_auto_working">กำลังติดตั้งอัปเดต… %1$s</string>
+    <string name="ota_auto_failed_title">ไม่สามารถติดตั้งอัปเดตได้</string>
+    <string name="ota_auto_failed">%1$s\n\nระบบถูกปล่อยไว้ตามเดิม</string>
+    <string name="ota_auto_boot">เริ่มระบบ</string>
+    <string name="ota_auto_recovery">เปิด recovery</string>
+    <string name="th_brand_other">แบรนด์อื่น</string>
+    <string name="sk_dpi">ความหนาแน่น (dpi)</string>
+    <string name="sk_dpi_sub">ว่าง = อัตโนมัติ: โทรศัพท์จริงที่สกินนี้ตั้งชื่อตาม ถ้าไม่มีให้ประมาณจากขนาด</string>
+    <string name="sk_dpi_auto">ว่าง = อัตโนมัติ (%1$d dpi สำหรับขนาดนี้)</string>
+    <string name="sk_cutout">รอยบากกล้อง</string>
+    <string name="sk_cutout_none">ไม่มี</string>
+    <string name="sk_cutout_notch">รอยบาก (iPhone X)</string>
+    <string name="sk_cutout_punch_center">เจาะรูกลาง (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">เจาะรูซ้าย (Galaxy S10)</string>
+    <string name="sk_cutout_drop">รอยบากหยดน้ำ</string>
+    <string name="sk_overlay_pick">ภาพซ้อนทับ…</string>
+    <string name="sk_overlay_remove">ลบภาพซ้อนทับ</string>
+    <string name="sk_overlay_note">PNG ที่มีส่วนโปร่งใส ยืดทับบนหน้าจอระบบของสกินนี้และวาดหลังรอยบาก เป็นเพียงภาพวาด: ระบบยังมองเห็นหน้าจอเต็ม</string>
+    <string name="nav_dock">เทียบแถบปุ่มลอย</string>
+    <string name="vs_sec_emulation">การจำลอง</string>
+    <string name="vs_sec_memory">หน่วยความจำ</string>
+    <string name="vs_sec_os_behavior">พฤติกรรมระบบปฏิบัติการ</string>
+    <string name="vs_sec_hardware">ฮาร์ดแวร์</string>
+    <string name="vs_sec_os_image">อิมเมจระบบปฏิบัติการ</string>
+    <string name="vs_sec_input">อินพุต</string>
+    <string name="vs_sec_debug">ดีบัก</string>
+    <string name="vs_vpn">แอป VPN</string>
+    <string name="vs_vpn_sub">อนุญาตให้แอป VPN ในระบบสร้างอุโมงค์ของตนเอง ขณะอุโมงค์ทำงาน TCP, UDP และ DNS (IPv4 และ IPv6) จะผ่านอุโมงค์ ปิดขณะเปิดดีบักเกอร์ HTTP มีผลในการเริ่มเต็มครั้งถัดไป</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">อัตโนมัติ</string>
+
+    <string name="setting_btn_export">ส่งออก…</string>
+
+    <string name="setting_btn_import">นำเข้า…</string>
+
+    <string name="setting_btn_browse">เรียกดู…</string>
+
+    <string name="setting_btn_reset">รีเซ็ต…</string>
+
+    <string name="vm_export_sub">บันทึก VM นี้เป็นไฟล์ ‎.aessvm‎ ที่คุณสำรองข้อมูลหรือย้ายไปยังอุปกรณ์อื่นได้ คุณเลือกเองว่าจะรวมระบบ การตั้งค่า VM และข้อมูลผู้ใช้หรือไม่</string>
+
+    <string name="vm_import_settings_sub">โหลดการตั้งค่า VM จากไฟล์ ‎.aessvm‎ เข้า VM นี้ เฟิร์มแวร์และข้อมูลของ VM นี้ไม่เปลี่ยน</string>
+
+    <string name="vmf_browse_sub">ดูไฟล์ภายใน VM นี้ คัดลอกไปยังอุปกรณ์ของคุณ เพิ่มไฟล์จากอุปกรณ์ และสร้าง เปลี่ยนชื่อ หรือลบไฟล์และโฟลเดอร์</string>
+
+    <string name="vm_reset_sub">ลบแอปของผู้ใช้ guest บัญชี การตั้งค่า และข้อมูลภายใน (‎/data‎ และ ‎/cache‎) อย่างถาวร เฟิร์มแวร์ การตั้งค่า VM และโฟลเดอร์ SD การ์ดที่แชร์ไว้จะยังอยู่ ปิด VM ก่อน</string>
+
+    <string name="vmf_import_host">นำเข้าไฟล์จากอุปกรณ์</string>
+
+    <string name="vmf_importing">กำลังนำเข้าไฟล์…</string>
+
+    <string name="vmf_import_destination">ไฟล์จะถูกคัดลอกเข้า VM ที่ ‎/data/local/tmp‎ หยุด VM ที่ทำงานอยู่ทั้งหมดก่อน</string>
+
+    <string name="vmf_import_done">นำเข้าไฟล์ %1$d ไฟล์</string>
+
+    <string name="vs_skin">สกินหน้าจอ</string>
+
+    <string name="vs_skin_default">สกินเริ่มต้น: %1$s</string>
+
+    <string name="vs_skin_size">หน้าจอ guest เริ่มต้น: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">ความละเอียดของสกิน (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">ความละเอียดของสกิน (สกินนี้ไม่ได้ระบุไว้)</string>
+
+    <string name="th_vm_title">สกินสำหรับ VM นี้</string>
+
+    <string name="th_vm_sub">เลือกสกินอุปกรณ์สำหรับ VM นี้เท่านั้น หรือคงสกินเริ่มต้น สกินจะตั้งหน้าจอ guest ให้ตรงกับความละเอียดของมือถือหรือแท็บเล็ตที่แสดง</string>
+
+    <string name="th_vm_default">สกินเริ่มต้น</string>
+
+    <string name="th_vm_default_sub">ตอนนี้: %1$s (เลือกในการตั้งค่าแอป)</string>
+
+    <string name="th_default_hint">นี่คือสกินเริ่มต้นของทุก VM โดย VM แต่ละตัวสามารถใช้สกินของตัวเองได้ในการตั้งค่า สกินแต่ละอันจะระบุขนาดหน้าจอ guest ของอุปกรณ์จริงที่แสดง</string>
+
+    <string name="vi_mouse">เมาส์</string>
+
+    <string name="vi_mouse_sub">ทัชแพดจำลองแทนที่หน้าจอสัมผัส: หน้าจอกลายเป็นแผ่นรองเมาส์ มีผลในการบูตเต็มครั้งถัดไป</string>
+
+    <string name="vi_keyboard_sub">คีย์บอร์ดฮาร์ดแวร์จำลองและปุ่มคีย์บอร์ด (หรือปุ่มที่สกินวาด) การสัมผัสและเมาส์ยังคงเดิม มีผลในการบูตเต็มครั้งถัดไป</string>
+
+    <string name="sk_key_mode">สลับโหมดการแสดงผล</string>
+
+    <string name="sk_key_mode_short">โหมด</string>
+
+    <string name="sk_key_spen">สวิตช์ S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">ปุ่มด้านข้าง S-Pen</string>
+
+    <string name="sk_key_spen_button_short">ปุ่มปากกา</string>
+
+    <string name="sk_keys_keyboard">ปุ่มคีย์บอร์ด</string>
+
+    <string name="sk_keys_keypad">ปุ่มแป้นตัวเลข</string>
+
+    <string name="sk_keys_gamepad">ปุ่มเกมแพด (Xperia Play)</string>
+
+    <string name="sk_keys_back">ย้อนกลับ</string>
+
+    <string name="sk_mode_n">โหมด %1$d</string>
+
+    <string name="sk_mode_add">เพิ่มโหมดการแสดงผลที่สอง</string>
+
+    <string name="sk_mode_remove">ลบโหมดการแสดงผลที่สอง</string>
+
+    <string name="sk_pad_sub">เลือกปุ่ม แล้วลากกรอบสีเหลืองไปวางทับในรูป ทำงานขณะที่วิธีป้อนข้อมูลนั้นเปิดอยู่ในการตั้งค่าของเครื่อง หน้าต่างลอยของมันจะไม่เปิด</string>
+
+    <string name="sk_help">ช่วยเหลือ</string>
+
+    <string name="sk_help_next">ถัดไป</string>
+
+    <string name="sk_help_done">เสร็จ</string>
+
+    <string name="sk_help_skip">ข้าม</string>
+
+    <string name="sk_help_page">%1$d จาก %2$d</string>
+
+    <string name="sk_help_1_t">1. เพิ่มรูปโทรศัพท์</string>
+
+    <string name="sk_help_2_t">2. ปรับหน้าจอให้พอดี</string>
+
+    <string name="sk_help_3_t">3. ความละเอียดและความหนาแน่น</string>
+
+    <string name="sk_help_4_t">4. ปุ่มบนรูป</string>
+
+    <string name="sk_help_5_t">5. LED, รอยตัด และสไตล์</string>
+
+    <string name="sk_help_6_t">6. โหมดการแสดงผลที่สอง (ไม่บังคับ)</string>
+
+    <string name="sk_help_1">แตะ "เพิ่ม PNG ใหม่" (มุมขวาล่าง) แล้วเลือกรูปโทรศัพท์ PNG ที่หน้าจอโปร่งใสได้ผลดีที่สุด แอปจะพยายามหาหน้าจอเอง</string>
+
+    <string name="sk_help_2">พื้นที่สีน้ำเงินคือที่แสดงหน้าจอ guest ลากเพื่อย้าย ลากจุดสีขาวที่มุมเพื่อเปลี่ยนขนาด "หาหน้าจออัตโนมัติ" ในเมนู ⋮ จะลองอีกครั้ง</string>
+
+    <string name="sk_help_3">แตะ "เลือกความละเอียด" (มุมซ้ายล่าง) แล้วตั้งขนาดหน้าจอและ dpi ของโทรศัพท์ในรูป พื้นที่สีน้ำเงินจะคงรูปนี้ไว้ขณะเปลี่ยนขนาด เว้น dpi ว่างไว้เพื่อใช้ค่าอัตโนมัติ</string>
+
+    <string name="fb_title_save">บันทึกในโฟลเดอร์</string>
+
+    <string name="fb_file_name">ชื่อไฟล์</string>
+
+    <string name="fb_replace_title">แทนที่ไฟล์หรือไม่</string>
+
+    <string name="fb_replace_text">%1$s มีอยู่ในโฟลเดอร์นี้แล้ว แทนที่หรือไม่</string>
+
+    <string name="fb_replace">แทนที่</string>
+
+    <string name="fb_not_writable">โฟลเดอร์นี้เขียนไม่ได้ เลือกโฟลเดอร์อื่น</string>
+
+    <string name="fb_search_truncated">แสดงผลลัพธ์ตรงกัน %1$d รายการแรก พิมพ์ชื่อเพิ่มเพื่อจำกัดการค้นหา</string>
+
+    <string name="m_install_app">ติดตั้งแอปจากโทรศัพท์…</string>
+
+    <string name="m_install_app_sub">คัดลอก APK ของแอปที่ติดตั้งอยู่ในโทรศัพท์นี้เข้าสู่ระบบแล้วติดตั้ง</string>
+
+    <string name="m_install_app_title">เลือกแอปจากโทรศัพท์นี้</string>
+
+    <string name="m_install_app_search">ค้นหาแอป</string>
+
+    <string name="m_install_app_empty">ไม่พบแอป</string>
+
+    <string name="m_install_app_done">ติดตั้ง %1$s แล้ว</string>
+
+    <string name="m_install_app_start">กำลังติดตั้ง %1$s…</string>
+
+    <string name="m_install_app_no_apk">อ่าน APK ของแอปนี้ไม่ได้</string>
+
+    <string name="m_install_obb">กำลังคัดลอกข้อมูลเกม…</string>
+
+    <string name="m_install_bundle_empty">ไม่พบ APK ที่ติดตั้งได้ในไฟล์นี้</string>
+
+    <string name="m_install_bundle_needs_api21">ไฟล์นี้แบ่งเป็นหลาย APK และต้องใช้ Android 5.0 หรือใหม่กว่า</string>
+
+    <string name="m_install_abi_hint">ไลบรารีเนทีฟของแอป (%1$s) ไม่ตรงกับระบบนี้ จึงอาจไม่ทำงาน</string>
+
+    <string name="catalog_search">ค้นหา ROM</string>
+
+    <string name="catalog_search_hint">ชื่อ เวอร์ชัน ผู้เขียน คำอธิบาย</string>
+
+    <string name="catalog_search_close">ปิดการค้นหา</string>
+
+    <string name="catalog_search_clear">ล้างการค้นหา</string>
+
+    <string name="catalog_search_empty">ไม่มี ROM ที่ตรงกับการค้นหาของคุณ</string>
+
+    <string name="vmf_add_from_device">เพิ่มไฟล์จากอุปกรณ์</string>
+
+    <string name="vmf_replace_from_device">แทนที่จากอุปกรณ์</string>
+
+    <string name="vmf_replace_confirm_title">แทนที่ไฟล์หรือไม่</string>
+
+    <string name="vmf_replace_confirm">แทนที่ «%1$s» ใน VM ด้วย «%2$s» จากอุปกรณ์หรือไม่ เนื้อหาเดิมจะหายไป</string>
+
+    <string name="vmf_result_added">เพิ่มแล้ว: %1$d ชื่อที่ถูกใช้ไปแล้วได้รับหมายเลข</string>
+
+    <string name="vmf_result_replaced">แทนที่ «%1$s» แล้ว</string>
+
+    <string name="vmf_working_add">กำลังเพิ่ม…</string>
+
+    <string name="vmf_working_replace">กำลังแทนที่…</string>
+
+    <string name="sk_help_6">"เพิ่มโหมดการแสดงผลที่สอง" ในเมนู ⋮ ทำให้สกินมีอีกลุค เช่น คีย์บอร์ดที่เลื่อนออก หรือมือถือพับที่กางออก สลับโหมด 1 และโหมด 2 ด้วยชิปเพื่อแก้ไขแต่ละอัน และเพิ่มปุ่ม "สลับโหมดการแสดงผล" ให้แต่ละอันเพื่อให้ VM สลับได้ เสร็จแล้วแตะบันทึก คำแนะนำนี้อยู่หลัง ? ด้านบนเสมอ</string>
+
+    <string name="vmf_replace_not_file">แทนที่ได้เฉพาะไฟล์ปกติ</string>
+
+    <string name="vi_xperia_play_sub">ลงทะเบียนสวิตช์สไลเดอร์ Xperia Play ใน guest และเพิ่มปุ่มในแถบนำทางที่เลื่อนแป้นตัวเลขออกและเข้า ขณะเลื่อนออก เกมแพดลอยจะส่งปุ่มไปยัง guest และเฟิร์มแวร์มองเห็นสไลเดอร์เปิดอยู่ (ข้ามหน้าจอล็อก) ไม่จำลองทัชแพดอนาล็อก ใช้ได้เฉพาะ R800 ต้องรีสตาร์ท VM เต็มรูปแบบ</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d ผลลัพธ์</item>
+        <item quantity="other">%d ผลลัพธ์</item>
+    </plurals>
+
+    <string name="sk_help_4">จากเมนู ⋮ เลือก "เพิ่มปุ่มฮาร์ดแวร์": Back, Home, คีย์บอร์ด, แป้นตัวเลข, เกมแพด หรือสวิตช์ S-Pen จะมีกรอบสีเหลืองใต้หน้าจอ ลากไปทับปุ่มในรูปและปรับขนาด การแตะจุดนั้นใน VM จะกดปุ่ม และหน้าต่างลอยของมันจะไม่แสดง แตะกรอบเพื่อเลือก แล้ว "ลบปุ่มที่เลือก"</string>
+
+    <string name="sk_help_5">ลากจุด LED สีแดงไปยังตำแหน่งไฟแจ้งเตือนของโทรศัพท์ ไอคอนสไลเดอร์ (มุมขวาล่าง) เปิดสี มุมหน้าจอ รอยตัดกล้อง และภาพซ้อนทับ</string>
+
+    <string name="vi_xperia_play">สไลเดอร์และเกมแพด Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">เลื่อนเกมแพด Xperia Play ออก</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">ตัวเรนเดอร์ Vulkan</string>
+    <string name="vs_vulkan_sub">ให้ผู้เยี่ยม Android 7.0 ขึ้นไปแบบ 64 บิตมีไดรเวอร์ Vulkan 1.0 ที่ทำงานบน GPU ของโทรศัพท์ เป็นฟีเจอร์ทดลอง: ยังไม่เคยทดสอบบนโทรศัพท์จริง มีผลเมื่อเริ่มต้นครั้งถัดไป</string>
+    <string name="vs_wifi_emulated_ssid_sub">สูงสุด 32 หน่วย UTF-16 หรือ 96 ไบต์ UTF-8 สำหรับชื่อ Unicode บางชื่อ</string>
+    <string name="m_sms_sender_hint">ป้อนหมายเลขโทรศัพท์หรือชื่อผู้ส่ง ชื่อที่เกินขีดจำกัดของโมเด็มจะเข้ากล่องจดหมายเข้าของผู้เยี่ยมโดยตรง</string>
+    <string name="m_sms_inbox_saved">เพิ่ม SMS ลงในกล่องจดหมายเข้าของผู้เยี่ยมแล้ว</string>
 </resources>

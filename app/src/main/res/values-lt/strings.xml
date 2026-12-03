@@ -590,4 +590,265 @@
     <string name="vs_gl_trace_sub">Laiko atmintyje paskutinius 16 000 GPU tilto kvietimų su GL klaida ir kiekvieno piešimo būsena ir prideda juos prie žurnalų eksporto kaip gl-trace.txt. Šiek tiek sulėtina piešimą, todėl paprastai palikite išjungtą. Atidarykite blogai piešiamą ekraną, tada eksportuokite žurnalus. Įsigalioja kitą kartą paleidus.</string>
     <string name="vs_folder_share">Aplanko bendrinimas</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Papildomos paleidimo savybės</string>
+    <string name="vs_boot_props_sub">Viena key=value eilutėje, perduodama sistemai paleidžiant kaip telefono bootloader (MIUI pagal juos renkasi pavadinimą, regioną, ekrano fonus ir iš anksto įdiegtas programas). Nusikopijuokite iš tikro telefono su getprop, pvz., ro.boot.hwc, ro.boot.hwversion ir ro.boot.product.hardware.sku. Taikoma kitą paleidimą.</string>
+    <string name="vs_wifi_network_n">Tinklas %1$d</string>
+    <string name="vs_wifi_extra_dup">Šį pavadinimą jau naudoja kitas tinklas</string>
+    <string name="vs_wifi_extra_remove">Pašalinti</string>
+    <string name="vs_wifi_count">Tinklų skaičius</string>
+    <string name="vs_wifi_count_sub">+ prideda tinklą gale, − pašalina paskutinį</string>
+    <string name="vs_wifi_security">Saugumas</string>
+    <string name="vs_wifi_sec_none">Nėra (atviras)</string>
+    <string name="vs_wifi_secure_sub">8–63 simboliai</string>
+    <string name="vs_wifi_password_need">Naudokite 8–63 simbolius</string>
+    <string name="vs_wifi_auto">Jungtis automatiškai</string>
+    <string name="vs_wifi_auto_sub">Paleidžiant prisijungia prie pirmojo tinklo. Išjungta: VM paleidžiama be Wi-Fi (be interneto), kol prisijungsite prie kurio nors jo nustatymuose. Tinklų pakeitimai galioja VM veikimo metu.</string>
+    <string name="vs_wifi_speed">Greičio ribojimas</string>
+    <string name="vs_wifi_speed_hint">pvz. 50</string>
+    <string name="vs_wifi_speed_none">Neribojama</string>
+    <string name="vs_wifi_speed_set">Ryšio greitis %1$s</string>
+    <string name="vs_wifi_speed_error">Įveskite skaičių (iki 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Tai A/B atnaujinimas (payload.bin). Norint atkurti seną %1$s vaizdą, programai reikia visos programinės aparatinės įrangos, iš kurios buvo importuota ši VM (jos OTA zip arba payload.bin). Ji tik skaitoma ir atnaujinimo metu reikia laisvos vietos.</string>
+    <string name="vs_ota_pick_base">Pasirinkti bazinę programinę aparatinę įrangą…</string>
+    <string name="vs_ota_base_chosen">Bazinė programinė įranga pasirinkta (pakeisti – bakstelėkite)</string>
+    <string name="vs_wifi_band">Dažnių juosta</string>
+    <string name="vs_wifi_standard">Wi-Fi standartas</string>
+    <string name="ota_auto_title">Sistemos naujinimas</string>
+    <string name="ota_auto_preparing">Tikrinamas naujinimo paketas…</string>
+    <string name="ota_auto_working">Įdiegiamas naujinimas… %1$s</string>
+    <string name="ota_auto_failed_title">Naujinimo įdiegti nepavyko</string>
+    <string name="ota_auto_failed">%1$s\n\nSistema liko nepakeista.</string>
+    <string name="ota_auto_boot">Paleisti sistemą</string>
+    <string name="ota_auto_recovery">Atidaryti recovery</string>
+    <string name="th_brand_other">Kiti prekės ženklai</string>
+    <string name="sk_dpi">Tankis (dpi)</string>
+    <string name="sk_dpi_sub">Tuščia = automatiškai: tikrasis telefonas, kurio vardu šis skin pavadintas, kitu atveju įvertinimas pagal dydį.</string>
+    <string name="sk_dpi_auto">Tuščia = automatiškai (šiam dydžiui %1$d dpi).</string>
+    <string name="sk_cutout">Kameros išpjova</string>
+    <string name="sk_cutout_none">Nėra</string>
+    <string name="sk_cutout_notch">Įpjova (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Skylė centre (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Skylė kairėje (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Lašo formos įpjova</string>
+    <string name="sk_overlay_pick">Uždėjimo paveikslas…</string>
+    <string name="sk_overlay_remove">Pašalinti uždėjimą</string>
+    <string name="sk_overlay_note">PNG su permatomomis sritimis, ištemptas virš šio skin sistemos ekrano ir nupieštas po išpjovos. Tik piešinys: sistema vis dar mato visą ekraną.</string>
+    <string name="nav_dock">Prijungti plūduriuojančią mygtukų juostą</string>
+    <string name="vs_sec_emulation">Emuliavimas</string>
+    <string name="vs_sec_memory">Atmintis</string>
+    <string name="vs_sec_os_behavior">OS elgsena</string>
+    <string name="vs_sec_hardware">Aparatinė įranga</string>
+    <string name="vs_sec_os_image">OS vaizdas</string>
+    <string name="vs_sec_input">Įvestis</string>
+    <string name="vs_sec_debug">Derinimas</string>
+    <string name="vs_vpn">VPN programėlės</string>
+    <string name="vs_vpn_sub">Leidžia sistemos viduje esančiai VPN programėlei susikurti savo tunelį. Kol tunelis aktyvus, TCP, UDP ir DNS (IPv4 ir IPv6) eina per jį. Išjungta, kol įjungtas HTTP derintuvas. Taikoma kitą pilną paleidimą.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automatiškai</string>
+
+    <string name="setting_btn_export">Eksportuoti…</string>
+
+    <string name="setting_btn_import">Importuoti…</string>
+
+    <string name="setting_btn_browse">Naršyti…</string>
+
+    <string name="setting_btn_reset">Atkurti…</string>
+
+    <string name="vm_export_sub">Išsaugokite šį VM kaip ‎.aessvm‎ failą, kurį galite pasidaryti atsarginę kopiją arba perkelti į kitą įrenginį. Ar įtraukti sistemą, VM nustatymus ir naudotojo duomenis, sprendžiate jūs.</string>
+
+    <string name="vm_import_settings_sub">Įkelkite VM nustatymus iš ‎.aessvm‎ failo į šį VM. Šio VM programinė įranga ir duomenys nesikeičia.</string>
+
+    <string name="vmf_browse_sub">Naršykite šio VM failus. Nukopijuokite juos į savo įrenginį, pridėkite failų iš įrenginio ir kurkite, pervadinkite arba trinkite failus ir aplankus.</string>
+
+    <string name="vm_reset_sub">Negrįžtamai ištrina svečio programas, paskyras, nustatymus ir vidinius duomenis (‎/data‎ ir ‎/cache‎). Programinė įranga, VM nustatymai ir bendras SD kortelės aplankas lieka. Pirmiausia išjunkite VM.</string>
+
+    <string name="vmf_import_host">Importuoti failus iš įrenginio</string>
+
+    <string name="vmf_importing">Importuojami failai…</string>
+
+    <string name="vmf_import_destination">Failai nukopijuojami į VM katalogą ‎/data/local/tmp‎. Pirmiausia sustabdykite visas veikiančias VM.</string>
+
+    <string name="vmf_import_done">Importuota failų: %1$d.</string>
+
+    <string name="vs_skin">Ekrano išvaizda</string>
+
+    <string name="vs_skin_default">Numatytasis stilius: %1$s</string>
+
+    <string name="vs_skin_size">Numatytasis svečio ekranas: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Stiliaus raiška (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Stiliaus raiška (šis stilius nenurodo)</string>
+
+    <string name="th_vm_title">Šio VM stilius</string>
+
+    <string name="th_vm_sub">Pasirinkite įrenginio stilių tik šiam VM arba palikite numatytąjį. Stilius nustato svečio ekraną į rodomo telefono ar planšetinio kompiuterio raišką.</string>
+
+    <string name="th_vm_default">Numatytasis stilius</string>
+
+    <string name="th_vm_default_sub">Dabar: %1$s (pasirinkta programos nustatymuose)</string>
+
+    <string name="th_default_hint">Tai kiekvieno VM numatytasis stilius; VM gali savo nustatymuose nešioti savo stilių. Kiekvienas stilius nurodo rodomo tikro įrenginio svečio ekrano dydį.</string>
+
+    <string name="vi_mouse">Pelė</string>
+
+    <string name="vi_mouse_sub">Emuliuojamas jutiklinis kilimėlis pakeičia jutiklinį ekraną: ekranas tampa pelės kilimėliu. Taikoma kitą visišką įkrovimą.</string>
+
+    <string name="vi_keyboard_sub">Emuliuojama aparatinė klaviatūra ir klaviatūros mygtukas (arba klavišai, kuriuos piešia stilius). Jutiklis ir pelė lieka tokie pat. Taikoma kitą visišką įkrovimą.</string>
+
+    <string name="sk_key_mode">Keisti ekrano režimą</string>
+
+    <string name="sk_key_mode_short">Režimas</string>
+
+    <string name="sk_key_spen">S-Pen jungiklis</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen šoninis mygtukas</string>
+
+    <string name="sk_key_spen_button_short">Plunksnos mygtukas</string>
+
+    <string name="sk_keys_keyboard">Klaviatūros klavišai</string>
+
+    <string name="sk_keys_keypad">Skaičių klaviatūros klavišai</string>
+
+    <string name="sk_keys_gamepad">Žaidimų pulto klavišai (Xperia Play)</string>
+
+    <string name="sk_keys_back">Atgal</string>
+
+    <string name="sk_mode_n">Režimas %1$d</string>
+
+    <string name="sk_mode_add">Pridėti antrą ekrano režimą</string>
+
+    <string name="sk_mode_remove">Pašalinti antrą ekrano režimą</string>
+
+    <string name="sk_pad_sub">Pasirinkite klavišą, tada tempkite geltoną rėmelį ant jo paveikslėlyje. Veikia, kol tas įvesties būdas įjungtas įrenginio nustatymuose; jo slankusis langas nesidaro.</string>
+
+    <string name="sk_help">Pagalba</string>
+
+    <string name="sk_help_next">Toliau</string>
+
+    <string name="sk_help_done">Atlikta</string>
+
+    <string name="sk_help_skip">Praleisti</string>
+
+    <string name="sk_help_page">%1$d iš %2$d</string>
+
+    <string name="sk_help_1_t">1. Pridėkite telefono nuotrauką</string>
+
+    <string name="sk_help_2_t">2. Sulygiuokite ekraną</string>
+
+    <string name="sk_help_3_t">3. Raiška ir tankis</string>
+
+    <string name="sk_help_4_t">4. Klavišai paveikslėlyje</string>
+
+    <string name="sk_help_5_t">5. LED, išpjova ir stilius</string>
+
+    <string name="sk_help_6_t">6. Antras ekrano režimas (pasirinktinai)</string>
+
+    <string name="sk_help_1">Palieskite „Pridėti naują PNG“ (apačioje dešinėje) ir pasirinkite telefono nuotrauką. Geriausiai tinka PNG su permatomu ekranu. Programa bando pati rasti ekraną.</string>
+
+    <string name="sk_help_2">Mėlyna sritis – vieta, kur rodomas svečio ekranas. Tempkite ją perkelti, tempkite baltą kampo tašką dydžiui keisti. ⋮ meniu „Rasti ekraną automatiškai“ bando dar kartą.</string>
+
+    <string name="sk_help_3">Palieskite „Pasirinkti raišką“ (apačioje kairėje) ir nustatykite paveikslėlyje esančio telefono ekrano dydį ir dpi. Mėlyna sritis išlaiko šią formą keičiant dydį. Palikite dpi tuščią automatiniam dydžiui.</string>
+
+    <string name="fb_title_save">Išsaugoti į aplanką</string>
+
+    <string name="fb_file_name">Failo pavadinimas</string>
+
+    <string name="fb_replace_title">Pakeisti failą?</string>
+
+    <string name="fb_replace_text">%1$s jau yra šiame aplanke. Pakeisti?</string>
+
+    <string name="fb_replace">Pakeisti</string>
+
+    <string name="fb_not_writable">Į šį aplanką negalima rašyti. Pasirinkite kitą.</string>
+
+    <string name="fb_search_truncated">Rodomi pirmieji %1$d atitikmenys. Įveskite daugiau pavadinimo, kad susiaurintumėte paiešką.</string>
+
+    <string name="m_install_app">Įdiegti programą iš telefono…</string>
+
+    <string name="m_install_app_sub">Nukopijuokite šiame telefone jau įdiegtos programos APK į sistemą ir įdiekite.</string>
+
+    <string name="m_install_app_title">Pasirinkite programą iš šio telefono</string>
+
+    <string name="m_install_app_search">Ieškoti programų</string>
+
+    <string name="m_install_app_empty">Programų nerasta</string>
+
+    <string name="m_install_app_done">%1$s įdiegta</string>
+
+    <string name="m_install_app_start">Įdiegiama %1$s…</string>
+
+    <string name="m_install_app_no_apk">Šios programos APK nuskaitomas</string>
+
+    <string name="m_install_obb">Kopijuojami žaidimo duomenys…</string>
+
+    <string name="m_install_bundle_empty">Šiame faile nėra įdiegiamo APK</string>
+
+    <string name="m_install_bundle_needs_api21">Šis failas padalintas į kelis APK ir reikalauja Android 5.0 ar naujesnės</string>
+
+    <string name="m_install_abi_hint">Programos vietinės bibliotekos (%1$s) neatitinka šios sistemos, todėl ji gali neveikti.</string>
+
+    <string name="catalog_search">Ieškoti ROM</string>
+
+    <string name="catalog_search_hint">Pavadinimas, versija, autorius, aprašymas</string>
+
+    <string name="catalog_search_close">Uždaryti paiešką</string>
+
+    <string name="catalog_search_clear">Išvalyti paiešką</string>
+
+    <string name="catalog_search_empty">Joks ROM neatitinka paieškos.</string>
+
+    <string name="vmf_add_from_device">Pridėti failą iš įrenginio</string>
+
+    <string name="vmf_replace_from_device">Pakeisti iš įrenginio</string>
+
+    <string name="vmf_replace_confirm_title">Pakeisti failą?</string>
+
+    <string name="vmf_replace_confirm">Pakeisti VM esančią „%1$s“ į „%2$s“ iš įrenginio? Senas turinys bus prarastas.</string>
+
+    <string name="vmf_result_added">Pridėta: %1$d. Užimtas pavadinimas gavo numerį.</string>
+
+    <string name="vmf_result_replaced">Pakeista: „%1$s“.</string>
+
+    <string name="vmf_working_add">Pridedama…</string>
+
+    <string name="vmf_working_replace">Pakeičiama…</string>
+
+    <string name="sk_help_6">⋮ meniu „Pridėti antrą ekrano režimą“ suteikia stiliui kitą išvaizdą, pvz., ištrauktą klaviatūrą ar atidarytą lankstomą įrenginį. Perjunginėkite 1 ir 2 režimus su lustais, kad redaguotumėte kiekvieną, ir pridėkite kiekvienam klavišą „Keisti ekrano režimą“, kad VM galėtų perjungti. Baigę bakstelėkite Išsaugoti. Ši pagalba visada yra už ? viršuje.</string>
+
+    <string name="vmf_replace_not_file">Pakeisti galima tik įprastą failą.</string>
+
+    <string name="vi_xperia_play_sub">Užregistruoja Xperia Play slankiklio jungiklį svečio viduje ir prideda navigacijos juostoje mygtuką, kuris išstumia ir įstumia skaičių klaviatūrą. Kol ji išstumta, slankusis žaidimų pultas siunčia savo klavišus svečiui ir programinė įranga mato slankiklį atidarytą (spyną apeinama). Analoginiai jutikliniai kilimėliai nemodeliuojami. Tik R800; reikia visiško VM perkrovimo.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d rezultatas</item>
+        <item quantity="other">%d rezultatų</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ meniu pasirinkite „Pridėti aparatinės įrangos klavišą“: Back, Home, klaviatūra, skaičių klaviatūra, žaidimų pultas arba S-Pen jungiklis. Po ekranu atsiranda geltonas rėmelis: tempkite jį ant paveikslėlyje esančio mygtuko ir pakeiskite dydį. Palietus tą vietą VM, paspaudžiamas klavišas, o jo slankusis langas nerodomas. Bakstelėkite rėmelį, kad pasirinktumėte, tada „Pašalinti pasirinktą klavišą“.</string>
+
+    <string name="sk_help_5">Tempkite raudoną LED tašką ten, kur yra telefono pranešimų šviesos diodas. Slankiklių piktograma (apačioje dešinėje) atidaro spalvas, ekrano kampus, fotoaparato išpjovą ir perdangos paveikslėlį.</string>
+
+    <string name="vi_xperia_play">Xperia Play slankiklis ir žaidimų pultas</string>
+
+    <string name="vi_xperia_play_toggle">Išstumti Xperia Play žaidimų pultą</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">„Vulkan“ atvaizdavimo priemonė</string>
+    <string name="vs_vulkan_sub">Suteikia 64 bitų „Android 7.0+“ svečiams „Vulkan 1.0“ tvarkyklę, veikiančią telefono GPU. Eksperimentinė: dar neišbandyta tikrame telefone. Įsigalioja kitą kartą paleidus.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Iki 32 UTF-16 vienetų arba 96 UTF-8 baitų kai kuriems „Unicode“ pavadinimams</string>
+    <string name="m_sms_sender_hint">Įveskite telefono numerį arba siuntėjo vardą. Vardai, viršijantys modemo ribas, patenka tiesiai į svečio gautuosius.</string>
+    <string name="m_sms_inbox_saved">SMS pridėta prie svečio gautųjų</string>
 </resources>

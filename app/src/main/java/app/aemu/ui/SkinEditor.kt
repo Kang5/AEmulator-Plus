@@ -100,6 +100,7 @@ import app.aemu.core.SkinMode
 import app.aemu.core.SkinPads
 import app.aemu.core.SkinPoint
 import app.aemu.core.SkinRect
+import app.aemu.core.SkinTurns
 import app.aemu.core.VmTheme
 import app.aemu.core.localizedError
 import app.aemu.core.userMessage
@@ -107,7 +108,8 @@ import app.aemu.core.VmThemes
 
 /** Keys a skin can carry: the ones phones of the Android 2.x-4.x era had as real buttons. */
 private val SKIN_KEYS = listOf(NavButton.BACK, NavButton.HOME, NavButton.MENU, NavButton.RECENTS, NavButton.SEARCH,
-    NavButton.POWER, NavButton.VOLUME_UP, NavButton.VOLUME_DOWN, NavButton.CENTER)
+    NavButton.POWER, NavButton.VOLUME_UP, NavButton.VOLUME_DOWN, NavButton.CENTER,
+    NavButton.CALL, NavButton.END_CALL)
 
 /** The picture of a theme, decoded at most [maxWidth] wide; null when there is none or it cannot be read. */
 private fun decode(path: String?, maxWidth: Int): Bitmap? = path?.let { p ->
@@ -118,6 +120,14 @@ private fun decode(path: String?, maxWidth: Int): Bitmap? = path?.let { p ->
         while (o.outWidth / (sample * 2) >= maxWidth) sample *= 2
         BitmapFactory.decodeFile(p, BitmapFactory.Options().apply { inSampleSize = sample })
     }.getOrNull()
+}
+
+/** The theme with a square guest screen, which is what a fully round display has (the screen area follows on [bitmap]). */
+private fun squaredForRound(t: VmTheme, bitmap: Bitmap?): VmTheme {
+    val side = if (t.skinWidth > 0 && t.skinHeight > 0) minOf(t.skinWidth, t.skinHeight) else 480
+    val screen = t.skinScreen
+    return t.copy(skinWidth = side, skinHeight = side,
+        skinScreen = if (screen != null && bitmap != null) DeviceSkin.withAspect(screen, side, side, bitmap.width, bitmap.height) else screen)
 }
 
 /** The screen of a phone picture, found on a small copy of it (see [DeviceSkin.findScreen]). */
@@ -180,12 +190,31 @@ internal fun ThemeEditor(initial: VmTheme, onCancel: () -> Unit, onSave: (VmThem
         val b = bitmap ?: return
         val found = detectScreen(b)
         if (found != null) {
-            t = t.copy(skinScreen = if (t.skinWidth > 0) DeviceSkin.withAspect(found, t.skinWidth, t.skinHeight, b.width, b.height) else found)
+            val (sw, sh) = SkinTurns.seen(t.skinWidth, t.skinHeight, t.skinRotation)
+            t = t.copy(skinScreen = if (t.skinWidth > 0) DeviceSkin.withAspect(found, sw, sh, b.width, b.height) else found)
             if (announce) toast(ctx, ctx.getString(R.string.sk_found))
         } else {
             if (t.skinScreen == null) t = t.copy(skinScreen = SkinRect.DEFAULT_SCREEN)
             toast(ctx, ctx.getString(R.string.sk_not_found))
         }
+    }
+
+    /** A change from the Style sheet. A round display makes the guest screen square; turning the display a quarter swaps the shape the screen area keeps. */
+    fun applyStyle(n: VmTheme) {
+        var next = n
+        // software buttons mode: the skin's own Back / Home / Menu zones go, on both looks (the other look waits in [stash])
+        if (next.skinSoftButtons && !t.skinSoftButtons) {
+            next = next.withSoftButtons()
+            stash = stash?.let { s -> s.copy(skinKeys = s.skinKeys.filter { it.action !is SkinAction.Nav }) }
+            selected = -1
+        }
+        if (next.skinRound && !t.skinRound) next = squaredForRound(next, bitmap)
+        if (next.skinTurns % 2 != t.skinTurns % 2 && next.skinWidth > 0) {
+            val (sw, sh) = SkinTurns.seen(next.skinWidth, next.skinHeight, next.skinRotation)
+            val b = bitmap; val screen = next.skinScreen
+            if (screen != null && b != null) next = next.copy(skinScreen = DeviceSkin.withAspect(screen, sw, sh, b.width, b.height))
+        }
+        t = next
     }
 
     var pendingDetect by remember { mutableStateOf(false) }
@@ -279,15 +308,16 @@ internal fun ThemeEditor(initial: VmTheme, onCancel: () -> Unit, onSave: (VmThem
     }
 
     if (help) SkinHelpDialog { help = false; app.aemu.AppPrefs.setSkinHelpSeen(ctx) }
-    if (style) StyleSheet(t, initial, onChange = { t = it }, onDismiss = { style = false })
+    if (style) StyleSheet(t, initial, onChange = { applyStyle(it) }, onDismiss = { style = false })
     if (resolution) ResolutionDialog(t.skinWidth, t.skinHeight, t.skinDensity, t.name, onDismiss = { resolution = false }) { w, h, dpi ->
         resolution = false
         val b = bitmap
         val screen = t.skinScreen
+        val (sw, sh) = SkinTurns.seen(w, h, t.skinRotation)
         t = t.copy(skinWidth = w, skinHeight = h, skinDensity = dpi,
-            skinScreen = if (screen != null && b != null && w > 0) DeviceSkin.withAspect(screen, w, h, b.width, b.height) else screen)
+            skinScreen = if (screen != null && b != null && w > 0) DeviceSkin.withAspect(screen, sw, sh, b.width, b.height) else screen)
     }
-    if (addKey) AddKeyDialog(canMode = hasAlt, onDismiss = { addKey = false }) { action ->
+    if (addKey) AddKeyDialog(canMode = hasAlt, navKeys = !t.skinSoftButtons, onDismiss = { addKey = false }) { action ->
         addKey = false
         val s = t.skinScreen ?: SkinRect.DEFAULT_SCREEN
         // a new key starts just below the screen, centred; the user drags it onto the drawn button
@@ -412,7 +442,8 @@ private fun SkinCanvas(image: ImageBitmap, t: VmTheme, selected: Int, onSelect: 
                             }.normalized()
                             // a screen with a chosen resolution keeps its shape: the height follows the width
                             if (target < 0 && grab != Grab.MOVE && cur.skinWidth > 0) {
-                                val hgt = (next.width * image.width * cur.skinHeight / cur.skinWidth / image.height).coerceAtMost(1f)
+                                val (seenW, seenH) = SkinTurns.seen(cur.skinWidth, cur.skinHeight, cur.skinRotation)
+                                val hgt = (next.width * image.width * seenH / seenW / image.height).coerceAtMost(1f)
                                 next = if (grab == Grab.TL || grab == Grab.TR) next.copy(t = (next.b - hgt).coerceAtLeast(0f))
                                     else next.copy(b = (next.t + hgt).coerceAtMost(1f))
                             }
@@ -426,11 +457,28 @@ private fun SkinCanvas(image: ImageBitmap, t: VmTheme, selected: Int, onSelect: 
                 val screen = theme.skinScreen ?: return@Canvas
                 val (so, ss) = rect(screen)
                 val corner = CornerRadius(theme.screenCorner.dp.toPx() / 2)
-                drawRoundRect(Brush.verticalGradient(listOf(Color(0xFF33B5E5), Color(0xFF0D2B66)), so.y, so.y + ss.height), so, ss, corner, alpha = 0.85f)
+                val screenBrush = Brush.verticalGradient(listOf(Color(0xFF33B5E5), Color(0xFF0D2B66)), so.y, so.y + ss.height)
+                val roundCentre = Offset(so.x + ss.width / 2f, so.y + ss.height / 2f)
+                val roundRadius = minOf(ss.width, ss.height) / 2f
+                if (theme.skinRound) drawCircle(screenBrush, roundRadius, roundCentre, alpha = 0.85f)
+                else drawRoundRect(screenBrush, so, ss, corner, alpha = 0.85f)
                 val label = if (theme.skinWidth > 0) "${theme.skinWidth}x${theme.skinHeight}" else "${(screen.width * image.width).toInt()}x${(screen.height * image.height).toInt()} px"
                 val text = measurer.measure(label, TextStyle(color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold))
                 drawText(text, topLeft = Offset(so.x + (ss.width - text.size.width) / 2, so.y + (ss.height - text.size.height) / 2))
                 drawRoundRect(if (sel == -1) primary else Color.White.copy(alpha = 0.7f), so, ss, corner, style = Stroke(if (sel == -1) 3.dp.toPx() else 1.5f.dp.toPx()))
+                if (theme.skinRound) drawCircle(Color.White.copy(alpha = 0.9f), roundRadius, roundCentre, style = Stroke(1.5f.dp.toPx()))
+                // where the top of the guest's display points: an arrow on the edge it is turned to (the ROM is not turned, only drawn so)
+                run {
+                    val turns = theme.skinTurns
+                    val inset = 16.dp.toPx(); val half = 8.dp.toPx()
+                    val (tip, a, b) = when (turns) {
+                        0 -> Triple(Offset(roundCentre.x, so.y + inset - half), Offset(roundCentre.x - half, so.y + inset + half), Offset(roundCentre.x + half, so.y + inset + half))
+                        1 -> Triple(Offset(so.x + ss.width - inset + half, roundCentre.y), Offset(so.x + ss.width - inset - half, roundCentre.y - half), Offset(so.x + ss.width - inset - half, roundCentre.y + half))
+                        2 -> Triple(Offset(roundCentre.x, so.y + ss.height - inset + half), Offset(roundCentre.x - half, so.y + ss.height - inset - half), Offset(roundCentre.x + half, so.y + ss.height - inset - half))
+                        else -> Triple(Offset(so.x + inset - half, roundCentre.y), Offset(so.x + inset + half, roundCentre.y - half), Offset(so.x + inset + half, roundCentre.y + half))
+                    }
+                    drawPath(androidx.compose.ui.graphics.Path().apply { moveTo(tip.x, tip.y); lineTo(a.x, a.y); lineTo(b.x, b.y); close() }, Color.White.copy(alpha = 0.85f))
+                }
                 theme.skinKeys.forEachIndexed { i, k ->
                     val (ko, ks) = rect(k.area)
                     drawRect(keyColor.copy(alpha = if (i == sel) 0.35f else 0.18f), ko, ks)
@@ -506,7 +554,7 @@ private fun StyleSheet(t: VmTheme, initial: VmTheme, onChange: (VmTheme) -> Unit
             OutlinedTextField(value = t.name, onValueChange = { onChange(t.copy(name = it.take(VmTheme.NAME_MAX))) },
                 label = { Text(stringResource(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             MiniBar(t, Modifier.fillMaxWidth().padding(top = 12.dp), pressedKey = NavButton.HOME)
-            if (t.isSkin && t.skinKeys.any { it.action is SkinAction.Nav }) Text(stringResource(R.string.sk_bar_hidden), style = MaterialTheme.typography.bodySmall,
+            if (t.isSkin && !t.skinSoftButtons && t.skinKeys.any { it.action is SkinAction.Nav }) Text(stringResource(R.string.sk_bar_hidden), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
 
             ThemeLabel(R.string.th_glyphs)
@@ -528,6 +576,18 @@ private fun StyleSheet(t: VmTheme, initial: VmTheme, onChange: (VmTheme) -> Unit
             Toggle(stringResource(R.string.th_rounded_bar), stringResource(R.string.th_rounded_bar_sub), t.roundedBar) { onChange(t.copy(roundedBar = it)) }
 
             if (t.isSkin) {
+                Toggle(stringResource(R.string.sk_soft), stringResource(R.string.sk_soft_sub), t.skinSoftButtons) { onChange(if (it) t.withSoftButtons() else t.copy(skinSoftButtons = false)) }
+
+                ThemeLabel(R.string.sk_display)
+                Toggle(stringResource(R.string.sk_round), stringResource(R.string.sk_round_sub), t.skinRound) { onChange(t.copy(skinRound = it)) }
+                Text(stringResource(R.string.sk_rotation), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (d in listOf(0, 90, 180, 270)) FilterChip(selected = t.skinRotation == d, onClick = { onChange(t.copy(skinRotation = d)) },
+                        label = { Text(stringResource(R.string.sk_rotation_deg, d)) })
+                }
+                Text(stringResource(R.string.sk_rotation_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp))
+
                 ThemeLabel(R.string.sk_cutout)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (c in app.aemu.core.SkinCutout.entries) FilterChip(selected = t.skinCutout == c, onClick = { onChange(t.copy(skinCutout = c)) },
@@ -618,7 +678,7 @@ private fun ResolutionDialog(width: Int, height: Int, density: Int, name: String
 }
 
 @Composable
-private fun AddKeyDialog(canMode: Boolean, onDismiss: () -> Unit, onPick: (SkinAction) -> Unit) {
+private fun AddKeyDialog(canMode: Boolean, navKeys: Boolean, onDismiss: () -> Unit, onPick: (SkinAction) -> Unit) {
     var group by remember { mutableStateOf<PadGroup?>(null) }
     val g = group
     AlertDialog(
@@ -628,7 +688,7 @@ private fun AddKeyDialog(canMode: Boolean, onDismiss: () -> Unit, onPick: (SkinA
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (g == null) {
                     Text(stringResource(R.string.sk_add_key_sub), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp))
-                    for (b in SKIN_KEYS) PickRow(stringResource(b.labelRes())) { onPick(SkinAction.Nav(b)) }
+                    if (navKeys) for (b in SKIN_KEYS) PickRow(stringResource(b.labelRes())) { onPick(SkinAction.Nav(b)) }
                     for (grp in PadGroup.entries) PickRow(stringResource(padGroupLabel(grp))) { group = grp }
                     PickRow(stringResource(R.string.sk_key_spen)) { onPick(SkinAction.SPen) }
                     PickRow(stringResource(R.string.sk_key_spen_button)) { onPick(SkinAction.SPenButton) }

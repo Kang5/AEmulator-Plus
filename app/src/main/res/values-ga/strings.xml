@@ -591,4 +591,265 @@
     <string name="vs_gl_trace_sub">Coinníonn sé na 16,000 glao is déanaí ar dhroichead an GPU sa chuimhne mar aon le hearráid GL agus staid gach tarraingt, agus cuireann sé le heaspórt na logaí iad mar gl-trace.txt. Moillíonn sé an tarraingt beagán, mar sin de ghnáth fág as é. Oscail an scáileán a tharraingítear go mícheart agus ansin easpórtáil na logaí. Beidh feidhm aige ag an gcéad amhailt eile.</string>
     <string name="vs_folder_share">Comhroinnt fillteán</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Airíonna tosaigh breise</string>
+    <string name="vs_boot_props_sub">key=value amháin sa líne, tugtha don chóras ag am tosaithe mar a dhéanann bootloader teileafóin (roghnaíonn MIUI ainm, réigiún, páipéir balla agus aipeanna réamhshuiteáilte uathu). Cóipeáil iad ón bhfíonfhón le getprop, m.sh. ro.boot.hwc, ro.boot.hwversion agus ro.boot.product.hardware.sku. Cuirfear i bhfeidhm ag an gcéad tosú eile.</string>
+    <string name="vs_wifi_network_n">Líonra %1$d</string>
+    <string name="vs_wifi_extra_dup">Tá an t-ainm seo in úsáid ag líonra eile cheana</string>
+    <string name="vs_wifi_extra_remove">Bain</string>
+    <string name="vs_wifi_count">Líon na líonraí</string>
+    <string name="vs_wifi_count_sub">+ cuireann líonra ag an deireadh, − baintear an ceann deireanach</string>
+    <string name="vs_wifi_security">Slándáil</string>
+    <string name="vs_wifi_sec_none">Ceann ar bith (oscailte)</string>
+    <string name="vs_wifi_secure_sub">8–63 carachtar</string>
+    <string name="vs_wifi_password_need">Úsáid 8–63 carachtar</string>
+    <string name="vs_wifi_auto">Ceangail go huathoibríoch</string>
+    <string name="vs_wifi_auto_sub">Téann sé isteach sa chéad líonra ag am tosaithe. Díchumasaithe: tosaíonn an VM gan Wi-Fi (gan idirlíon) go dtí go dtéann tú isteach i gceann ina Socruithe féin. Bíonn na hathruithe ar líonraí i bhfeidhm agus an VM ag rith.</string>
+    <string name="vs_wifi_speed">Teor luas</string>
+    <string name="vs_wifi_speed_hint">m.sh. 50</string>
+    <string name="vs_wifi_speed_none">Gan teorainn</string>
+    <string name="vs_wifi_speed_set">Luas an naisc %1$s</string>
+    <string name="vs_wifi_speed_error">Cuir isteach uimhir (suas le 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Nuashonrú A/B é seo (payload.bin). Chun an seaníomhá %1$s a atógáil teastaíonn an firmware iomlán óna ndearnadh an VM seo a allmhairiú ón aip (a OTA zip nó payload.bin). Léite ach amháin é agus teastaíonn spás saor le linn an nuashonrúcháin.</string>
+    <string name="vs_ota_pick_base">Roghnaigh an bunfhéirmiú…</string>
+    <string name="vs_ota_base_chosen">Bunfhéirmiú roghnaithe (tapáil chun athrú)</string>
+    <string name="vs_wifi_band">Band minicíochta</string>
+    <string name="vs_wifi_standard">Caighdeán Wi-Fi</string>
+    <string name="ota_auto_title">Nuashonrú córais</string>
+    <string name="ota_auto_preparing">Ag seiceáil an pacáiste nuashonrúcháin…</string>
+    <string name="ota_auto_working">Ag suiteáil an nuashonrúcháin… %1$s</string>
+    <string name="ota_auto_failed_title">Níorbh fhéidir an nuashonrú a shuiteáil</string>
+    <string name="ota_auto_failed">%1$s\n\nFágadh an córas mar a bhí.</string>
+    <string name="ota_auto_boot">Tosaigh an córas</string>
+    <string name="ota_auto_recovery">Oscail recovery</string>
+    <string name="th_brand_other">Brands eile</string>
+    <string name="sk_dpi">Dlús (dpi)</string>
+    <string name="sk_dpi_sub">Folamh = uathoibríoch: an fíonfhón a bhfuil an skin seo ainmnithe ina dhiaidh, nó meastachán ón méid.</string>
+    <string name="sk_dpi_auto">Folamh = uathoibríoch (%1$d dpi don mhéid seo).</string>
+    <string name="sk_cutout">Gearradh ceamara</string>
+    <string name="sk_cutout_none">Ceann ar bith</string>
+    <string name="sk_cutout_notch">Eangach (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Poll lár (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Poll ar chlé (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Eangach braonach</string>
+    <string name="sk_overlay_pick">Íomhá forleagtha…</string>
+    <string name="sk_overlay_remove">Bain an forleagan</string>
+    <string name="sk_overlay_note">PNG le réimsí trédhearcacha, síneadh thar scáileán córais an skin seo agus tarraingthe tar éis an ghearradh. Líníocht amháin: feiceann an córas fós an scáileán iomlán.</string>
+    <string name="nav_dock">Duga an barra cnaipe arnótach</string>
+    <string name="vs_sec_emulation">Aithris</string>
+    <string name="vs_sec_memory">Cuimhne</string>
+    <string name="vs_sec_os_behavior">Iompar an OS</string>
+    <string name="vs_sec_hardware">Crua-earraí</string>
+    <string name="vs_sec_os_image">Íomhá OS</string>
+    <string name="vs_sec_input">Ionchur</string>
+    <string name="vs_sec_debug">Dífhabhtú</string>
+    <string name="vs_vpn">Aipeanna VPN</string>
+    <string name="vs_vpn_sub">Ligeann d\'aip VPN taobh istigh den chóras a thollán féin a chruthú. Fad a bhíonn an tollán suas, téann TCP, UDP agus DNS (IPv4 agus IPv6) tríd. Díchumasaithe fad a bhíonn an dífhabhtóir HTTP air. Cuirfear i bhfeidhm ag an gcéad tosú iomlán eile.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Uathoibríoch</string>
+
+    <string name="setting_btn_export">Onnmhairigh…</string>
+
+    <string name="setting_btn_import">Iompórtáil…</string>
+
+    <string name="setting_btn_browse">Brabhsáil…</string>
+
+    <string name="setting_btn_reset">Athshocraigh…</string>
+
+    <string name="vm_export_sub">Sábháil an VM seo mar chomhad ‎.aessvm‎ is féidir leat a chúltacú nó a bhogadh go dtí gléas eile. Tusa a roghnaíonn an gcuirfear an córas, socruithe an VM agus sonraí an úsáideora san áireamh.</string>
+
+    <string name="vm_import_settings_sub">Lódáil socruithe an VM ó chomhad ‎.aessvm‎ isteach san VM seo. Ní athraíonn firmware ná sonraí an VM seo.</string>
+
+    <string name="vmf_browse_sub">Brabhsáil comhaid an VM seo. Cóipeáil chuig do ghléas iad, cuir comhaid ón ngléas isteach, agus cruthaigh, athainmnigh nó scrios comhaid agus fillteáin.</string>
+
+    <string name="vm_reset_sub">Scriosann sé go buan aipeanna an aoi, cuntais, socruithe agus sonraí inmheánacha (‎/data‎ agus ‎/cache‎). Fanann firmware, socruithe an VM agus fillteán comhroinnte na cárta SD. Múch an VM ar dtús.</string>
+
+    <string name="vmf_import_host">Iompórtáil comhaid ón ngléas</string>
+
+    <string name="vmf_importing">Comhaid á n-iompórtáil…</string>
+
+    <string name="vmf_import_destination">Cóipeáiltear na comhaid isteach san VM ag ‎/data/local/tmp‎. Stop gach VM atá ag rith ar dtús.</string>
+
+    <string name="vmf_import_done">Iompórtáilte: %1$d comhad.</string>
+
+    <string name="vs_skin">Scannán an scáileáin</string>
+
+    <string name="vs_skin_default">Scannán réamhshocraithe: %1$s</string>
+
+    <string name="vs_skin_size">Scáileán réamhshocraithe an aoi: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Taifeach an scannáin (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Taifeach an scannáin (níl aon cheann luaite ag an scannán seo)</string>
+
+    <string name="th_vm_title">Scannán don VM seo</string>
+
+    <string name="th_vm_sub">Roghnaigh scannán gléis don VM seo amháin, nó fág an ceann réamhshocraithe. Socraíonn scannán scáileán an aoi go taifeach an ghutháin nó an táibléid a thaispeántar.</string>
+
+    <string name="th_vm_default">Scannán réamhshocraithe</string>
+
+    <string name="th_vm_default_sub">Anois: %1$s (roghnaithe i socruithe an aip)</string>
+
+    <string name="th_default_hint">Is é seo scannán réamhshocraithe gach VM; féadann VM a scannán féin a chaitheamh ina shocruithe. Luann gach scannán méid scáileán an aoi den ghléas fíor a thaispeántar.</string>
+
+    <string name="vi_mouse">Luch</string>
+
+    <string name="vi_mouse_sub">Tagann touchpad aithriseach in ionad an scáileán tadhlach: is é an scáileán an mhatán luiche. I bhfeidhm ag an gcéad tosú iomlán eile.</string>
+
+    <string name="vi_keyboard_sub">Méarchlár crua-earraí aithriseach agus cnaipe méarchláir (nó na heochracha a tharraingíonn scannán). Fanann an tadhlacht agus an luch mar atá. I bhfeidhm ag an gcéad tosú iomlán eile.</string>
+
+    <string name="sk_key_mode">Athraigh mód an taispeána</string>
+
+    <string name="sk_key_mode_short">Mód</string>
+
+    <string name="sk_key_spen">Lasch S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Cnaipe cliathánach S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Cnaipe peann</string>
+
+    <string name="sk_keys_keyboard">Eochracha méarchláir</string>
+
+    <string name="sk_keys_keypad">Eochracha eochairchláir</string>
+
+    <string name="sk_keys_gamepad">Eochracha an ghléasra cluiche (Xperia Play)</string>
+
+    <string name="sk_keys_back">Ar ais</string>
+
+    <string name="sk_mode_n">Mód %1$d</string>
+
+    <string name="sk_mode_add">Cuir dara mód taispeána leis</string>
+
+    <string name="sk_mode_remove">Bain an dara mód taispeána</string>
+
+    <string name="sk_pad_sub">Roghnaigh eochair, ansin tarraing an bosca buí anuas uirthi san íomhá. Oibríonn sé fad atá an modh ionchurtha sin ar siúl i socruithe an mheaisín; ní osclaíonn a fhuinneog shnámhach.</string>
+
+    <string name="sk_help">Cabhair</string>
+
+    <string name="sk_help_next">Ar aghaidh</string>
+
+    <string name="sk_help_done">Críochnaithe</string>
+
+    <string name="sk_help_skip">Scipeáil</string>
+
+    <string name="sk_help_page">%1$d de %2$d</string>
+
+    <string name="sk_help_1_t">1. Cuir pictiúr den ghuthán leis</string>
+
+    <string name="sk_help_2_t">2. Cuir an scáileán in oiriúint</string>
+
+    <string name="sk_help_3_t">3. Taifeach agus dlús</string>
+
+    <string name="sk_help_4_t">4. Eochracha ar an íomhá</string>
+
+    <string name="sk_help_5_t">5. LED, gearradh agus stíl</string>
+
+    <string name="sk_help_6_t">6. Dara mód taispeána (roghnach)</string>
+
+    <string name="sk_help_1">Tapáil "Cuir PNG nua leis" (ag bun ar dheis) agus roghnaigh pictiúr de ghuthán. Oibríonn PNG le scáileán trédhearcach is fearr. Déanann an aip iarracht an scáileán a aimsiú léi féin.</string>
+
+    <string name="sk_help_2">Is é an limistéar gorm an áit a dtaispeántar scáileán an aoi. Tarraing é chun é a bhogadh, tarraing ponc bán cúinne chun é a athrú méid. Déanann "Aimsigh an scáileán go huathoibríoch" sa roghchlár ⋮ iarracht arís.</string>
+
+    <string name="sk_help_3">Tapáil "Roghnaigh taifeach" (ag bun ar chlé) agus socraigh méid scáileán agus dpi an ghutháin san íomhá. Coinníonn an limistéar gorm an cruth sin agus tú ag athrú méid. Fág dpi folamh le haghaidh luach uathoibríoch.</string>
+
+    <string name="fb_title_save">Sábháil i bhfillteán</string>
+
+    <string name="fb_file_name">Ainm an chomhad</string>
+
+    <string name="fb_replace_title">Ionadaí an comhad?</string>
+
+    <string name="fb_replace_text">Tá %1$s sa fhillteán seo cheana. Ionadaí?</string>
+
+    <string name="fb_replace">Ionadaigh</string>
+
+    <string name="fb_not_writable">Ní féidir scríobh sa fhillteán seo. Roghnaigh ceann eile.</string>
+
+    <string name="fb_search_truncated">Taispeántar na %1$d chluicheoirí comhoiriúnacha. Clóscríobh níos mó den ainm chun an cuardach a chúngú.</string>
+
+    <string name="m_install_app">Suiteáil aip ón nguthán…</string>
+
+    <string name="m_install_app_sub">Cóipeáil APK aip atá suiteáilte cheana ar an nguthán seo isteach sa chóras agus suiteáil é.</string>
+
+    <string name="m_install_app_title">Roghnaigh aip ón nguthán seo</string>
+
+    <string name="m_install_app_search">Cuardaigh aipeanna</string>
+
+    <string name="m_install_app_empty">Níor aimsíodh aon aip</string>
+
+    <string name="m_install_app_done">Suiteáilte %1$s</string>
+
+    <string name="m_install_app_start">%1$s á shuiteáil…</string>
+
+    <string name="m_install_app_no_apk">Ní féidir APK na haipe seo a léamh</string>
+
+    <string name="m_install_obb">Sonraí an chluiche á gcóipeáil…</string>
+
+    <string name="m_install_bundle_empty">Níor aimsíodh APK in-suiteála sa chomhad seo</string>
+
+    <string name="m_install_bundle_needs_api21">Tá an comhad seo roinnte ina chuid APKanna agus teastaíonn Android 5.0 nó níos nuaí</string>
+
+    <string name="m_install_abi_hint">Ní réitíonn leabharlanna dúchasacha na haipe (%1$s) leis an gcóras seo, mar sin b\'fhéidir nach rithfidh sí.</string>
+
+    <string name="catalog_search">Cuardaigh ROManna</string>
+
+    <string name="catalog_search_hint">Ainm, leagan, údar, cur síos</string>
+
+    <string name="catalog_search_close">Dún an cuardach</string>
+
+    <string name="catalog_search_clear">Glan an cuardach</string>
+
+    <string name="catalog_search_empty">Ní thagann aon ROM le do chuardach.</string>
+
+    <string name="vmf_add_from_device">Cuir comhad ón ngléas leis</string>
+
+    <string name="vmf_replace_from_device">Ionadaigh ón ngléas</string>
+
+    <string name="vmf_replace_confirm_title">Ionadaí an comhad?</string>
+
+    <string name="vmf_replace_confirm">Ionadaigh «%1$s» san VM le «%2$s» ón ngléas? Cailleadh an t-ábhar deireanach.</string>
+
+    <string name="vmf_result_added">Cuireadh leis: %1$d. Fuair ainm a bhí tógtha uimhir.</string>
+
+    <string name="vmf_result_replaced">Ionadaíodh «%1$s».</string>
+
+    <string name="vmf_working_add">Á chur leis…</string>
+
+    <string name="vmf_working_replace">Á ionadú…</string>
+
+    <string name="sk_help_6">Tugann «Cuir dara mód taispeána leis» sa roghchlár ⋮ cuma eile don scannán, mar shampla méarchlár tarraingthe amach nó gléas fillte oscailte. Athraigh idir Mód 1 agus Mód 2 leis na sliseanna chun gach ceann a chur in eagar, agus cuir eochair «Athraigh mód an taispeána» le gach ceann ionas gur féidir leis an VM iad a mhalartú. Tapáil Sábháil nuair a bheidh tú réidh. Bíonn an chabhair seo i gcónaí taobh thiar den ? ag an mbarr.</string>
+
+    <string name="vmf_replace_not_file">Ní féidir ach gnáthchomhad a ionadú.</string>
+
+    <string name="vi_xperia_play_sub">Cláraíonn sé lasc sleamhnáin Xperia Play san aoi agus cuireann sé cnaipe sa bharra nascleanúna a tharraingíonn an t-eochairchlár amach is isteach. Fad atá sé amuigh, seolann gléasra cluiche snámhach a eochracha chuig an aoi, agus feiceann an firmware an sleamhnán oscailte (seachnaítear an glas). Ní dhéantar aithris ar na touchpads analógacha. Do R800 amháin; teastaíonn atosú iomlán VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d toradh</item>
+        <item quantity="other">%d toradh</item>
+    </plurals>
+
+    <string name="sk_help_4">Sa roghchlár ⋮ roghnaigh "Cuir eochair chrua-earraí leis": Back, Home, méarchlár, eochairchlár, gléasra cluiche nó lasc S-Pen. Taispeántar bosca buí faoin scáileán: tarraing é ar an gcnaipe san íomhá agus athraigh a mhéid. Nuair a théann tú ar an láthair sin san VM, brúitear an eochair agus ní thaispeántar a fuinneog shnámhach. Tapáil bosca chun é a roghnú, ansin "Bain an eochair roghnaithe".</string>
+
+    <string name="sk_help_5">Tarraing an ponc LED dearg go dtí áit solas fógraíochta an ghutháin. Osclaíonn deilbhín na sleamhnán (ag bun ar dheis) dathanna, coirnéil scáileáin, gearradh an cheamara agus íomhá fhorleagain.</string>
+
+    <string name="vi_xperia_play">Sleamhnán agus gléasra cluiche Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Tarraing amach gléasra cluiche Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Rindreálaí Vulkan</string>
+    <string name="vs_vulkan_sub">Tugann sé tiománaí Vulkan 1.0 d\'aíonna 64-giotán Android 7.0+ a ritheann ar GPU an fhóin. Turgnamhach: níl sé tástáilte go fóill ar fhón fíor. Tagann sé i bhfeidhm ag an gcéad tosú eile.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Suas le 32 aonad UTF-16, nó 96 bheart UTF-8 do roinnt ainmneacha Unicode</string>
+    <string name="m_sms_sender_hint">Cuir isteach uimhir ghutháin nó ainm seoltóra. Téann ainmneacha thar theorainneacha an mhodaim díreach isteach i mbosca isteach an aoi.</string>
+    <string name="m_sms_inbox_saved">Cuireadh SMS le bosca isteach an aoi</string>
 </resources>

@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">GPU 브리지의 최근 16,000회 호출을 각 드로우의 GL 오류와 상태와 함께 메모리에 보관하고 로그 내보내기에 gl-trace.txt로 추가합니다. 렌더링이 조금 느려지므로 평소에는 꺼 두세요. 잘못 그려지는 화면을 연 뒤 로그를 내보내세요. 다음 시작 시 적용됩니다.</string>
     <string name="vs_folder_share">폴더 공유</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">추가 부팅 속성</string>
+    <string name="vs_boot_props_sub">한 줄에 하나의 key=value, 휴대폰 부트로더처럼 부팅 시 시스템에 전달됩니다(MIUI는 이를 기준으로 이름, 지역, 배경화면, 사전 설치 앱을 선택). 실제 휴대폰에서 getprop으로 복사하세요(예: ro.boot.hwc, ro.boot.hwversion, ro.boot.product.hardware.sku). 다음 부팅 시 적용됩니다.</string>
+    <string name="vs_wifi_network_n">네트워크 %1$d</string>
+    <string name="vs_wifi_extra_dup">이 이름은 다른 네트워크에서 이미 사용 중입니다</string>
+    <string name="vs_wifi_extra_remove">제거</string>
+    <string name="vs_wifi_count">네트워크 수</string>
+    <string name="vs_wifi_count_sub">+ 끝에 네트워크를 추가, − 마지막 것을 제거</string>
+    <string name="vs_wifi_security">보안</string>
+    <string name="vs_wifi_sec_none">없음 (개방)</string>
+    <string name="vs_wifi_secure_sub">8–63자</string>
+    <string name="vs_wifi_password_need">8–63자를 사용하세요</string>
+    <string name="vs_wifi_auto">자동 연결</string>
+    <string name="vs_wifi_auto_sub">부팅 시 첫 네트워크에 연결합니다. 꺼짐: VM은 자체 설정에서 네트워크에 연결할 때까지 Wi-Fi 없이(인터넷 없이) 시작합니다. 네트워크 변경은 VM이 실행 중일 때 적용됩니다.</string>
+    <string name="vs_wifi_speed">속도 제한</string>
+    <string name="vs_wifi_speed_hint">예: 50</string>
+    <string name="vs_wifi_speed_none">제한 없음</string>
+    <string name="vs_wifi_speed_set">링크 속도 %1$s</string>
+    <string name="vs_wifi_speed_error">숫자를 입력하세요(최대 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">A/B 업데이트(payload.bin)입니다. 이전 %1$s 이미지를 다시 만들려면 앱에 이 VM을 가져온 전체 펌웨어(해당 OTA zip 또는 payload.bin)가 필요합니다. 읽기만 하며 업데이트 중 여유 공간이 필요합니다.</string>
+    <string name="vs_ota_pick_base">기본 펌웨어 선택…</string>
+    <string name="vs_ota_base_chosen">기본 펌웨어 선택됨(변경하려면 탭)</string>
+    <string name="vs_wifi_band">주파수 대역</string>
+    <string name="vs_wifi_standard">Wi-Fi 규격</string>
+    <string name="ota_auto_title">시스템 업데이트</string>
+    <string name="ota_auto_preparing">업데이트 패키지 확인 중…</string>
+    <string name="ota_auto_working">업데이트 설치 중… %1$s</string>
+    <string name="ota_auto_failed_title">업데이트를 설치하지 못했습니다</string>
+    <string name="ota_auto_failed">%1$s\n\n시스템은 그대로 두었습니다.</string>
+    <string name="ota_auto_boot">시스템 시작</string>
+    <string name="ota_auto_recovery">recovery 열기</string>
+    <string name="th_brand_other">다른 브랜드</string>
+    <string name="sk_dpi">밀도 (dpi)</string>
+    <string name="sk_dpi_sub">비어 있음 = 자동: 이 스킨의 이름이 된 실제 휴대폰, 없으면 크기로 추정.</string>
+    <string name="sk_dpi_auto">비어 있음 = 자동(이 크기에서 %1$d dpi).</string>
+    <string name="sk_cutout">카메라 컷아웃</string>
+    <string name="sk_cutout_none">없음</string>
+    <string name="sk_cutout_notch">노치(iPhone X)</string>
+    <string name="sk_cutout_punch_center">중앙 펀치홀(Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">왼쪽 펀치홀(Galaxy S10)</string>
+    <string name="sk_cutout_drop">물방울 노치</string>
+    <string name="sk_overlay_pick">오버레이 이미지…</string>
+    <string name="sk_overlay_remove">오버레이 제거</string>
+    <string name="sk_overlay_note">투명 영역이 있는 PNG를 이 스킨의 시스템 화면 위에 늘여 그리고 컷아웃 뒤에 그립니다. 그리기일 뿐: 시스템은 여전히 전체 화면을 봅니다.</string>
+    <string name="nav_dock">플로팅 버튼 바 도킹</string>
+    <string name="vs_sec_emulation">에뮬레이션</string>
+    <string name="vs_sec_memory">메모리</string>
+    <string name="vs_sec_os_behavior">OS 동작</string>
+    <string name="vs_sec_hardware">하드웨어</string>
+    <string name="vs_sec_os_image">OS 이미지</string>
+    <string name="vs_sec_input">입력</string>
+    <string name="vs_sec_debug">디버그</string>
+    <string name="vs_vpn">VPN 앱</string>
+    <string name="vs_vpn_sub">시스템 안의 VPN 앱이 자체 터널을 만들 수 있게 합니다. 터널이 연결된 동안 TCP, UDP, DNS(IPv4 및 IPv6)가 이를 통과합니다. HTTP 디버거가 켜져 있는 동안은 꺼집니다. 다음 전체 시작 시 적용됩니다.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">자동</string>
+
+    <string name="setting_btn_export">내보내기…</string>
+
+    <string name="setting_btn_import">가져오기…</string>
+
+    <string name="setting_btn_browse">찾아보기…</string>
+
+    <string name="setting_btn_reset">초기화…</string>
+
+    <string name="vm_export_sub">이 VM을 백업하거나 다른 기기로 옮길 수 있는 ‎.aessvm‎ 파일로 저장합니다. 시스템, VM 설정, 사용자 데이터를 포함할지는 직접 선택합니다.</string>
+
+    <string name="vm_import_settings_sub">‎.aessvm‎ 파일에서 이 VM으로 VM 설정을 불러옵니다. 이 VM의 펌웨어와 데이터는 바뀌지 않습니다.</string>
+
+    <string name="vmf_browse_sub">이 VM 안의 파일을 살펴봅니다. 기기로 복사하고, 기기에서 파일을 추가하고, 파일과 폴더를 만들거나 이름을 바꾸거나 삭제합니다.</string>
+
+    <string name="vm_reset_sub">게스트 앱, 계정, 설정, 내부 데이터(‎/data‎ 및 ‎/cache‎)를 영구 삭제합니다. 펌웨어, VM 설정, 공유 SD 카드 폴더는 유지됩니다. 먼저 VM을 종료하세요.</string>
+
+    <string name="vmf_import_host">기기에서 파일 가져오기</string>
+
+    <string name="vmf_importing">파일 가져오는 중…</string>
+
+    <string name="vmf_import_destination">파일은 VM의 ‎/data/local/tmp‎ 에 복사됩니다. 먼저 실행 중인 모든 VM을 중지하세요.</string>
+
+    <string name="vmf_import_done">파일 %1$d개를 가져왔습니다.</string>
+
+    <string name="vs_skin">화면 스킨</string>
+
+    <string name="vs_skin_default">기본 스킨: %1$s</string>
+
+    <string name="vs_skin_size">게스트 화면 기본: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">스킨 해상도 (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">스킨 해상도 (이 스킨은 지정하지 않음)</string>
+
+    <string name="th_vm_title">이 VM의 스킨</string>
+
+    <string name="th_vm_sub">이 VM에만 적용할 기기 스킨을 선택하거나 기본 스킨을 그대로 사용합니다. 스킨은 게스트 화면을 표시하는 휴대전화나 태블릿의 해상도에 맞춥니다.</string>
+
+    <string name="th_vm_default">기본 스킨</string>
+
+    <string name="th_vm_default_sub">현재: %1$s(앱 설정에서 선택됨)</string>
+
+    <string name="th_default_hint">이것은 모든 VM의 기본 스킨입니다. VM은 자체 설정에서 자기 스킨을 사용할 수 있습니다. 각 스킨은 표시하는 실제 기기의 게스트 화면 크기를 알려 줍니다.</string>
+
+    <string name="vi_mouse">마우스</string>
+
+    <string name="vi_mouse_sub">에뮬레이트된 터치패드가 터치스크린을 대신합니다. 화면이 마우스 패드가 됩니다. 다음 전체 부팅부터 적용됩니다.</string>
+
+    <string name="vi_keyboard_sub">에뮬레이트된 하드웨어 키보드와 키보드 버튼(또는 스킨이 그리는 키)입니다. 터치와 마우스는 그대로 유지됩니다. 다음 전체 부팅부터 적용됩니다.</string>
+
+    <string name="sk_key_mode">디스플레이 모드 전환</string>
+
+    <string name="sk_key_mode_short">모드</string>
+
+    <string name="sk_key_spen">S-Pen 스위치</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen 사이드 버튼</string>
+
+    <string name="sk_key_spen_button_short">펜 버튼</string>
+
+    <string name="sk_keys_keyboard">키보드 키</string>
+
+    <string name="sk_keys_keypad">넘버패드 키</string>
+
+    <string name="sk_keys_gamepad">게임패드 키(Xperia Play)</string>
+
+    <string name="sk_keys_back">뒤로</string>
+
+    <string name="sk_mode_n">모드 %1$d</string>
+
+    <string name="sk_mode_add">두 번째 디스플레이 모드 추가</string>
+
+    <string name="sk_mode_remove">두 번째 디스플레이 모드 제거</string>
+
+    <string name="sk_pad_sub">키를 선택한 다음 그림에서 노란 상자를 그 키 위로 끌어다 놓습니다. 그 입력 방식이 기기 설정에서 켜져 있는 동안 작동하며, 그 플로팅 창은 열리지 않습니다.</string>
+
+    <string name="sk_help">도움말</string>
+
+    <string name="sk_help_next">다음</string>
+
+    <string name="sk_help_done">완료</string>
+
+    <string name="sk_help_skip">건너뛰기</string>
+
+    <string name="sk_help_page">%2$d 중 %1$d</string>
+
+    <string name="sk_help_1_t">1. 휴대전화 사진 추가</string>
+
+    <string name="sk_help_2_t">2. 화면 맞추기</string>
+
+    <string name="sk_help_3_t">3. 해상도와 밀도</string>
+
+    <string name="sk_help_4_t">4. 그림 위의 키</string>
+
+    <string name="sk_help_5_t">5. LED, 컷아웃과 스타일</string>
+
+    <string name="sk_help_6_t">6. 두 번째 디스플레이 모드(선택)</string>
+
+    <string name="sk_help_1">오른쪽 아래 "새 PNG 추가"를 눌러 휴대전화 사진을 고르세요. 화면이 투명한 PNG가 가장 좋습니다. 앱이 화면을 스스로 찾으려고 합니다.</string>
+
+    <string name="sk_help_2">파란 영역은 게스트 화면이 표시되는 곳입니다. 끌어서 이동하고, 모서리의 흰 점을 끌어 크기를 바꿉니다. ⋮ 메뉴의 "화면 자동 찾기"가 다시 시도합니다.</string>
+
+    <string name="sk_help_3">왼쪽 아래 "해상도 선택"을 눌러 사진 속 휴대전화의 화면 크기와 dpi를 설정합니다. 파란 영역은 크기를 바꾸는 동안 이 모양을 유지합니다. dpi를 비우면 자동 값이 됩니다.</string>
+
+    <string name="fb_title_save">폴더에 저장</string>
+
+    <string name="fb_file_name">파일 이름</string>
+
+    <string name="fb_replace_title">파일을 바꿀까요?</string>
+
+    <string name="fb_replace_text">%1$s 파일이 이 폴더에 이미 있습니다. 바꿀까요?</string>
+
+    <string name="fb_replace">바꾸기</string>
+
+    <string name="fb_not_writable">이 폴더에는 쓸 수 없습니다. 다른 폴더를 선택하세요.</string>
+
+    <string name="fb_search_truncated">처음 %1$d개의 일치 항목을 표시합니다. 이름을 더 입력하면 검색이 좁혀집니다.</string>
+
+    <string name="m_install_app">휴대전화에서 앱 설치…</string>
+
+    <string name="m_install_app_sub">이 휴대전화에 이미 설치된 앱의 APK를 시스템에 복사해 설치합니다.</string>
+
+    <string name="m_install_app_title">이 휴대전화에서 앱 선택</string>
+
+    <string name="m_install_app_search">앱 검색</string>
+
+    <string name="m_install_app_empty">앱을 찾을 수 없음</string>
+
+    <string name="m_install_app_done">%1$s 설치됨</string>
+
+    <string name="m_install_app_start">%1$s 설치 중…</string>
+
+    <string name="m_install_app_no_apk">이 앱의 APK를 읽을 수 없습니다</string>
+
+    <string name="m_install_obb">게임 데이터 복사 중…</string>
+
+    <string name="m_install_bundle_empty">이 파일에 설치 가능한 APK가 없습니다</string>
+
+    <string name="m_install_bundle_needs_api21">이 파일은 여러 APK로 나뉘어 있으며 Android 5.0 이상이 필요합니다</string>
+
+    <string name="m_install_abi_hint">앱의 네이티브 라이브러리(%1$s)가 이 시스템과 맞지 않아 실행되지 않을 수 있습니다.</string>
+
+    <string name="catalog_search">ROM 검색</string>
+
+    <string name="catalog_search_hint">이름, 버전, 작성자, 설명</string>
+
+    <string name="catalog_search_close">검색 닫기</string>
+
+    <string name="catalog_search_clear">검색 지우기</string>
+
+    <string name="catalog_search_empty">검색과 일치하는 ROM이 없습니다.</string>
+
+    <string name="vmf_add_from_device">기기에서 파일 추가</string>
+
+    <string name="vmf_replace_from_device">기기에서 바꾸기</string>
+
+    <string name="vmf_replace_confirm_title">파일을 바꿀까요?</string>
+
+    <string name="vmf_replace_confirm">VM의 «%1$s»을(를) 기기의 «%2$s»(으)로 바꿀까요? 이전 내용은 사라집니다.</string>
+
+    <string name="vmf_result_added">추가됨: %1$d. 이미 쓰는 이름에는 번호가 붙었습니다.</string>
+
+    <string name="vmf_result_replaced">«%1$s»을(를) 바꿨습니다.</string>
+
+    <string name="vmf_working_add">추가 중…</string>
+
+    <string name="vmf_working_replace">바꾸는 중…</string>
+
+    <string name="sk_help_6">⋮ 메뉴의 "두 번째 디스플레이 모드 추가"는 스킨에 다른 모습(예: 슬라이드 키보드가 나온 모습, 열린 폴더블)을 줍니다. 칩으로 모드 1과 모드 2를 전환하며 각각 편집하고, 각각에 "디스플레이 모드 전환" 키를 추가하면 VM에서 전환할 수 있습니다. 마치면 저장을 누르세요. 이 도움말은 항상 위의 ? 뒤에 있습니다.</string>
+
+    <string name="vmf_replace_not_file">일반 파일만 바꿀 수 있습니다.</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play의 슬라이더 스위치를 게스트에 등록하고 탐색 바에 숫자 키패드를 꺼내고 넣는 버튼을 추가합니다. 꺼낸 상태에서는 떠 있는 게임패드가 키를 게스트로 보내고 펌웨어는 슬라이더가 열린 것으로 봅니다(키가드 우회). 아날로그 터치패드는 에뮬레이트되지 않습니다. R800 전용이며 VM 전체 재시작이 필요합니다.</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">결과 %d개</item>
+        <item quantity="other">결과 %d개</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ 메뉴에서 "하드웨어 키 추가"를 선택합니다: Back, Home, 키보드, 넘버패드, 게임패드 또는 S-Pen 스위치. 화면 아래에 노란 상자가 나타나면 그림의 버튼 위로 끌어다 놓고 크기를 조절합니다. VM에서 그 지점을 터치하면 키가 눌리고 그 플로팅 창은 나타나지 않습니다. 상자를 탭해 선택한 뒤 "선택한 키 제거"로 삭제합니다.</string>
+
+    <string name="sk_help_5">빨간 LED 점을 휴대전화 알림등 위치로 끌어다 놓습니다. 슬라이더 아이콘(오른쪽 아래)은 색상, 화면 모서리, 카메라 컷아웃, 오버레이 그림을 엽니다.</string>
+
+    <string name="vi_xperia_play">Xperia Play 슬라이더와 게임패드</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play 게임패드 꺼내기</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan 렌더러</string>
+    <string name="vs_vulkan_sub">Android 7.0 이상 64비트 게스트에 휴대전화 GPU에서 실행되는 Vulkan 1.0 드라이버를 제공합니다. 실험적 기능: 아직 실제 휴대전화에서 테스트되지 않았습니다. 다음 시작 시 적용됩니다.</string>
+    <string name="vs_wifi_emulated_ssid_sub">UTF-16 최대 32단위, 일부 유니코드 이름은 UTF-8 최대 96바이트</string>
+    <string name="m_sms_sender_hint">전화번호 또는 발신자 이름을 입력하세요. 모뎀 한도를 넘는 이름은 게스트 받은편지함으로 바로 들어갑니다.</string>
+    <string name="m_sms_inbox_saved">SMS가 게스트 받은편지함에 추가되었습니다</string>
 </resources>

@@ -59,10 +59,10 @@
 
 #define ADSS_KIND_BUS 1
 #define ADSS_KIND_SERVER 2
-#define ADSS_SLOTS 32
+#define ADSS_SLOTS 128
 
-#define ADSS_MAX_SRV 64
-#define ADSS_MAX_CONN 48
+#define ADSS_MAX_SRV 128
+#define ADSS_MAX_CONN 256   /* was 48: the system proxy and every app proxy keep ~10 channels each; Home's IntentChannel failed once they were full */
 #define ADSS_PEND 8
 #define ADSS_NAME 64
 #define ADSS_CONN_RAT 1
@@ -74,13 +74,18 @@ static long sys5(long n, long a, long b, long c, long d, long e);
 static struct { volatile int fd[ADSS_SLOTS]; volatile unsigned char kind[ADSS_SLOTS]; } g_adss;
 
 struct adss_srv  { volatile int used, rfd, wfd, pcnt; int pend[ADSS_PEND]; char name[ADSS_NAME]; };
-struct adss_conn { volatile int used, hfd, kind, sys, rxn; char name[ADSS_NAME]; unsigned char rx[1024]; };
+struct adss_conn { volatile int used, hfd, kind, sys, rxn, seq; char name[ADSS_NAME]; unsigned char rx[1024]; };
 struct adss_pollfd { int fd; short events, revents; };
 
 static struct adss_srv g_srv[ADSS_MAX_SRV];
 static struct adss_conn g_conn[ADSS_MAX_CONN];
 static volatile int g_adss_lock, g_adss_started, g_adss_nsrv;
 static int g_adss_wake_r = -1, g_adss_wake_w = -1;
+/* Windows' input: the app (InputService) serves dev/aemu_adssinput and streams 28-byte records (7 x int32: type KEY0 TOUCH1 FOCUS2 SCROLL3 HOVER4,
+ * state, id/scancode, absX, absY, relX, relY); they are copied into the newest "UserInput" channel, the one the foreground app's AppInputRouter
+ * reads. The guest drops events of an app whose display is not focused, and a FOCUS record is what Windows sends when an app comes to the front. */
+static int g_in_fd = -1, g_in_n = 0, g_conn_seq = 0;
+static unsigned char g_in_buf[28 * 64];
 static char g_adss_stack[32768] __attribute__((aligned(16)));
 
 /* channel names the host proxy claims to serve (ChannelNames.java of framework2 + ExceptionReporterChannel) */
@@ -115,6 +120,7 @@ static const char *const g_adss_reasons[] = {
     "ForegroundPLM",
     "ForegroundPowerManagementChannel",
     "FullScreenUIChannel",
+    "GLRender",
     "GamesServiceChannel",
     "GeofenceServiceChannel",
     "GeolocationChannel",
@@ -288,6 +294,12 @@ static int adss_conn_add(int kind, int sys, const char *name, int hfd) {
         if (g_conn[i].used) continue;
         g_conn[i].hfd = hfd; g_conn[i].kind = kind; g_conn[i].sys = sys; g_conn[i].rxn = 0;
         adss_copy(g_conn[i].name, name, ADSS_NAME);
+        g_conn[i].seq = ++g_conn_seq;
+        if (adss_streq(name, "UserInput")) {
+            static const unsigned char focus[28] = { 2, 0, 0, 0, 1, 0, 0, 0 };   /* FOCUS, state 1 */
+            sys3(55 /* fcntl */, hfd, 4 /* F_SETFL */, 04000 /* O_NONBLOCK */);
+            sys3(4 /* write */, hfd, (long)focus, 28);
+        }
         __sync_synchronize();
         g_conn[i].used = 1; ok = 1;
         break;
@@ -343,6 +355,7 @@ static void adss_reply_result(int fd, unsigned tid, int result) {
     o += adss_put32(b + o, 12); o += adss_put32(b + o, tid); o += adss_put32(b + o, (unsigned)result);
     adss_send(fd, b, o);
 }
+static void adss_input_connect(void);
 /* the proxy "connects" to a server the guest registered: a fresh pair, one end to the waiter, one kept as channel */
 static int adss_connect_server(const char *server, const char *channel) {
     int sv[2];
@@ -350,7 +363,39 @@ static int adss_connect_server(const char *server, const char *channel) {
     if (!s || adss_pair(sv, 0) < 0) return -1;
     if (!adss_conn_add(ADSS_CONN_CHAN, 0, channel, sv[1])) { sys3(6, sv[0], 0, 0); sys3(6, sv[1], 0, 0); return -1; }
     if (!adss_srv_deliver(s, sv[0])) { sys3(6, sv[0], 0, 0); return -1; }   /* the channel end stays, it is reaped on EOF */
+    if (adss_streq(channel, "UserInput")) adss_input_connect();
     return 0;
+}
+static void adss_input_connect(void) {
+    struct { unsigned short family; char path[108]; } a;
+    static const char path[] = "/dev/aemu_adssinput";
+    long fd;
+    if (g_in_fd >= 0) return;
+    for (unsigned i = 0; i < sizeof a; i++) ((unsigned char *)&a)[i] = 0;
+    a.family = 1;
+    for (unsigned i = 0; path[i]; i++) a.path[i] = path[i];
+    fd = sys3(281 /* socket */, 1 /* AF_UNIX */, 1 | 02000000 /* SOCK_STREAM|CLOEXEC */, 0);
+    if (fd < 0) return;
+    if (sys3(283 /* connect */, fd, (long)&a, sizeof a) < 0) { sys3(6, fd, 0, 0); adss_log("input feeder: not connected", 0, 0, 0, 0); return; }
+    g_in_n = 0; g_in_fd = (int)fd;
+    adss_log("input feeder connected fd", fd, 0, 0, 0);
+}
+/* the newest live UserInput channel (the foreground app), or -1 */
+static int adss_input_target(void) {
+    int best = -1;
+    for (int i = 0; i < ADSS_MAX_CONN; i++)
+        if (g_conn[i].used && g_conn[i].kind == ADSS_CONN_CHAN && adss_streq(g_conn[i].name, "UserInput") && (best < 0 || g_conn[i].seq > g_conn[best].seq)) best = i;
+    return best;
+}
+static void adss_input_forward(void) {
+    int t = adss_input_target();
+    int o = 0;
+    while (g_in_n - o >= 28) {
+        if (t >= 0) sys3(4 /* write */, g_conn[t].hfd, (long)(g_in_buf + o), 28);
+        o += 28;
+    }
+    for (int i = o; i < g_in_n; i++) g_in_buf[i - o] = g_in_buf[i];
+    g_in_n -= o;
 }
 static void adss_rat_msg(struct adss_conn *c, const unsigned char *m, int n) {
     if (n < 12) return;
@@ -416,6 +461,7 @@ static void adss_chan_reply(int fd, unsigned long long call, const unsigned char
     adss_send(fd, b, o);
 }
 static void adss_chan_msg(struct adss_conn *c, const unsigned char *m, int n) {
+    if (adss_streq(c->name, "GLRender")) return;        /* the shared buffer token (adss_gl.h): the host side of that channel lives in the client process */
     int i = 0, f, vl, isreply = 0, ppos = -1, plen = 0;
     unsigned long long call = 0, v;
     static const unsigned char proxy_ok[] = { 0x08, 0x02, 0x22, 0x02, 0x08, 0x01 };   /* ProxyControlMessage{LaunchProxyReply{true}} */
@@ -435,7 +481,12 @@ static void adss_chan_msg(struct adss_conn *c, const unsigned char *m, int n) {
         adss_chan_reply(c->hfd, call, net_ok, sizeof net_ok);
         return;
     }
-    if (isreply || !call) return;          /* we never send requests; one-way messages need no answer */
+    /* The firmware's Java ApiMessageHandler numbers its calls from 0, like netd does, and leaves isReply/returnCode out of the
+     * header when they are false: the first send() on every channel is {callId 0, payload} (seen on a real boot: LaunchProxy
+     * for com.example.android.home was 08 00 22 28 ..., AccountsSync's first call 08 00 22 02 08 07). send() blocks on a future
+     * until the reply with that callId comes, so dropping call 0 stalled getAppProxy() (and with it SurfaceFlinger's GLRender
+     * channel and the whole Home launch) and timed AccountManager out. Only a header without a payload is a bare one-way ping. */
+    if (isreply || (!call && ppos < 0)) return;
     if (ppos >= 0 && adss_streq(c->name, "ProxyControlChannel")) {
         int j = 0, type = 0, spos = -1, slen = 0;
         const unsigned char *p = m + ppos;
@@ -465,8 +516,8 @@ static void adss_chan_msg(struct adss_conn *c, const unsigned char *m, int n) {
 static void adss_host_main(void) {
     static unsigned char buf[4096];
     unsigned long long all = ~0ULL;
-    struct adss_pollfd pf[ADSS_MAX_CONN + 1];
-    int idx[ADSS_MAX_CONN + 1];
+    struct adss_pollfd pf[ADSS_MAX_CONN + 2];
+    int idx[ADSS_MAX_CONN + 2];
     sys4(175 /* rt_sigprocmask */, 0 /* SIG_BLOCK */, (long)&all, 0, 8);
     adss_log("host thread up wake fd", g_adss_wake_r, 0, 0, 0);
     for (;;) {
@@ -476,16 +527,35 @@ static void adss_host_main(void) {
         for (int i = 0; i < ADSS_MAX_CONN; i++)
             if (g_conn[i].used) { pf[n].fd = g_conn[i].hfd; pf[n].events = 1; pf[n].revents = 0; idx[n] = i; n++; }
         adss_unlock();
+        if (g_in_fd >= 0) { pf[n].fd = g_in_fd; pf[n].events = 1; pf[n].revents = 0; idx[n] = -2; n++; }
         { long pr = sys3(168 /* poll */, (long)pf, n, -1); adss_log("host poll nfds ret", n, pr, 0, 0); if (pr < 0) continue; }
         if (pf[0].revents) sys3(3, g_adss_wake_r, (long)buf, 64);
         for (int k = 1; k < n; k++) {
-            struct adss_conn *c = &g_conn[idx[k]];
+            struct adss_conn *c;
             long len;
             if (!pf[k].revents) continue;
+            if (idx[k] == -2) {                                   /* records from the app: touch and keys for the foreground app */
+                len = sys3(3, g_in_fd, (long)(g_in_buf + g_in_n), (long)(sizeof g_in_buf - g_in_n));
+                if (len == -4 || len == -11) continue;
+                if (len <= 0) { sys3(6, g_in_fd, 0, 0); g_in_fd = -1; g_in_n = 0; continue; }
+                g_in_n += (int)len;
+                adss_input_forward();
+                continue;
+            }
+            c = &g_conn[idx[k]];
             len = sys3(3, c->hfd, (long)buf, sizeof buf);
             adss_log("host read fd len", c->hfd, len, buf, len > 0 ? (int)len : 0);
             if (len == -4 || len == -11) continue;
-            if (len <= 0) { adss_lock(); sys3(6, c->hfd, 0, 0); c->used = 0; adss_unlock(); continue; }
+            if (len <= 0) {
+                int wasui = adss_streq(c->name, "UserInput");
+                adss_lock(); sys3(6, c->hfd, 0, 0); c->used = 0; adss_unlock();
+                if (wasui) {                                       /* the app is gone: the next newest comes to the front */
+                    static const unsigned char focus[28] = { 2, 0, 0, 0, 1, 0, 0, 0 };
+                    int t = adss_input_target();
+                    if (t >= 0) sys3(4, g_conn[t].hfd, (long)focus, 28);
+                }
+                continue;
+            }
             if (c->kind != ADSS_CONN_RAT) { adss_chan_msg(c, buf, (int)len); continue; }
             /* RAT link is a byte stream: reassemble [len][cmd][tid]... commands */
             for (int i = 0; i < len && c->rxn < (int)sizeof c->rx; i++) c->rx[c->rxn++] = buf[i];
@@ -545,6 +615,8 @@ static void adss_rat_boot(void) {
     if (!adss_srv_deliver(s, sv[0])) sys3(6, sv[0], 0, 0);
 }
 
+#include "adss_gl.h"
+
 /* ------------------------------------------------------------------------------------------ guest-facing hooks */
 
 /* raw result; -4096 means "not one of ours" */
@@ -560,7 +632,7 @@ static long adss_open(const char *path, int flags) {
 /* raw result; -4096 means "not one of ours" */
 static long adss_ioctl(int fd, unsigned req, void *arg) {
     int kind = adss_kind(fd);
-    if (!kind) return -4096;
+    if (!kind) return adss_gl_ioctl(fd, req, arg);          /* a "GLRender" channel descriptor (graphics) */
     if (kind == ADSS_KIND_BUS) {
         if (req == ADSS_IOC_REGISTER && arg) {
             int p[2];

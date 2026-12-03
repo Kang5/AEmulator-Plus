@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Forme de l\'écran</string>
+    <string name="sk_round">Écran rond</string>
+    <string name="sk_round_sub">L\'invité s\'affiche à travers un cercle (une montre). Les coins de la zone d\'écran restent l\'image du skin, et les touchers à cet endroit n\'atteignent pas l\'invité. L\'écran de l\'invité devient carré.</string>
+    <string name="sk_rotation">Faire pivoter l\'écran</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Dessine l\'écran de l\'invité tourné dans le sens horaire dans la zone d\'écran, comme un écran monté sur le côté dans le téléphone. Le toucher suit. Seule l\'image est tournée : la ROM, son orientation et sa résolution restent telles quelles, et les captures d\'écran gardent l\'orientation propre de l\'invité. La flèche dans l\'éditeur indique où pointe le haut de l\'écran de l\'invité.</string>
+    <string name="sk_soft">Boutons logiciels</string>
+    <string name="sk_soft_sub">Retire de ce skin les touches Retour, Accueil et Menu propres à l\'application et n\'ajoute rien à l\'image. La barre de navigation à l\'écran est activée automatiquement chaque fois que ce skin est affiché, quel que soit le réglage de barre de navigation de la VM.</string>
+</resources>

@@ -17,6 +17,8 @@
     <string name="nav_left">방향 패드 왼쪽</string>
     <string name="nav_right">방향 패드 오른쪽</string>
     <string name="nav_center">방향 패드 가운데</string>
+    <string name="nav_call">통화</string>
+    <string name="nav_end_call">통화 종료</string>
     <string name="nav_trackball">트랙볼</string>
     <string name="nav_trackball_sub">탐색 바 위의 원을 스와이프하여 굴리고, 탭하여 선택합니다.</string>
     <string name="nav_dpad_mode">방향키 모드</string>

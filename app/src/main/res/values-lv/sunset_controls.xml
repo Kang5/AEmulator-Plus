@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad pa kreisi</string>
     <string name="nav_right">D-pad pa labi</string>
     <string name="nav_center">D-pad centrs</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trekbumba</string>
     <string name="nav_trackball_sub">Velciet pa apli virs navigācijas joslas, lai ritinātu; pieskarieties, lai izvēlētos.</string>
     <string name="nav_dpad_mode">Bultiņu taustiņu režīms</string>

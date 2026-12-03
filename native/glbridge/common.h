@@ -45,6 +45,7 @@ enum {
     OP_IMAGE_TEX2,          /* u32 target, u32 w, u32 h, u32 row pitch in pixels, u32 HAL format (1 RGBA_8888, 2 RGBX_8888, 3 RGB_888,
                                4 RGB_565), block of ((h - 1) * pitch + w) pixels as the buffer holds them: a window buffer as a texture
                                without the guest widening or repacking it. See AEMU_CAP_IMAGE_TEX2. */
+    OP_PRESENT_FRAMEBUFFER,
 };
 
 /* What the host can do beyond protocol 1. The guest asks once, after OP_HELLO, with an OP_PING that carries AEMU_CAPS_PROBE; a host that
@@ -52,6 +53,7 @@ enum {
 #define AEMU_CAPS_PROBE     0xAE000001u
 #define AEMU_CAP_SWAP_FMT   1u
 #define AEMU_CAP_IMAGE_TEX2 2u
+#define AEMU_CAP_PRESENT_FRAMEBUFFER 4u
 
 /* how many values glGet* gives for a name; 0: a list whose length is another name's value (each side asks for it) */
 static inline uint32_t aemu_get_count0(uint32_t pname, uint32_t *count_name) {

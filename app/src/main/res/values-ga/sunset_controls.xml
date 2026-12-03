@@ -19,6 +19,8 @@
     <string name="nav_left">D-pad clé</string>
     <string name="nav_right">D-pad deas</string>
     <string name="nav_center">D-pad lár</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Liathróid rianta</string>
     <string name="nav_trackball_sub">Scuab an ciorcal os cionn an bharra nascleanúna chun rolladh; tapáil chun roghnú.</string>
     <string name="nav_dpad_mode">Mód eochracha saigheada</string>

@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad para a esquerda</string>
     <string name="nav_right">D-pad para a direita</string>
     <string name="nav_center">D-pad centro</string>
+    <string name="nav_call">Chamar</string>
+    <string name="nav_end_call">Terminar chamada</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Deslize no círculo acima da barra de navegação para rolar; toque para selecionar.</string>
     <string name="nav_dpad_mode">Modo de teclas de seta</string>

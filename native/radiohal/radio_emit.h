@@ -1,5 +1,10 @@
 #define CONF_PATH "/vendor/etc/aemu-radio.conf"
 #define INT_MAX_U 0x7fffffff
+#define RAT_LTE 14
+#define RAT_GSM 16
+#define RAT_TD_SCDMA 17
+#define RAT_LTE_CA 19
+#define RAT_NR 20
 
 static char g_cfg[8192];
 static size_t g_cfgl;
@@ -29,13 +34,17 @@ static const char *cfg(const char *key) {
     return "";
 }
 
-static i32 cfg_int(const char *key) {
-    const char *s = cfg(key);
+static i32 parse_int(const char *s) {
     i32 v = 0;
     int neg = 0;
+
     if (*s == '-') { neg = 1; s++; }
     while (*s >= '0' && *s <= '9') { v = v * 10 + (*s - '0'); s++; }
     return neg ? -v : v;
+}
+
+static i32 cfg_int(const char *key) {
+    return parse_int(cfg(key));
 }
 
 static int hexval(char c) {
@@ -161,6 +170,42 @@ static void pb_card(struct pb *p, int present) {
     }
 }
 
+static void pb_card_14(struct pb *p, int present) {
+    u8 *card = aalloc(96);
+    u8 *app = aalloc(64);
+    i32 *status = (i32 *)card;
+    i32 *app_status = (i32 *)app;
+    struct hstr *apps = (struct hstr *)(card + 24);
+    const char *iccid = present ? cfg("iccid") : "";
+    const char *atr = present ? "3B00" : "";
+    const char *aid = "A0000000871002";
+    char *atr_bytes, *iccid_bytes, *eid_bytes, *aid_bytes, *label_bytes;
+    int card_parent, app_parent;
+
+    status[0] = present;
+    status[2] = present ? 0 : -1;
+    status[3] = -1;
+    status[4] = -1;
+    apps->ptr = (u64)(uptr)app;
+    apps->size = present;
+    app_status[0] = 2;
+    app_status[1] = 5;
+    hs_set(card, 48, atr, &atr_bytes);
+    hs_set(card, 64, iccid, &iccid_bytes);
+    hs_set(card, 80, "", &eid_bytes);
+    hs_set(app, 16, aid, &aid_bytes);
+    hs_set(app, 32, "USIM", &label_bytes);
+    card_parent = pb_ptr(p, card, 96, -1, 0);
+    app_parent = pb_ptr(p, app, present ? 64 : 0, card_parent, 24);
+    if (present) {
+        pb_ptr(p, aid_bytes, strlen(aid) + 1, app_parent, 16);
+        pb_ptr(p, label_bytes, 5, app_parent, 32);
+    }
+    pb_ptr(p, atr_bytes, strlen(atr) + 1, card_parent, 48);
+    pb_ptr(p, iccid_bytes, strlen(iccid) + 1, card_parent, 64);
+    pb_ptr(p, eid_bytes, 1, card_parent, 80);
+}
+
 static void pb_signal(struct pb *p) {
     i32 *m = aalloc(64);
     for (int i = 0; i < 15; i++) m[i] = INT_MAX_U;
@@ -230,5 +275,176 @@ static void pb_setup_list(struct pb *p, int n) {
         setup_fill(e, 1, vals);
         for (int k = 0; k < 6; k++) hs_set(e, SETUP_OFFS[k], vals[k], &chars[k]);
         for (int k = 0; k < 6; k++) pb_ptr(p, chars[k], strlen(vals[k]) + 1, pa, (u64)i * 120 + SETUP_OFFS[k]);
+    }
+}
+
+static void pb_reg_new(struct pb *p, int voice, int up, int rat) {
+    u32 identity_offset = voice ? 32 : 16;
+    u32 size = voice ? 120 : 112;
+    u8 *registration = aalloc(size);
+    i32 *state = (i32 *)registration;
+    u8 *cell = aalloc(88);
+    i32 *cell_numbers = (i32 *)(cell + 32);
+    int nr = rat == RAT_NR;
+    int lte = rat == RAT_LTE || rat == RAT_LTE_CA || nr;
+    int cdma = (rat >= 4 && rat <= 8) || rat == 12 || rat == 13;
+    int wcdma = rat == 3 || (rat >= 9 && rat <= 11) || rat == 15;
+    int tdscdma = rat == RAT_TD_SCDMA;
+    int vector_index = lte ? 3 : cdma ? 2 : wcdma ? 1 : tdscdma ? 4 : 0;
+    int cell_type = lte ? 3 : cdma ? 2 : wcdma ? 4 : tdscdma ? 5 : 1;
+    u32 cell_size = lte || tdscdma ? 88 : cdma ? 56 : 80;
+    u32 names_offset = cdma ? 24 : tdscdma ? 56 : 48;
+    u32 offset;
+    struct hstr *vector;
+    const char *mcc = cfg("mcc");
+    const char *mnc = cfg("mnc");
+    const char *name = cfg("operator");
+    const char *short_name = cfg("short");
+    char *mcc_bytes, *mnc_bytes, *name_bytes, *short_bytes;
+    int parent, child, i;
+
+    state[0] = up ? 1 : 0;
+    state[1] = up ? (nr ? RAT_LTE : rat) : 0;
+    if (!voice) {
+        state[3] = 1;
+        if (up && lte) registration[104] = 1;
+        if (up && nr) {
+            registration[107] = 1;
+            registration[109] = 1;
+        }
+    }
+    *(i32 *)(registration + identity_offset) = up ? cell_type : 0;
+    if (!cdma) {
+        hs_set(cell, 0, mcc, &mcc_bytes);
+        hs_set(cell, 16, mnc, &mnc_bytes);
+        cell_numbers[0] = 1;
+        cell_numbers[1] = 1;
+        cell_numbers[2] = 1;
+        if (lte) *(i32 *)(cell + 80) = 20000;
+        if (tdscdma) *(i32 *)(cell + 48) = 10054;
+    }
+    hs_set(cell, names_offset, name, &name_bytes);
+    hs_set(cell, names_offset + 16, short_name, &short_bytes);
+    parent = pb_ptr(p, registration, size, -1, 0);
+    for (i = 0; i < 5; i++) {
+        offset = identity_offset + 8 + 16 * (u32)i;
+        if (!up || i != vector_index) {
+            pb_empty_children(p, parent, offset, 1);
+            continue;
+        }
+        vector = (struct hstr *)(registration + offset);
+        vector->ptr = (u64)(uptr)cell;
+        vector->size = 1;
+        child = pb_ptr(p, cell, cell_size, parent, offset);
+        if (!cdma) {
+            pb_ptr(p, mcc_bytes, strlen(mcc) + 1, child, 0);
+            pb_ptr(p, mnc_bytes, strlen(mnc) + 1, child, 16);
+        }
+        pb_ptr(p, name_bytes, strlen(name) + 1, child, names_offset);
+        pb_ptr(p, short_bytes, strlen(short_name) + 1, child, names_offset + 16);
+    }
+}
+
+static void pb_signal_14(struct pb *p, int up, int rat) {
+    i32 *signal = aalloc(108);
+    int i;
+
+    for (i = 0; i < 27; i++) signal[i] = INT_MAX_U;
+    if (up && (rat == RAT_LTE || rat == RAT_LTE_CA || rat == RAT_NR)) {
+        signal[8] = 20;
+        signal[9] = 90;
+        signal[10] = 10;
+        signal[11] = 100;
+        if (rat == RAT_NR) {
+            signal[21] = 90;
+            signal[22] = 10;
+            signal[23] = 20;
+        }
+    } else if (up && rat == RAT_TD_SCDMA) {
+        signal[14] = 20;
+        signal[15] = 99;
+        signal[16] = 55;
+    } else if (up && (rat == 3 || (rat >= 9 && rat <= 11) || rat == 15)) {
+        signal[17] = 20;
+        signal[18] = 99;
+    } else if (up) {
+        signal[0] = 20;
+        signal[1] = 99;
+    }
+    pb_ptr(p, signal, 108, -1, 0);
+}
+
+static void pb_setup_14(struct pb *p, int list, int active, int cause) {
+    static const char *const addresses[] = { "10.0.2.15/24" };
+    static const char *const dns[] = { "8.8.8.8", "1.1.1.1" };
+    static const char *const gateways[] = { "10.0.2.2" };
+    const char *const *values[] = { addresses, dns, gateways };
+    const int counts[] = { 1, 2, 1 };
+    u8 *result = aalloc(112);
+    i32 *fields = (i32 *)result;
+    struct hstr *results = aalloc(16);
+    struct hstr *entries[3];
+    char *strings[3][2];
+    char *iface_bytes;
+    const char *iface = active ? "eth0" : "";
+    int parent, child, i, j;
+
+    results->ptr = (u64)(uptr)result;
+    results->size = active;
+    fields[0] = cause;
+    fields[1] = -1;
+    fields[2] = active ? 1 : -1;
+    fields[3] = active ? 2 : 0;
+    fields[26] = active ? 1500 : 0;
+    hs_set(result, 24, iface, &iface_bytes);
+    for (i = 0; i < 3; i++) {
+        entries[i] = aalloc(32);
+        ((struct hstr *)(result + 40 + 16 * i))->ptr = (u64)(uptr)entries[i];
+        ((struct hstr *)(result + 40 + 16 * i))->size = active ? counts[i] : 0;
+        for (j = 0; j < counts[i]; j++) hs_set((u8 *)entries[i], 16 * (u32)j, values[i][j], &strings[i][j]);
+    }
+    if (list) {
+        parent = pb_ptr(p, results, 16, -1, 0);
+        parent = pb_ptr(p, result, active ? 112 : 0, parent, 0);
+        if (!active) return;
+    } else {
+        parent = pb_ptr(p, result, 112, -1, 0);
+    }
+    pb_ptr(p, iface_bytes, strlen(iface) + 1, parent, 24);
+    for (i = 0; i < 3; i++) {
+        child = pb_ptr(p, entries[i], active ? 16 * (u64)counts[i] : 0, parent, 40 + 16 * (u64)i);
+        if (!active) continue;
+        for (j = 0; j < counts[i]; j++)
+            pb_ptr(p, strings[i][j], strlen(values[i][j]) + 1, child, 16 * (u64)j);
+    }
+    pb_empty_children(p, parent, 88, 1);
+}
+
+static void pb_channels_14(struct pb *p, int active, int rat) {
+    const int nr = rat == RAT_NR;
+    const int count = !active ? 0 : (nr || rat == RAT_LTE_CA) ? 2 : 1;
+    struct hstr *vector = aalloc(16);
+    u8 *cells = aalloc(96);
+    i32 *cid = aalloc(8);
+    int parent, i;
+
+    vector->ptr = (u64)(uptr)cells;
+    vector->size = count;
+    *cid = 1;
+    parent = pb_ptr(p, vector, 16, -1, 0);
+    parent = pb_ptr(p, cells, 48 * (u64)count, parent, 0);
+    for (i = 0; i < count; i++) {
+        u8 *cell = cells + 48 * i;
+        i32 *fields = (i32 *)cell;
+        struct hstr *context_ids = (struct hstr *)(cell + 24);
+
+        fields[0] = i == 0 ? 1 : 2;
+        fields[1] = i == 1 && nr ? 100000 : 20000;
+        fields[2] = i == 1 && nr ? RAT_NR : RAT_LTE;
+        fields[4] = i == 1 && nr ? 3 : 2;
+        fields[10] = i + 1;
+        context_ids->ptr = (u64)(uptr)cid;
+        context_ids->size = 1;
+        pb_ptr(p, cid, 4, parent, 48 * (u64)i + 24);
     }
 }

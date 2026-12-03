@@ -26,6 +26,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/uio.h>
 #include <sys/un.h>
 #include <time.h>
 #include <unistd.h>
@@ -82,6 +83,9 @@ struct conn {
     unsigned pgen;
     GLuint pprog;
     struct { uint64_t id; unsigned long serial, use; GLuint tex; } ptex[4];
+    EGLSurface framebuffer_surface;
+    unsigned framebuffer_generation;
+    int framebuffer_swap_interval_set;
 };
 static __thread struct conn *C;
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -93,7 +97,7 @@ static EGLConfig g_cfg;
 static pthread_mutex_t g_win_lock = PTHREAD_MUTEX_INITIALIZER;
 static ANativeWindow *g_win;
 static unsigned g_win_gen;
-static volatile uint64_t g_presented;
+static uint64_t g_presented;
 static int g_listen = -1;
 /* the GLES 3 minor version the guest is told: 1 when the phone's contexts are 3.1 or newer (every 3.1 entry point
  * is carried; 3.2's are not), else 0 */
@@ -107,6 +111,43 @@ static void wr_all(const void *p, size_t n) {
         ssize_t k = send(C->fd, c, n, MSG_NOSIGNAL);
         if (k <= 0) { if (k < 0 && errno == EINTR) continue; C->dead = 1; return; }
         c += k; n -= (size_t)k;
+    }
+}
+
+static void write_reversed_rows(const uint8_t *pixels, size_t row_bytes, int height) {
+    struct iovec rows[128];
+    struct msghdr message = {0};
+    size_t count;
+    size_t index;
+    size_t remaining;
+    ssize_t written;
+
+    while (height > 0 && !C->dead) {
+        count = height < 128 ? (size_t)height : 128;
+        for (index = 0; index < count; index++) {
+            rows[index].iov_base = (void *)(pixels + (size_t)--height * row_bytes);
+            rows[index].iov_len = row_bytes;
+        }
+        message.msg_iov = rows;
+        message.msg_iovlen = count;
+        while (message.msg_iovlen) {
+            written = sendmsg(C->fd, &message, MSG_NOSIGNAL);
+            if (written < 0 && errno == EINTR) continue;
+            if (written <= 0) {
+                C->dead = 1;
+                return;
+            }
+            remaining = (size_t)written;
+            while (message.msg_iovlen && remaining >= message.msg_iov->iov_len) {
+                remaining -= message.msg_iov->iov_len;
+                message.msg_iov++;
+                message.msg_iovlen--;
+            }
+            if (remaining) {
+                message.msg_iov->iov_base = (uint8_t *)message.msg_iov->iov_base + remaining;
+                message.msg_iov->iov_len -= remaining;
+            }
+        }
     }
 }
 static void reply(const void *p, uint32_t n) {
@@ -969,19 +1010,31 @@ static void swap_fmt(const uint8_t *p) {
     struct surf *s = C->surf;
     int w = (int)rd32(&p), h = (int)rd32(&p);
     struct lay l;
+    uint32_t pitch;
+    int ok, packed_rgba, y;
+    size_t need, total;
+
     l.bpp = (int)rd32(&p);
-    uint32_t pitch = rd32(&p);
+    pitch = rd32(&p);
     l.ro = (int)rd32(&p); l.rl = (int)rd32(&p); l.go = (int)rd32(&p); l.gl = (int)rd32(&p);
     l.bo = (int)rd32(&p); l.bl = (int)rd32(&p); l.ao = (int)rd32(&p); l.al = (int)rd32(&p);
-    int ok = w > 0 && h > 0 && (l.bpp == 16 || l.bpp == 24 || l.bpp == 32) && pitch >= (uint32_t)w * (uint32_t)(l.bpp / 8) &&
+    ok = w > 0 && h > 0 && (l.bpp == 16 || l.bpp == 24 || l.bpp == 32) && pitch >= (uint64_t)w * (uint32_t)(l.bpp / 8) &&
              l.rl >= 1 && l.rl <= 8 && l.gl >= 1 && l.gl <= 8 && l.bl >= 1 && l.bl <= 8 && l.al >= 0 && l.al <= 8 &&
              l.ro >= 0 && l.go >= 0 && l.bo >= 0 && l.ao >= 0 && l.ro + l.rl <= l.bpp && l.go + l.gl <= l.bpp && l.bo + l.bl <= l.bpp &&
              (!l.al || l.ao + l.al <= l.bpp) && (uint64_t)pitch * (uint32_t)h < (256u << 20);
     if (!ok) { LOG("a frame layout the host cannot make (%dx%d, %d bits, pitch %u)", w, h, l.bpp, pitch); C->dead = 1; return; }
-    size_t need = (size_t)w * (size_t)h * 4, total = (size_t)pitch * (size_t)(h - 1) + (size_t)w * (size_t)(l.bpp / 8);
+    packed_rgba = l.bpp == 32 && (size_t)pitch == (size_t)w * 4 &&
+        l.ro == 0 && l.go == 8 && l.bo == 16 && l.ao == 24 &&
+        l.rl == 8 && l.gl == 8 && l.bl == 8 && l.al == 8;
+    need = (size_t)w * (size_t)h * 4;
+    total = (size_t)pitch * (size_t)(h - 1) + (size_t)w * (size_t)(l.bpp / 8);
     if (C->px_cap < need) { free(C->px); C->px = malloc(need); C->px_cap = C->px ? need : 0; }
-    if (C->out_cap < total) { free(C->out); C->out = calloc(1, total); C->out_cap = C->out ? total : 0; }   /* (zero: the padding of a row stays zero) */
-    if (!C->px || !C->out) { C->dead = 1; return; }
+    if (!packed_rgba && C->out_cap < total) {
+        free(C->out);
+        C->out = calloc(1, total);
+        C->out_cap = C->out ? total : 0;
+    }
+    if (!C->px || (!packed_rgba && !C->out)) { C->dead = 1; return; }
     if (!x || !s || s->w != w || s->h != h) memset(C->px, 0, need);
     else {
         GLint align = 4, row = 0, rows = 0, pix = 0, pbo = 0;
@@ -1003,9 +1056,13 @@ static void swap_fmt(const uint8_t *p) {
         if (row) glPixelStorei(GL_PACK_ROW_LENGTH, row);
         if (pbo) glBindBuffer(GL_PIXEL_PACK_BUFFER, (GLuint)pbo);
     }
-    for (int y = 0; y < h; y++) lay_row(C->out + (size_t)y * pitch, C->px + (size_t)(h - 1 - y) * (size_t)w * 4, w, &l);
     reply_flush();
-    wr_all(C->out, total);
+    if (packed_rgba) {
+        write_reversed_rows(C->px, pitch, h);
+    } else {
+        for (y = 0; y < h; y++) lay_row(C->out + (size_t)y * pitch, C->px + (size_t)(h - 1 - y) * (size_t)w * 4, w, &l);
+        wr_all(C->out, total);
+    }
     C->frames++;
 }
 
@@ -1185,10 +1242,66 @@ static uint32_t present(uint64_t id, int w, int h) {
                 eglDestroySurface(g_dpy, C->psurf); C->psurf = EGL_NO_SURFACE;
             }
         }
-        if (known) g_presented++;
+        if (known) __atomic_add_fetch(&g_presented, 1, __ATOMIC_RELAXED);
     }
     pthread_mutex_unlock(&g_win_lock);
     return known;
+}
+
+static uint32_t present_framebuffer(int width, int height) {
+    struct hctx *ctx = C->ctx;
+    struct surf *surf = C->surf;
+    EGLint sample_buffers = 0;
+    EGLint window_width = 0;
+    EGLint window_height = 0;
+    EGLBoolean shown = EGL_FALSE;
+    GLboolean scissor;
+
+    if (!ctx || !surf || !surf->fbo || surf->w != width || surf->h != height) {
+        __atomic_store_n(&g_presented, 0, __ATOMIC_RELAXED);
+        return 0;
+    }
+    pthread_mutex_lock(&g_win_lock);
+    if (C->framebuffer_generation != g_win_gen) {
+        if (C->framebuffer_surface != EGL_NO_SURFACE) eglDestroySurface(g_dpy, C->framebuffer_surface);
+        C->framebuffer_surface = EGL_NO_SURFACE;
+        C->framebuffer_generation = g_win_gen;
+    }
+
+    if (g_win && C->framebuffer_surface == EGL_NO_SURFACE &&
+        eglGetConfigAttrib(g_dpy, g_cfg, EGL_SAMPLE_BUFFERS, &sample_buffers) && !sample_buffers) {
+        C->framebuffer_surface = eglCreateWindowSurface(g_dpy, g_cfg, g_win, 0);
+        C->framebuffer_swap_interval_set = 0;
+    }
+    if (C->framebuffer_surface != EGL_NO_SURFACE &&
+        eglQuerySurface(g_dpy, C->framebuffer_surface, EGL_WIDTH, &window_width) &&
+        eglQuerySurface(g_dpy, C->framebuffer_surface, EGL_HEIGHT, &window_height) &&
+        window_width == width && window_height == height &&
+        eglMakeCurrent(g_dpy, C->framebuffer_surface, C->framebuffer_surface, ctx->egl)) {
+        if (!C->framebuffer_swap_interval_set) {
+            eglSwapInterval(g_dpy, 0);
+            C->framebuffer_swap_interval_set = 1;
+        }
+        resolve(surf);
+        scissor = glIsEnabled(GL_SCISSOR_TEST);
+        if (scissor) glDisable(GL_SCISSOR_TEST);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, surf->fbo);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, real_fb(ctx->read_fb));
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, real_fb(ctx->draw_fb));
+        if (scissor) glEnable(GL_SCISSOR_TEST);
+        shown = eglSwapBuffers(g_dpy, C->framebuffer_surface);
+        if (!eglMakeCurrent(g_dpy, ctx->pb, ctx->pb, ctx->egl)) C->dead = 1;
+        if (!shown && !C->dead) {
+            eglDestroySurface(g_dpy, C->framebuffer_surface);
+            C->framebuffer_surface = EGL_NO_SURFACE;
+        }
+    }
+    if (shown) __atomic_add_fetch(&g_presented, 1, __ATOMIC_RELAXED);
+    else __atomic_store_n(&g_presented, 0, __ATOMIC_RELAXED);
+    pthread_mutex_unlock(&g_win_lock);
+    return shown == EGL_TRUE;
 }
 
 
@@ -1371,9 +1484,22 @@ static void hd_other(unsigned op, const uint8_t *p, uint32_t len) {
         break;
     }
     case OP_PING:
-        if (len >= 4 && rd32(&p) == AEMU_CAPS_PROBE) { reply32(1u | (AEMU_CAP_SWAP_FMT | AEMU_CAP_IMAGE_TEX2) << 1); break; }   /* (no GL here: the guest has no context yet) */
+        if (len >= 4 && rd32(&p) == AEMU_CAPS_PROBE) {
+            reply32(1u | (AEMU_CAP_SWAP_FMT | AEMU_CAP_IMAGE_TEX2 | AEMU_CAP_PRESENT_FRAMEBUFFER) << 1);
+            break;
+        }
         glFinish(); reply32(1); break;
     case OP_SWAP_FMT: swap_fmt(p); break;
+    case OP_PRESENT_FRAMEBUFFER: {
+        int width;
+        int height;
+
+        if (len != 8) { reply32(0); break; }
+        width = (int)rd32(&p);
+        height = (int)rd32(&p);
+        reply32(present_framebuffer(width, height));
+        break;
+    }
     case OP_IMAGE_TEX2: {
         GLenum target = rd32(&p); GLsizei w = (GLsizei)rd32(&p), h = (GLsizei)rd32(&p); uint32_t pitch = rd32(&p), format = rd32(&p), n;
         const void *d = rdblob(&p, &n);
@@ -1400,7 +1526,15 @@ static void hd_other(unsigned op, const uint8_t *p, uint32_t len) {
     }
     case OP_PRESENT: { uint64_t id = rd64(&p); int w = (int)rd32(&p), h = (int)rd32(&p); reply32(present(id, w, h)); break; }
     case OP_SWAP_BUF: {
-        int w = (int)rd32(&p), h = (int)rd32(&p); uint64_t id = rd64(&p), gen = rd64(&p), frame = rd64(&p);
+        int w, h;
+        uint64_t id, gen, frame;
+
+        if (len != 32) break;
+        w = (int)rd32(&p);
+        h = (int)rd32(&p);
+        id = rd64(&p);
+        gen = rd64(&p);
+        frame = rd64(&p);
         swap_buf(w, h, id, gen, frame);
         break;
     }
@@ -1554,6 +1688,7 @@ static void *serve(void *arg) {
     if (c.frames) LOG("a drawing thread of pid %d is gone after %lu frames", c.pid, c.frames);
     release_current();
     present_drop();
+    if (c.framebuffer_surface != EGL_NO_SURFACE) eglDestroySurface(g_dpy, c.framebuffer_surface);
     eglReleaseThread();
     pid_count(c.pid, -1);
     close(c.fd);
@@ -1594,7 +1729,7 @@ JNIEXPORT jstring JNICALL Java_app_aemu_core_GlHost_nativeStart(JNIEnv *env, jcl
     if (g_listen >= 0) { shutdown(g_listen, SHUT_RDWR); close(g_listen); g_listen = -1; }
     pthread_mutex_lock(&g_lock);
     for (int i = 0; i < 512; i++) if (g_buf[i].id) buf_drop(&g_buf[i]);     /* (a new guest numbers its buffers anew) */
-    g_presented = 0;
+    __atomic_store_n(&g_presented, 0, __ATOMIC_RELAXED);
     pthread_mutex_unlock(&g_lock);
     unlink(a.sun_path);
     int ls = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
@@ -1647,7 +1782,7 @@ JNIEXPORT void JNICALL Java_app_aemu_core_GlHost_nativeSurface(JNIEnv *env, jcla
 }
 JNIEXPORT jlong JNICALL Java_app_aemu_core_GlHost_nativePresented(JNIEnv *env, jclass cls) {
     (void)env; (void)cls;
-    return (jlong)g_presented;
+    return (jlong)__atomic_load_n(&g_presented, __ATOMIC_RELAXED);
 }
 JNIEXPORT void JNICALL Java_app_aemu_core_GlHost_nativeTrace(JNIEnv *env, jclass cls, jboolean on) {
     (void)env; (void)cls;

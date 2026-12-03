@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekran shakli</string>
+    <string name="sk_round">Yumaloq displey</string>
+    <string name="sk_round_sub">Mehmon doira (soat) orqali ko‘rinadi. Ekran maydonining burchaklari skin rasmi bo‘lib qoladi va u yerdagi tegishlar mehmonga yetmaydi. Mehmon ekrani kvadrat qilinadi.</string>
+    <string name="sk_rotation">Displeyni burish</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Mehmon displeyini ekran maydoni ichida soat mili bo‘ylab burilgan holda chizadi, telefonga yon tomonidan o‘rnatilgan ekran kabi. Tegish unga ergashadi. Faqat rasm buriladi: ROM, uning yo‘nalishi va ruxsati o‘zgarishsiz qoladi, skrinshotlar esa mehmonning o‘z yo‘nalishini saqlaydi. Muharrirdagi strelka mehmon ekranining yuqori qismi qayerga qaraganini ko‘rsatadi.</string>
+    <string name="sk_soft">Dasturiy tugmalar</string>
+    <string name="sk_soft_sub">Bu skindan ilovaning o‘z Orqaga, Bosh va Menyu tugmalarini olib tashlaydi va rasmga hech narsa qo‘shmaydi. Bu skin ko‘rsatilganda VM navigatsiya paneli sozlamasidan qat’i nazar, ekrandagi navigatsiya paneli avtomatik yoqiladi.</string>
+</resources>

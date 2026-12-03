@@ -31,7 +31,7 @@ internal data class HostBatteryState(val percent: Int, val status: Int, val plug
      * BatteryService starts observing "SUBSYSTEM=power_supply" and re-reads every node on such a message: there is no
      * `dumpsys battery set` before 4.2 and no other trigger. libaemushim hands these to the guest (native/guestshim/uevent.h).
      */
-    fun uevents(): List<ByteArray> {
+    fun uevents(technology: String = "Li-ion"): List<ByteArray> {
         fun event(name: String, vararg more: String): ByteArray {
             val path = "/class/power_supply/$name"
             val parts = listOf("change@$path", "ACTION=change", "DEVPATH=$path", "SUBSYSTEM=power_supply", "POWER_SUPPLY_NAME=$name") + more
@@ -41,16 +41,21 @@ internal data class HostBatteryState(val percent: Int, val status: Int, val plug
             event("ac", "POWER_SUPPLY_ONLINE=${if (ac || wireless) 1 else 0}"),
             event("usb", "POWER_SUPPLY_ONLINE=${if (usb) 1 else 0}"),
             event("battery", "POWER_SUPPLY_STATUS=$statusText", "POWER_SUPPLY_HEALTH=Good", "POWER_SUPPLY_PRESENT=1",
-                "POWER_SUPPLY_TECHNOLOGY=Li-ion", "POWER_SUPPLY_CAPACITY=$percent"))
+                "POWER_SUPPLY_TECHNOLOGY=$technology", "POWER_SUPPLY_CAPACITY=$percent"))
     }
 
     /** Only emulator-created nodes: never follow ROM symlinks into the host filesystem. */
-    fun writeSysfs(root: File) {
+    fun writeSysfs(root: File, spoof: BatterySpoof? = null) {
         val base = root.canonicalFile
         val current = when (status) { 2 -> "500000"; 3 -> "-400000"; else -> "0" }
         val entries = mapOf("battery/capacity" to percent.toString(), "battery/status" to statusText,
             "battery/current_now" to current, "battery/current_avg" to current,
             "battery/charge_counter" to (40000L * percent).toString(),
+            // the cell's identity, written every time so that a spoofed value turned off again goes back to these (see BatterySpoof)
+            "battery/technology" to "Li-ion", "battery/temp" to "250", "battery/batt_temp" to "250",
+            "battery/voltage_now" to "4200000", "battery/voltage_avg" to "4200000", "battery/batt_vol" to "4200",
+            "battery/charge_full" to "4000000", "battery/charge_full_design" to "4000000", "battery/energy_full" to "4000000",
+            "battery/energy_full_design" to "4000000", "battery/cycle_count" to "1",
             "battery/energy_now" to (40000L * percent).toString(),
             "battery/capacity_level" to when {
                 percent >= 95 -> "Full"; percent >= 70 -> "High"; percent >= 30 -> "Normal"; percent >= 15 -> "Low"; else -> "Critical" },
@@ -58,7 +63,9 @@ internal data class HostBatteryState(val percent: Int, val status: Int, val plug
             "wireless/type" to "Wireless", "wireless/online" to if (wireless) "1" else "0",
             // Samsung's own node: 0 none, 1 USB, 2 AC
             "battery/charging_source" to if (ac || wireless) "2" else if (usb) "1" else "0")
-        for ((path, value) in entries) {
+        // spoofed cell (technology, temperature, voltage, capacity, cycle count) over the defaults above
+        val all = if (spoof != null && spoof.active) entries + spoof.sysfs(percent) else entries
+        for ((path, value) in all) {
             val file = File(base, "sys/class/power_supply/$path")
             check(file.canonicalFile == file.absoluteFile) { "Battery node is a symlink: $path" }
             file.parentFile!!.mkdirs()

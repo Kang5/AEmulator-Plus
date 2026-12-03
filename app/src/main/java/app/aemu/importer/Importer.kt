@@ -22,6 +22,7 @@ import android.net.Uri
 import android.system.Os
 import app.aemu.core.CscImport
 import app.aemu.core.GuestImage
+import app.aemu.core.PreloadLinks
 import app.aemu.core.PropArea
 import app.aemu.core.LegacyFirmware
 import app.aemu.core.LocalizedIOException
@@ -176,6 +177,8 @@ class Importer(
             throw LocalizedIOException("no Android system partition found in file", R.string.imp_no_android_system_partition_found_in)
         finishTree()
         applyPendingCsc()
+        // Samsung stock apps that are links into /preload: say at once if that partition did not come with the package
+        runCatching { PreloadLinks.describe(PreloadLinks.scan(root)) }.getOrNull()?.let { log("preload: $it") }
         if (recovery == null) runCatching { rebuildRecoveryFromBoot() }.onFailure { log("recovery: rebuild from boot failed (${it.message}), skipped") }
         if (recovery != null) recovery?.let { r -> runCatching { RecoveryImage.install(paths, r, log) }.onFailure { log("recovery: install failed (${it.message}), skipped") } }
         // no recovery image of its own: early Samsung kernels hold the recovery in the same initramfs as Android's init.rc

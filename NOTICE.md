@@ -231,3 +231,109 @@ run on a device or in qemu (only the two drivers were built, not loaded in a gue
   ids equal its parent's, and the window is 5 s (child younger than 10 s) instead of 3 s (younger than 3 s). One line per wait
   (`ids-wait pid=... zygote=... steps=... ids=yes|NONE`, at most 150 a boot) goes to `dev/aemu-xattr.log` in the log bundle. Not run on
   a device or in qemu: the unmodified source was built first and is byte-identical to the shipped binary; the changed one only built.
+
+- **2026-11-30**: lock screen options and credential saving on the native engine. Two gaps, one report: "the lock screen
+  settings show only Swipe and None". (1) The picker: Settings of 10+ hides PIN, pattern and password when the device
+  declares no `android.software.secure_lock_screen` feature (`ChooseLockGenericController.isScreenLockVisible` ->
+  `LockPatternUtils.hasSecureLockScreen` -> `PackageManager.hasSystemFeature`, read once by `LockSettingsService` at its
+  start). ROMs that carry no declaration (several vendor and TV builds) showed exactly Swipe and None, on every release
+  from 10 to 17. `core/TreeFixer.kt` now writes `system/etc/permissions/aemu-secure-lock.xml` declaring the feature for
+  api 29+ and deletes it when the firmware declares it itself (a `<feature name=...>` in any etc/permissions xml of
+  system, vendor, odm, product or system_ext). 9 and below ask no such question (checked against the Settings sources of
+  5.0, 6.0, 7.1, 8.0, 9.0). (2) Saving: gatekeeperd lost its software fallback when the HAL became HIDL in 8.0, so the
+  hardware module the HIDL passthrough opens had to exist or every enroll/verify died ("Unable to open GateKeeper HAL",
+  no `android.service.gatekeeper.IGateKeeperService`, Settings throws "Failed to create gatekeeper"). 8.0 - 17 had no
+  module the loader would find: `gatekeeper.default.so` of kernel 28 (2026-11-21) is now built into every kernel from 26
+  up — `app/src/main/assets/engines/n64-{26,27,29,30,31,33,34,35,36,37}/vendor#lib{,64}#hw#gatekeeper.default.so`, the
+  same `native/guest64/28/gatekeeper_default.c` unchanged, byte-identical to the 28 pair (`sh
+  native/guest64/build-gatekeeper-zig.sh <tag>` now builds any tag; kernel 28's own pair is untouched). 6.0 - 7.1 keep
+  gatekeeperd's built-in software GateKeeper ("falling back to software GateKeeper", verified in the 6.0 gatekeeperd
+  source) and need nothing. `core/TreeFixer.kt` also sets a Treble tree's board gatekeeper modules
+  (`gatekeeper.<board>.so`, the TEE ones libhardware picks over "default" through ro.board.platform) aside in
+  `vendor/lib(64)/hw` and `odm/lib(64)/hw`, like its keystore ones, so the loader falls back to the software module.
+  5.0/5.1 are left as they are: their gatekeeper handle layout (uint32 version) and verify signature differ from 6.0's
+  and could not be verified against a reachable 5.0 source, so no module is shipped there. Known remaining gap, not
+  fixed here: a GSI tree (no firmware vendor side) has no gatekeeper HIDL service program to load any module, so
+  enroll/verify needs the engine to ship the service binary (an AOSP build, not a zig one). The Kotlin code was not
+  compiled with Gradle and nothing was run on a device or in qemu; the gatekeeper module was verified by rebuilding
+  kernel 28 from the unmodified source (byte-identical to the shipped pair) before building the new pairs.
+
+## 2026-12-01: Vulkan bridge, Vulkan 1.1 physical-device queries
+
+- **2026-12-01**: programs that use Vulkan crashed in the guest on Android 17. Android's loader tells every program that the instance is 1.1 or newer and forwards
+  `vkGetPhysicalDeviceProperties2`, `vkGetPhysicalDeviceFeatures2` and the other 1.1 physical-device queries to the driver without checking that it has them; the bridge's
+  driver (`native/vkbridge/guest.c`, Vulkan 1.0) had none, so the loader called a null pointer (Chrome's GPU process, a Vulkan sample app; both in `libvulkan.so`
+  `GetPhysicalDeviceProperties2+56` / `GetPhysicalDeviceFeatures2+56`). The driver now answers all of them under the core and the `_KHR` names, answers
+  `vkEnumeratePhysicalDeviceGroups`, and lists the instance extensions `VK_KHR_get_physical_device_properties2` and `VK_KHR_external_{memory,semaphore,fence}_capabilities`;
+  every answer is built on the 1.0 call and nothing new goes to the host. `native/vkbridge/tests/e2e.c` gained `vk11_case` (it fails on the old driver and passes on the new one) and
+  its instance-extension check now expects the four. Rebuilt with `sh native/vkbridge/build-guest-zig.sh`:
+  `app/src/main/assets/engines/vulkan/{arm64,x86_64}/system#lib64#hw#vulkan.default.so` (the script rebuilt the old pair byte-identical from the old source first). The desktop
+  suite passes (lavapipe, also with ASan + UBSan); the rebuilt drivers were not run on a device or in qemu, and nothing was run after the change on a phone.
+
+## 2026-12-01 (second change): Vulkan bridge, device creation, GPU identity, hwui over Vulkan
+
+- **2026-12-01**: Vulkan programs still drew nothing on Android 17 (OnePlus PLR110 log, "Vulkan Android Test" and others). Cause, from the guest's logcat: Android's loader asks the
+  driver for every Vulkan 1.0 device command when a program makes a device and fails `vkCreateDevice` with `VK_ERROR_INITIALIZATION_FAILED` when one is missing
+  (`E vulkan: missing dev proc: vkGetDeviceMemoryCommitment` ... 22 lines: events, query pools, sparse, pipeline cache data and merging, render area granularity); the bridge's driver
+  had 99 of the 121. `native/vkbridge/gen.py` now generates 19 more commands (`vkCreate/Destroy/Get/Set/ResetEvent`, `vkCmdSet/Reset/WaitEvents`, `vkCreate/DestroyQueryPool`,
+  `vkGetQueryPoolResults`, `vkCmdBegin/EndQuery`, `vkCmdResetQueryPool`, `vkCmdWriteTimestamp`, `vkCmdCopyQueryPoolResults`, `vkGetDeviceMemoryCommitment`,
+  `vkGetRenderAreaGranularity`, `vkMergePipelineCaches`) and `guest.c` answers three itself (`vkGetPipelineCacheData`: no data, `vkGetImageSparseMemoryRequirements`: none,
+  `vkQueueBindSparse`: not present). Generator fix found on the way: an array the host fills (`outarr`) was sized with the length truncated to 32 bits while the real call got the
+  64-bit length (a hostile guest could make the phone's driver write past the buffer through `vkGetQueryPoolResults`); it is now compared at 64 bits. `tests/e2e.c` gained
+  `loader_case` (all 121 commands, list written by gen.py from the registry) and `extras_case`; the desktop suite passes (1008 checks, also under ASan + UBSan).
+- **2026-12-01**: the Vulkan device reports the chip the VM reports: `VkIdentity.kt` (new) turns the preset's GL strings into deviceName / vendorID / deviceID / deviceType, `host.c`
+  (`vkhost_identity`, hook `vkh_fix_vkGetPhysicalDeviceProperties`, generator `HOST_FIX`) applies it to every properties answer, `VkHost.identity`, `VulkanBridge.prepare`. A chip
+  without Vulkan (Adreno before 500, Mali-T / 4xx, PowerVR SGX / Series 6, Tegra 2-4, Intel Atom) and the Host chip show the phone's own. Device IDs are best effort, see `VkIdentity.kt`.
+- **2026-12-01**: `GuestVm.kt`: with the Vulkan bridge up and API 29+, hwui is set to `debug.hwui.renderer=skiavk` / `ro.hwui.use_vulkan=true` (was always `skiagl` / `false`); a file `hwui-gl`
+  in the VM's folder keeps Skia over GL.
+- Rebuilt with `build-host-zig.sh` (libaemuvk.so; its libc stand-in list gained `pthread_mutex_lock/unlock`) and `build-guest-zig.sh`. Kotlin was compiled only for `VkIdentity.kt`
+  (standalone, run against sample GPU strings); nothing was built with Gradle and nothing was run on a phone or in qemu.
+- **2026-12-01**: `host.c`: a physical device is now an entry of ONE instance (`tbl_find_real_in`, `vkh_remove_ent`, `Conn.last_pd`), so a phone driver that answers two instances with the same
+  physical device handle gives the guest two objects, and destroying one instance no longer frees what the other still uses. Reason: with `libvulkan.so` of the guest (uploaded; disassembled:
+  `GetPhysicalDeviceProperties2` reads the table through the first word of the physical device object and calls slot 424, then slot 432) the Chrome GPU-process crash at pc 0 is a table that is
+  not the live instance's; the loader fills those slots from the driver unconditionally, and the driver in that log (192464 bytes) does return both names. This is the best explanation found,
+  NOT confirmed (needs the phone). `tests/e2e.c` `instances_case`: two live instances, destroy the first, use the second.
+
+
+## 2026-12-03: Vulkan bridge, textures of hardware buffers follow their gralloc buffer
+
+- **2026-12-03**: `native/vkbridge/guest.c`: an AHardwareBuffer sampled as a texture (usage without GPU colour output) was copied into its phone-side image once, at bind; later writes by
+  SurfaceFlinger's screenshots, other images of the same buffer or the CPU never reached the GPU (HyperOS 4 launcher: stale picture during app open / close animations). Such an image is now filled again
+  before a submit when the gralloc's count of writes moved (`ahb_refresh`), and a barrier from `UNDEFINED` keeps the content of a bound hardware-buffer image. `tests/e2e.c` gained the matching case;
+  both guest drivers were rebuilt with `build-guest-zig.sh` (same imports). The desktop suite passes; nothing was run on a phone.
+
+## 2026-12-03: Spoofed memory type, battery, screen size and HDR
+
+Added `app/src/main/java/app/aemu/core/DeviceSpoof.kt` (battery cell identity, screen diagonal, HDR claim),
+`app/src/main/java/app/aemu/ui/SpoofSettings.kt` (the settings), new `VmSettings` fields, and `ro.aemu.dpi_x` / `ro.aemu.dpi_y` /
+`ro.aemu.hdr` handling in `native/hwcomposer/hwcomposer.c`, `native/hwchal/hwc.c` and `native/hwc1fb/hwc1fb.c` (the prebuilt engine
+libraries must be rebuilt to pick this up). The RAM type properties were extended and are now pinned in `GuestVm.kt`.
+All of it reports values to the guest; none of it emulates the hardware.
+
+## 2026-12-03: hwcomposer libraries rebuilt for the spoofed screen density / HDR
+
+The 2026-12-03 entry above changed `native/hwchal/hwc.c`, `native/hwc1fb/hwc1fb.c` and `native/hwcomposer/hwcomposer.c` (`ro.aemu.dpi_x` / `ro.aemu.dpi_y` / `ro.aemu.hdr`)
+without rebuilding the prebuilt libraries. They are rebuilt now, with zig 0.17.1 (`pip install ziglang`) and the unchanged build scripts:
+
+- `native/hwchal/build-zig64.sh` -> `engines/n64-{26,27,28,29,30,31,33,34,35,36,37}/vendor#lib64#hw#hwcomposer.default.so`
+- `native/hwchal/build-zig.sh` -> `engines/n64-{26,27,28}/vendor#lib#hw#hwcomposer.default.so`
+- `native/hwcomposer/build-zig.sh` -> `engines/n64-{28,30,31,33,34}/arm32/vendor#lib#hw#hwcomposer.default.so`
+- `native/hwc1fb/build-zig.sh` -> `engines/kk/hwcomposer.default.so`
+- `native/x86_64/build-hwcomposer.sh` -> `engines/common-x86_64/vendor#lib64#hw#hwcomposer.default.so`
+
+Before the rebuild, the scripts were run on the previous sources and gave byte-identical copies of the shipped files, so the toolchain is the one that built them.
+`native/hwc1fb/hwc1fb.c`: `dpi_prop` no longer zero-initialises its 92-byte buffer (`= {0}` compiles to a `memset` call, and the 4.2 - 4.4 guest's import list in
+`build-zig.sh` allows no `memset`; the buffer is read only after a successful `__system_property_get`, which NUL-terminates it). The import set of every rebuilt library
+is the same as before. Nothing was run on a device or in qemu.
+
+## 2026-12-03: Vulkan bridge, 32-bit guest drivers (arm32, x86) for Android 8.0 and newer
+
+- **2026-12-03**: `native/vkbridge/build-guest-zig.sh` now also builds `app/src/main/assets/engines/vulkan/arm32/system#lib#hw#vulkan.default.so` (thumb-linux-musleabi, Cortex-A8 / VFPv3-D16 / softfp, ELF flags
+  soft-float ABI) and `.../x86/system#lib#hw#vulkan.default.so` (x86-linux-musl, SSSE3, `-mstackrealign`), from the same `guest.c`. Imports are the 64-bit drivers' set with `mmap64` / `ftruncate64`
+  for `mmap` / `ftruncate`, all `@LIBC`, no compiler-runtime helper. `guest.c`: `AEMU_BIONIC32` block (bionic's prototypes for the three calls whose 32-bit musl declarations differ, plain `dlsym`),
+  `aemu_u64a` for the 64-bit atomic counters (i386 aligns a uint64_t to 4), `note_ctr_inc` / `note_ctr_get` for the gralloc write counter, and a refused map of 4 GB or more on 32-bit; the arm64 and
+  x86-64 drivers rebuilt from the changed source are byte-identical to the shipped ones. `core/VulkanBridge.kt` installs a 32-bit driver (vendor/lib/hw, else system/lib/hw) only when the guest's API is 26 or
+  more (`MIN_API_32`; the 64-bit one from 24), alone or next to the 64-bit one; ARM firmware gets arm32, x86 and x86-64 firmware get x86. `app/src/test/.../VulkanBridgeBitsTest.kt` covers the rule.
+  `native/vkbridge/tests/run-desktop.sh --m32` (new) runs the desktop suite with the driver and the test application built as 32-bit programs against the 64-bit host: all pass. The Kotlin was not
+  compiled with Gradle (no Android toolchain here); the arm32 driver was only built and its call sites read in the assembly; nothing was run on a device or in qemu.
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Forma dello schermo</string>
+    <string name="sk_round">Display rotondo</string>
+    <string name="sk_round_sub">L\'ospite appare attraverso un cerchio (un orologio). Gli angoli dell\'area dello schermo restano l\'immagine dello skin e i tocchi lì non raggiungono l\'ospite. Lo schermo dell\'ospite diventa quadrato.</string>
+    <string name="sk_rotation">Ruota il display</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Disegna il display dell\'ospite ruotato in senso orario nell\'area dello schermo, come uno schermo montato di lato nel telefono. Il tocco lo segue. Viene ruotata solo l\'immagine: la ROM, il suo orientamento e la sua risoluzione restano invariati, e gli screenshot mantengono l\'orientamento proprio dell\'ospite. La freccia nell\'editor mostra dove punta la parte superiore dello schermo dell\'ospite.</string>
+    <string name="sk_soft">Pulsanti software</string>
+    <string name="sk_soft_sub">Rimuove da questo skin i tasti Indietro, Home e Menu propri dell\'app e non aggiunge nulla all\'immagine. La barra di navigazione su schermo si attiva automaticamente ogni volta che questo skin è mostrato, qualunque sia l\'impostazione della barra di navigazione della VM.</string>
+</resources>

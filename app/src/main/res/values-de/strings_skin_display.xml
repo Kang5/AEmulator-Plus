@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Bildschirmform</string>
+    <string name="sk_round">Rundes Display</string>
+    <string name="sk_round_sub">Der Gast erscheint durch einen Kreis (eine Uhr). Die Ecken des Bildschirmbereichs bleiben das Skin-Bild, und Berührungen dort erreichen den Gast nicht. Der Gastbildschirm wird quadratisch.</string>
+    <string name="sk_rotation">Display drehen</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Zeichnet das Display des Gasts im Uhrzeigersinn gedreht im Bildschirmbereich, wie einen seitlich im Telefon montierten Bildschirm. Die Berührung folgt. Nur das Bild wird gedreht: ROM, Ausrichtung und Auflösung bleiben, wie sie sind, und Screenshots behalten die eigene Ausrichtung des Gasts. Der Pfeil im Editor zeigt, wohin die Oberkante des Gastbildschirms weist.</string>
+    <string name="sk_soft">Software-Tasten</string>
+    <string name="sk_soft_sub">Entfernt die eigenen Tasten Zurück, Home und Menü der App von diesem Skin und fügt dem Bild nichts hinzu. Die Navigationsleiste auf dem Bildschirm wird automatisch eingeschaltet, sobald dieser Skin angezeigt wird, unabhängig von der Einstellung der Navigationsleiste der VM.</string>
+</resources>

@@ -590,4 +590,265 @@
     <string name="vs_gl_trace_sub">V pomnilniku hrani zadnjih 16 000 klicev mostu GPU z napako GL in stanjem vsakega izrisa ter jih doda v izvoz dnevnika kot gl-trace.txt. Rahlo upočasni izrisovanje, zato naj bo običajno izklopljeno. Odprite zaslon, ki se riše napačno, nato izvozite dnevnike. Velja ob naslednjem zagonu.</string>
     <string name="vs_folder_share">Skupna raba mape</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Dodatne lastnosti ob zagonu</string>
+    <string name="vs_boot_props_sub">En key=value v vrstici, posreduje se sistemu ob zagonu kot pri bootloaderju telefona (MIUI po njih izbere ime, regijo, ozadja in vnaprej nameščene aplikacije). Kopirajte jih s pravega telefona z getprop, npr. ro.boot.hwc, ro.boot.hwversion in ro.boot.product.hardware.sku. Uporabi se ob naslednjem zagonu.</string>
+    <string name="vs_wifi_network_n">Omrežje %1$d</string>
+    <string name="vs_wifi_extra_dup">To ime že uporablja drugo omrežje</string>
+    <string name="vs_wifi_extra_remove">Odstrani</string>
+    <string name="vs_wifi_count">Število omrežij</string>
+    <string name="vs_wifi_count_sub">+ doda omrežje na konec, − odstrani zadnjega</string>
+    <string name="vs_wifi_security">Varnost</string>
+    <string name="vs_wifi_sec_none">Nobeno (odprto)</string>
+    <string name="vs_wifi_secure_sub">8–63 znakov</string>
+    <string name="vs_wifi_password_need">Uporabite 8–63 znakov</string>
+    <string name="vs_wifi_auto">Samodejno poveži</string>
+    <string name="vs_wifi_auto_sub">Ob zagonu se poveže s prvim omrežjem. Izklopljeno: VM se zažene brez Wi-Fi (brez interneta), dokler se ne povežete z enim v njegovih nastavitvah. Spremembe omrežij veljajo med delovanjem VM.</string>
+    <string name="vs_wifi_speed">Omejitev hitrosti</string>
+    <string name="vs_wifi_speed_hint">npr. 50</string>
+    <string name="vs_wifi_speed_none">Brez omejitve</string>
+    <string name="vs_wifi_speed_set">Hitrost povezave %1$s</string>
+    <string name="vs_wifi_speed_error">Vnesite število (do 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">To je posodobitev A/B (payload.bin). Za obnovitev stare slike %1$s aplikacija potrebuje celotno vdelano programsko opremo, iz katere je bil ta VM uvožen (njegov OTA zip ali payload.bin). Samo se bere in med posodobitvijo potrebuje prosti prostor.</string>
+    <string name="vs_ota_pick_base">Izberi osnovno vdelano programsko opremo…</string>
+    <string name="vs_ota_base_chosen">Osnovna programska oprema izbrana (dotaknite se za spremembo)</string>
+    <string name="vs_wifi_band">Frekvenčni pas</string>
+    <string name="vs_wifi_standard">Standard Wi-Fi</string>
+    <string name="ota_auto_title">Posodobitev sistema</string>
+    <string name="ota_auto_preparing">Preverjanje paketa posodobitve…</string>
+    <string name="ota_auto_working">Nameščanje posodobitve… %1$s</string>
+    <string name="ota_auto_failed_title">Posodobitve ni bilo mogoče namestiti</string>
+    <string name="ota_auto_failed">%1$s\n\nSistem je ostal nespremenjen.</string>
+    <string name="ota_auto_boot">Zaženi sistem</string>
+    <string name="ota_auto_recovery">Odpri recovery</string>
+    <string name="th_brand_other">Druge znamke</string>
+    <string name="sk_dpi">Gostota (dpi)</string>
+    <string name="sk_dpi_sub">Prazno = samodejno: pravi telefon, po katerem je ta skin poimenovan, sicer ocena iz velikosti.</string>
+    <string name="sk_dpi_auto">Prazno = samodejno (%1$d dpi za to velikost).</string>
+    <string name="sk_cutout">Izrez za kamero</string>
+    <string name="sk_cutout_none">Nobeno</string>
+    <string name="sk_cutout_notch">Zareza (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Luknja v sredini (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Luknja levo (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Kapljičasta zareza</string>
+    <string name="sk_overlay_pick">Slika prekrivanja…</string>
+    <string name="sk_overlay_remove">Odstrani prekrivanje</string>
+    <string name="sk_overlay_note">PNG s prosojnimi območji, raztegnjen čez zaslon sistema tega skina in narisan po izrezu. Samo risba: sistem še vedno vidi cel zaslon.</string>
+    <string name="nav_dock">Zasidra plavajočo vrstico gumbov</string>
+    <string name="vs_sec_emulation">Emulacija</string>
+    <string name="vs_sec_memory">Pomnilnik</string>
+    <string name="vs_sec_os_behavior">Vedenje OS</string>
+    <string name="vs_sec_hardware">Strojna oprema</string>
+    <string name="vs_sec_os_image">Slika OS</string>
+    <string name="vs_sec_input">Vnos</string>
+    <string name="vs_sec_debug">Razhroščevanje</string>
+    <string name="vs_vpn">Aplikacije VPN</string>
+    <string name="vs_vpn_sub">Dovoli aplikaciji VPN znotraj sistema, da ustvari svoj tunel. Dokler je tunel aktiven, TCP, UDP in DNS (IPv4 in IPv6) gredo skozenj. Izklopljeno, dokler je vklopljen HTTP-razhroščevalnik. Uporabi se ob naslednjem polnem zagonu.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Samodejno</string>
+
+    <string name="setting_btn_export">Izvozi…</string>
+
+    <string name="setting_btn_import">Uvozi…</string>
+
+    <string name="setting_btn_browse">Prebrskaj…</string>
+
+    <string name="setting_btn_reset">Ponastavi…</string>
+
+    <string name="vm_export_sub">Shranite to VM kot datoteko ‎.aessvm‎, ki jo lahko varnostno kopirate ali prestavite na drugo napravo. Odločite se, ali boste vključili sistem, nastavitve VM in uporabniške podatke.</string>
+
+    <string name="vm_import_settings_sub">Naloži nastavitve VM iz datoteke ‎.aessvm‎ v ta VM. Strojna programska oprema in podatki te VM se ne spremenijo.</string>
+
+    <string name="vmf_browse_sub">Prebrskaj datoteke v tej VM. Kopiraj jih na svojo napravo, dodaj datoteke iz naprave ter ustvari, preimenuj ali izbriši datoteke in mape.</string>
+
+    <string name="vm_reset_sub">Trajno izbriše gostove aplikacije, račune, nastavitve in notranje podatke (‎/data‎ in ‎/cache‎). Strojna programska oprema, nastavitve VM in skupna mapa kartice SD ostanejo. Najprej izklopite VM.</string>
+
+    <string name="vmf_import_host">Uvozi datoteke iz naprave</string>
+
+    <string name="vmf_importing">Uvažanje datotek…</string>
+
+    <string name="vmf_import_destination">Datoteke se kopirajo v VM na ‎/data/local/tmp‎. Najprej ustavite vse delujoče VM.</string>
+
+    <string name="vmf_import_done">Uvoženih datotek: %1$d.</string>
+
+    <string name="vs_skin">Videz zaslona</string>
+
+    <string name="vs_skin_default">Privzeti videz: %1$s</string>
+
+    <string name="vs_skin_size">Privzeti gostov zaslon: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Ločljivost videza (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Ločljivost videza (ta videz ne navaja nobene)</string>
+
+    <string name="th_vm_title">Videz za to VM</string>
+
+    <string name="th_vm_sub">Izberite videz naprave samo za to VM ali pustite privzetega. Videz nastavi gostov zaslon na ločljivost telefona ali tablice, ki jo prikazuje.</string>
+
+    <string name="th_vm_default">Privzeti videz</string>
+
+    <string name="th_vm_default_sub">Zdaj: %1$s (izbrano v nastavitvah aplikacije)</string>
+
+    <string name="th_default_hint">To je privzeti videz vsake VM; VM lahko v svojih nastavitvah nosi svoj videz. Vsak videz navaja velikost gostovega zaslona prave naprave, ki jo prikazuje.</string>
+
+    <string name="vi_mouse">Miška</string>
+
+    <string name="vi_mouse_sub">Emulirana sledilna ploščica nadomesti zaslon na dotik: zaslon postane podloga za miško. Velja ob naslednjem polnem zagonu.</string>
+
+    <string name="vi_keyboard_sub">Emulirana strojna tipkovnica in gumb tipkovnice (ali tipke, ki jih riše videz). Dotik in miška ostaneta kakršna sta. Velja ob naslednjem polnem zagonu.</string>
+
+    <string name="sk_key_mode">Preklopi način prikaza</string>
+
+    <string name="sk_key_mode_short">Način</string>
+
+    <string name="sk_key_spen">Stikalo S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Stranski gumb S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Gumb pisala</string>
+
+    <string name="sk_keys_keyboard">Tipke tipkovnice</string>
+
+    <string name="sk_keys_keypad">Tipke številčne tipkovnice</string>
+
+    <string name="sk_keys_gamepad">Tipke igralnega ploščka (Xperia Play)</string>
+
+    <string name="sk_keys_back">Nazaj</string>
+
+    <string name="sk_mode_n">Način %1$d</string>
+
+    <string name="sk_mode_add">Dodaj drugi način prikaza</string>
+
+    <string name="sk_mode_remove">Odstrani drugi način prikaza</string>
+
+    <string name="sk_pad_sub">Izberite tipko in povlecite rumeni okvir nanjo na sliki. Deluje, dokler je ta način vnosa vklopljen v nastavitvah stroja; njeno plavajoče okno se ne odpre.</string>
+
+    <string name="sk_help">Pomoč</string>
+
+    <string name="sk_help_next">Naprej</string>
+
+    <string name="sk_help_done">Končano</string>
+
+    <string name="sk_help_skip">Preskoči</string>
+
+    <string name="sk_help_page">%1$d od %2$d</string>
+
+    <string name="sk_help_1_t">1. Dodaj sliko telefona</string>
+
+    <string name="sk_help_2_t">2. Prilagodi zaslon</string>
+
+    <string name="sk_help_3_t">3. Ločljivost in gostota</string>
+
+    <string name="sk_help_4_t">4. Tipke na sliki</string>
+
+    <string name="sk_help_5_t">5. LED, izrez in slog</string>
+
+    <string name="sk_help_6_t">6. Drugi način prikaza (neobvezno)</string>
+
+    <string name="sk_help_1">Dotaknite se »Dodaj nov PNG« (spodaj desno) in izberite sliko telefona. Najbolje deluje PNG s prozornim zaslonom. Aplikacija sama poskuša najti zaslon.</string>
+
+    <string name="sk_help_2">Modro območje prikazuje gostov zaslon. Povlecite ga za premik, povlecite belo piko v kotu za spremembo velikosti. »Najdi zaslon samodejno« v meniju ⋮ poskusi znova.</string>
+
+    <string name="sk_help_3">Dotaknite se »Izberi ločljivost« (spodaj levo) in nastavite velikost zaslona ter dpi, ki jih je imel telefon na sliki. Modro območje obdrži to obliko pri spreminjanju velikosti. Za samodejno vrednost pustite dpi prazno.</string>
+
+    <string name="fb_title_save">Shrani v mapo</string>
+
+    <string name="fb_file_name">Ime datoteke</string>
+
+    <string name="fb_replace_title">Zamenjati datoteko?</string>
+
+    <string name="fb_replace_text">%1$s že obstaja v tej mapi. Zamenjati?</string>
+
+    <string name="fb_replace">Zamenjaj</string>
+
+    <string name="fb_not_writable">V to mapo ni mogoče pisati. Izberite drugo.</string>
+
+    <string name="fb_search_truncated">Prikazanih je prvih %1$d ujemajočih se zadetkov. Vnesite več imena, da zožite iskanje.</string>
+
+    <string name="m_install_app">Namesti aplikacijo s telefona…</string>
+
+    <string name="m_install_app_sub">Kopirajte APK aplikacije, že nameščene na tem telefonu, v sistem in jo namestite.</string>
+
+    <string name="m_install_app_title">Izberite aplikacijo s tega telefona</string>
+
+    <string name="m_install_app_search">Iskanje aplikacij</string>
+
+    <string name="m_install_app_empty">Ni najdenih aplikacij</string>
+
+    <string name="m_install_app_done">%1$s nameščeno</string>
+
+    <string name="m_install_app_start">Nameščanje %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK te aplikacije ni mogoče prebrati</string>
+
+    <string name="m_install_obb">Kopiranje podatkov igre…</string>
+
+    <string name="m_install_bundle_empty">V tej datoteki ni APK-ja za namestitev</string>
+
+    <string name="m_install_bundle_needs_api21">Ta datoteka je razdeljena v več APK in zahteva Android 5.0 ali novejši</string>
+
+    <string name="m_install_abi_hint">Izvorne knjižnice aplikacije (%1$s) se ne ujemajo s tem sistemom, zato morda ne bo delovala.</string>
+
+    <string name="catalog_search">Iskanje ROM-ov</string>
+
+    <string name="catalog_search_hint">Ime, različica, avtor, opis</string>
+
+    <string name="catalog_search_close">Zapri iskanje</string>
+
+    <string name="catalog_search_clear">Počisti iskanje</string>
+
+    <string name="catalog_search_empty">Nobena ROM se ne ujema z iskanjem.</string>
+
+    <string name="vmf_add_from_device">Dodaj datoteko iz naprave</string>
+
+    <string name="vmf_replace_from_device">Zamenjaj iz naprave</string>
+
+    <string name="vmf_replace_confirm_title">Zamenjati datoteko?</string>
+
+    <string name="vmf_replace_confirm">Zamenjati «%1$s» v VM z «%2$s» iz naprave? Stara vsebina se izgubi.</string>
+
+    <string name="vmf_result_added">Dodano: %1$d. Zasedeno ime je dobilo številko.</string>
+
+    <string name="vmf_result_replaced">Zamenjano: «%1$s».</string>
+
+    <string name="vmf_working_add">Dodajanje…</string>
+
+    <string name="vmf_working_replace">Zamenjava…</string>
+
+    <string name="sk_help_6">»Dodaj drugi način prikaza« v meniju ⋮ da videzu drug videz, na primer izvlečeno tipkovnico ali odprto zložljivo napravo. Preklapljajte med 1. in 2. načinom s čipi, da uredite vsakega, in vsakemu dodajte tipko »Preklopi način prikaza«, da lahko VM preklaplja. Ko končate, se dotaknite Shrani. Ta pomoč je vedno za ? zgoraj.</string>
+
+    <string name="vmf_replace_not_file">Zamenjati je mogoče le običajno datoteko.</string>
+
+    <string name="vi_xperia_play_sub">Registrira stikalo drsnika Xperia Play v gostu in doda gumb v navigacijsko vrstico, ki izvleče in potisne številčno tipkovnico. Dokler je izvlečena, plavajoči igralni plošček pošilja svoje tipke gostu in strojna programska oprema vidi drsnik odprt (zaklep se obide). Analognih sledilnih ploščic ne emulira. Samo za R800; zahteva poln zagon VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d zadetek</item>
+        <item quantity="other">%d zadetkov</item>
+    </plurals>
+
+    <string name="sk_help_4">V meniju ⋮ izberite »Dodaj strojno tipko«: Back, Home, tipkovnico, številčno tipkovnico, igralni plošček ali stikalo S-Pen. Pod zaslonom se pojavi rumen okvir: povlecite ga na gumb na sliki in spremenite velikost. Dotik tega mesta v VM pritisne tipko in njeno plavajoče okno se ne prikaže. Dotaknite se okvira, da ga izberete, nato »Odstrani izbrano tipko«.</string>
+
+    <string name="sk_help_5">Povlecite rdečo LED piko tja, kjer je lučka za obvestila telefona. Ikona drsnikov (spodaj desno) odpre barve, vogale zaslona, izrez kamere in sliko prekrivanja.</string>
+
+    <string name="vi_xperia_play">Drsnik in igralni plošček Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Izvleci igralni plošček Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Upodabljalnik Vulkan</string>
+    <string name="vs_vulkan_sub">64-bitnim gostom Android 7.0+ omogoči gonilnik Vulkan 1.0, ki teče na GPE telefona. Eksperimentalno: še ni preizkušeno na pravem telefonu. Začne veljati ob naslednjem zagonu.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Do 32 enot UTF-16 ali 96 bajtov UTF-8 pri nekaterih imenih Unicode</string>
+    <string name="m_sms_sender_hint">Vnesite telefonsko številko ali ime pošiljatelja. Imena, ki presegajo omejitve modema, gredo neposredno v prejeto pošto gosta.</string>
+    <string name="m_sms_inbox_saved">SMS dodan v prejeto pošto gosta</string>
 </resources>

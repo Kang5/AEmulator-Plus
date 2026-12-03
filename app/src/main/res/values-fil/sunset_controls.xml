@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad pakaliwa</string>
     <string name="nav_right">D-pad pakanan</string>
     <string name="nav_center">D-pad gitna</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">I-swipe ang bilog sa itaas ng navigation bar para gumulong; i-tap para pumili.</string>
     <string name="nav_dpad_mode">Arrow-key mode</string>

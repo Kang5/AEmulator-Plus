@@ -18,6 +18,8 @@
     <string name="nav_left">方向鍵 左</string>
     <string name="nav_right">方向鍵 右</string>
     <string name="nav_center">方向鍵 中央</string>
+    <string name="nav_call">通話</string>
+    <string name="nav_end_call">結束通話</string>
     <string name="nav_trackball">軌跡球</string>
     <string name="nav_trackball_sub">在導覽列上方的圓圈上滑動即可滾動；點一下即可選取。</string>
     <string name="nav_dpad_mode">方向鍵模式</string>

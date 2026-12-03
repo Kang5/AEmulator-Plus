@@ -587,4 +587,265 @@
     <string name="vs_gl_trace_sub">Pitää muistissa viimeiset 16 000 GPU-sillan kutsua GL-virheineen ja kunkin piirron tiloineen ja lisää ne lokien vientiin tiedostona gl-trace.txt. Hidastaa piirtoa hieman, joten pidä se yleensä pois päältä. Avaa väärin piirtyvä näyttö ja vie sitten lokit. Astuu voimaan seuraavalla käynnistyksellä.</string>
     <string name="vs_folder_share">Kansion jakaminen</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Ylimääräiset käynnistysominaisuudet</string>
+    <string name="vs_boot_props_sub">Yksi key=value per rivi, välitetään järjestelmälle käynnistyksessä kuten puhelimen bootloader (MIUI valitsee niistä nimen, alueen, taustakuvat ja esiasennetut sovellukset). Kopioi ne oikeasta puhelimesta getpropilla, esim. ro.boot.hwc, ro.boot.hwversion ja ro.boot.product.hardware.sku. Otetaan käyttöön seuraavalla käynnistyskerralla.</string>
+    <string name="vs_wifi_network_n">Verkko %1$d</string>
+    <string name="vs_wifi_extra_dup">Toinen verkko käyttää jo tätä nimeä</string>
+    <string name="vs_wifi_extra_remove">Poista</string>
+    <string name="vs_wifi_count">Verkkojen määrä</string>
+    <string name="vs_wifi_count_sub">+ lisää verkon loppuun, − poistaa viimeisen</string>
+    <string name="vs_wifi_security">Suojaus</string>
+    <string name="vs_wifi_sec_none">Ei mitään (avoin)</string>
+    <string name="vs_wifi_secure_sub">8–63 merkkiä</string>
+    <string name="vs_wifi_password_need">Käytä 8–63 merkkiä</string>
+    <string name="vs_wifi_auto">Yhdistä automaattisesti</string>
+    <string name="vs_wifi_auto_sub">Liittyy käynnistyksessä ensimmäiseen verkkoon. Pois: VM käynnistyy ilman Wi-Fiä (ei internettiä), kunnes liityt johonkin sen omissa asetuksissa. Verkkojen muutokset tulevat voimaan VM:n ollessa käynnissä.</string>
+    <string name="vs_wifi_speed">Nopeusrajoitus</string>
+    <string name="vs_wifi_speed_hint">esim. 50</string>
+    <string name="vs_wifi_speed_none">Ei rajaa</string>
+    <string name="vs_wifi_speed_set">Linkin nopeus %1$s</string>
+    <string name="vs_wifi_speed_error">Kirjoita luku (enintään 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Tämä on A/B-päivitys (payload.bin). Vanhan %1$s-levykuvan rakentamiseen sovellus tarvitsee täyden laiteohjelman, josta tämä VM tuotiin (sen OTA-zip tai payload.bin). Sitä vain luetaan ja se vaatii vapaata tilaa päivityksen aikana.</string>
+    <string name="vs_ota_pick_base">Valitse peruslaiteohjelma…</string>
+    <string name="vs_ota_base_chosen">Peruslaiteohjelma valittu (muuta napauttamalla)</string>
+    <string name="vs_wifi_band">Taajuuskaista</string>
+    <string name="vs_wifi_standard">Wi-Fi-standardi</string>
+    <string name="ota_auto_title">Järjestelmäpäivitys</string>
+    <string name="ota_auto_preparing">Tarkistetaan päivityspakettia…</string>
+    <string name="ota_auto_working">Asennetaan päivitystä… %1$s</string>
+    <string name="ota_auto_failed_title">Päivitystä ei voitu asentaa</string>
+    <string name="ota_auto_failed">%1$s\n\nJärjestelmä jätettiin ennalleen.</string>
+    <string name="ota_auto_boot">Käynnistä järjestelmä</string>
+    <string name="ota_auto_recovery">Avaa recovery</string>
+    <string name="th_brand_other">Muut merkit</string>
+    <string name="sk_dpi">Tiheys (dpi)</string>
+    <string name="sk_dpi_sub">Tyhjä = automaattinen: skinin nimeä vastaava oikea puhelin, muuten kokoarvio.</string>
+    <string name="sk_dpi_auto">Tyhjä = automaattinen (tälle koolle %1$d dpi).</string>
+    <string name="sk_cutout">Kameran leikkaus</string>
+    <string name="sk_cutout_none">Ei mitään</string>
+    <string name="sk_cutout_notch">Lovettu yläreuna (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Rei\'itys keskellä (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Rei\'itys vasemmalla (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Pisaralovettu</string>
+    <string name="sk_overlay_pick">Peittokuva…</string>
+    <string name="sk_overlay_remove">Poista peittokuva</string>
+    <string name="sk_overlay_note">PNG, jossa on läpinäkyviä alueita, venytetty tämän skinin järjestelmän näytön päälle ja piirretty leikkauksen jälkeen. Vain piirros: järjestelmä näkee edelleen koko näytön.</string>
+    <string name="nav_dock">Kiinnitä kelluva painikepalkki</string>
+    <string name="vs_sec_emulation">Emulointi</string>
+    <string name="vs_sec_memory">Muisti</string>
+    <string name="vs_sec_os_behavior">Käyttöjärjestelmän toiminta</string>
+    <string name="vs_sec_hardware">Laitteisto</string>
+    <string name="vs_sec_os_image">Käyttöjärjestelmäkuva</string>
+    <string name="vs_sec_input">Syöte</string>
+    <string name="vs_sec_debug">Virheenjäljitys</string>
+    <string name="vs_vpn">VPN-sovellukset</string>
+    <string name="vs_vpn_sub">Sallii järjestelmän sisällä olevan VPN-sovelluksen luoda oman tunnelinsa. Kun tunneli on päällä, TCP, UDP ja DNS (IPv4 ja IPv6) kulkevat sen kautta. Pois, kun HTTP-debuggeri on päällä. Otetaan käyttöön seuraavalla täydellä käynnistyksellä.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automaattinen</string>
+
+    <string name="setting_btn_export">Vie…</string>
+
+    <string name="setting_btn_import">Tuo…</string>
+
+    <string name="setting_btn_browse">Selaa…</string>
+
+    <string name="setting_btn_reset">Nollaa…</string>
+
+    <string name="vm_export_sub">Tallenna tämä VM ‎.aessvm‎-tiedostona, jonka voit varmuuskopioida tai siirtää toiselle laitteelle. Valitset, sisällytetäänkö järjestelmä, VM-asetukset ja käyttäjätiedot.</string>
+
+    <string name="vm_import_settings_sub">Lataa VM-asetukset ‎.aessvm‎-tiedostosta tähän VM:ään. Tämän VM:n laiteohjelmisto ja tiedot eivät muutu.</string>
+
+    <string name="vmf_browse_sub">Selaa tämän VM:n tiedostoja. Kopioi ne laitteellesi, lisää tiedostoja laitteesta sekä luo, nimeä uudelleen tai poista tiedostoja ja kansioita.</string>
+
+    <string name="vm_reset_sub">Poistaa pysyvästi vierasohjelmat, tilit, asetukset ja sisäiset tiedot (‎/data‎ ja ‎/cache‎). Laiteohjelmisto, VM-asetukset ja jaettu SD-korttikansio säilyvät. Sammuta VM ensin.</string>
+
+    <string name="vmf_import_host">Tuo tiedostoja laitteesta</string>
+
+    <string name="vmf_importing">Tuodaan tiedostoja…</string>
+
+    <string name="vmf_import_destination">Tiedostot kopioidaan VM:ään polkuun ‎/data/local/tmp‎. Pysäytä ensin kaikki käynnissä olevat VM:t.</string>
+
+    <string name="vmf_import_done">Tuotu %1$d tiedostoa.</string>
+
+    <string name="vs_skin">Näytön ulkoasu</string>
+
+    <string name="vs_skin_default">Oletusulkoasu: %1$s</string>
+
+    <string name="vs_skin_size">Fourasnäytön oletuskoko: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Ulkoasun tarkkuus (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Ulkoasun tarkkuus (tämä ulkoasu ei määritä sitä)</string>
+
+    <string name="th_vm_title">Tämän VM:n ulkoasu</string>
+
+    <string name="th_vm_sub">Valitse laiteulkoasu vain tälle VM:lle tai pidä oletusulkoasu. Ulkoasu asettaa vierasnäytön sen esittämän puhelimen tai tabletin tarkkuudelle.</string>
+
+    <string name="th_vm_default">Oletusulkoasu</string>
+
+    <string name="th_vm_default_sub">Nyt: %1$s (valittu sovelluksen asetuksissa)</string>
+
+    <string name="th_default_hint">Tämä on jokaisen VM:n oletusulkoasu; VM voi käyttää omia asetuksissaan valittua ulkoasua. Kukin ulkoasu ilmoittaa esittämänsä oikean laitteen vierasnäytön koon.</string>
+
+    <string name="vi_mouse">Hiiri</string>
+
+    <string name="vi_mouse_sub">Emuloitu kosketuslevy korvaa kosketusnäytön: näytöstä tulee hiirimatto. Astuu voimaan seuraavalla täydellä käynnistyksellä.</string>
+
+    <string name="vi_keyboard_sub">Emuloitu laitteistokäyttöliittymä eli näppäimistö ja näppäimistöpainike (tai näppäimet, jotka ulkoasu piirtää). Kosketus ja hiiri pysyvät ennallaan. Astuu voimaan seuraavalla täydellä käynnistyksellä.</string>
+
+    <string name="sk_key_mode">Vaihda näyttötila</string>
+
+    <string name="sk_key_mode_short">Tila</string>
+
+    <string name="sk_key_spen">S-Pen-kytkin</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen-sivupainike</string>
+
+    <string name="sk_key_spen_button_short">Kynäpainike</string>
+
+    <string name="sk_keys_keyboard">Näppäimistön näppäimet</string>
+
+    <string name="sk_keys_keypad">Numeronäppäimet</string>
+
+    <string name="sk_keys_gamepad">Peliohjaimen näppäimet (Xperia Play)</string>
+
+    <string name="sk_keys_back">Takaisin</string>
+
+    <string name="sk_mode_n">Tila %1$d</string>
+
+    <string name="sk_mode_add">Lisää toinen näyttötila</string>
+
+    <string name="sk_mode_remove">Poista toinen näyttötila</string>
+
+    <string name="sk_pad_sub">Valitse näppäin ja vedä keltainen laatikko sen päälle kuvassa. Toimii, kun kyseinen syöttötapa on päällä koneen asetuksissa; sen kelluva ikkuna ei avaudu.</string>
+
+    <string name="sk_help">Ohje</string>
+
+    <string name="sk_help_next">Seuraava</string>
+
+    <string name="sk_help_done">Valmis</string>
+
+    <string name="sk_help_skip">Ohita</string>
+
+    <string name="sk_help_page">%1$d / %2$d</string>
+
+    <string name="sk_help_1_t">1. Lisää puhelimen kuva</string>
+
+    <string name="sk_help_2_t">2. Sovita näyttö</string>
+
+    <string name="sk_help_3_t">3. Tarkkuus ja tiheys</string>
+
+    <string name="sk_help_4_t">4. Näppäimet kuvassa</string>
+
+    <string name="sk_help_5_t">5. LED, lovi ja tyyli</string>
+
+    <string name="sk_help_6_t">6. Toinen näyttötila (valinnainen)</string>
+
+    <string name="sk_help_1">Napauta "Lisää uusi PNG" (oikeassa alakulmassa) ja valitse kuva puhelimesta. Läpinäkyväruutuinen PNG toimii parhaiten. Sovellus yrittää löytää näytön itse.</string>
+
+    <string name="sk_help_2">Sininen alue on paikka, jossa vierasnäyttö näkyy. Vedä sitä siirtääksesi, vedä kulman valkoista pistettä muuttaaksesi kokoa. ⋮-valikon "Etsi näyttö automaattisesti" yrittää uudelleen.</string>
+
+    <string name="sk_help_3">Napauta "Valitse tarkkuus" (vasemmassa alakulmassa) ja aseta kuvan puhelimen näytön koko ja dpi. Sininen alue säilyttää muodon koon muutoksessa. Jätä dpi tyhjäksi automaattista arvoa varten.</string>
+
+    <string name="fb_title_save">Tallenna kansioon</string>
+
+    <string name="fb_file_name">Tiedostonimi</string>
+
+    <string name="fb_replace_title">Korvataanko tiedosto?</string>
+
+    <string name="fb_replace_text">%1$s on jo tässä kansiossa. Korvataanko?</string>
+
+    <string name="fb_replace">Korvaa</string>
+
+    <string name="fb_not_writable">Tähän kansioon ei voi kirjoittaa. Valitse toinen.</string>
+
+    <string name="fb_search_truncated">Näytetään ensimmäiset %1$d osumaa. Kirjoita lisää nimeä rajataksesi hakua.</string>
+
+    <string name="m_install_app">Asenna sovellus puhelimesta…</string>
+
+    <string name="m_install_app_sub">Kopioi tähän puhelimeen jo asennettu APK järjestelmään ja asenna se.</string>
+
+    <string name="m_install_app_title">Valitse sovellus tästä puhelimesta</string>
+
+    <string name="m_install_app_search">Hae sovelluksia</string>
+
+    <string name="m_install_app_empty">Sovelluksia ei löytynyt</string>
+
+    <string name="m_install_app_done">%1$s asennettu</string>
+
+    <string name="m_install_app_start">Asennetaan %1$s…</string>
+
+    <string name="m_install_app_no_apk">Tämän sovelluksen APK:ta ei voi lukea</string>
+
+    <string name="m_install_obb">Kopioidaan pelin tietoja…</string>
+
+    <string name="m_install_bundle_empty">Tästä tiedostosta ei löytynyt asennettavaa APK:ta</string>
+
+    <string name="m_install_bundle_needs_api21">Tämä tiedosto on jaettu useisiin APK:ihin ja vaatii Android 5.0:n tai uudemman</string>
+
+    <string name="m_install_abi_hint">Sovelluksen natiivikirjastot (%1$s) eivät vastaa tätä järjestelmää, joten se ei ehkä toimi.</string>
+
+    <string name="catalog_search">Hae ROMeja</string>
+
+    <string name="catalog_search_hint">Nimi, versio, tekijä, kuvaus</string>
+
+    <string name="catalog_search_close">Sulje haku</string>
+
+    <string name="catalog_search_clear">Tyhjennä haku</string>
+
+    <string name="catalog_search_empty">Mikään ROM ei vastaa hakuasi.</string>
+
+    <string name="vmf_add_from_device">Lisää tiedosto laitteesta</string>
+
+    <string name="vmf_replace_from_device">Korvaa laitteesta</string>
+
+    <string name="vmf_replace_confirm_title">Korvataanko tiedosto?</string>
+
+    <string name="vmf_replace_confirm">Korvataanko VM:ssä «%1$s» laitteen «%2$s»:lla? Vanha sisältö menetetään.</string>
+
+    <string name="vmf_result_added">Lisätty: %1$d. Varattu nimi sai numeron.</string>
+
+    <string name="vmf_result_replaced">Korvattiin «%1$s».</string>
+
+    <string name="vmf_working_add">Lisätään…</string>
+
+    <string name="vmf_working_replace">Korvataan…</string>
+
+    <string name="sk_help_6">⋮-valikon "Lisää toinen näyttötila" antaa ulkoasulle toisen ilmeen, esimerkiksi ulosvedetyn näppäimistön tai avatun taittuvan laitteen. Vaihda Tilojen 1 ja 2 välillä siruilla muokataksesi kumpaakin ja lisää kumpaankin "Vaihda näyttötila" -näppäin, jotta VM voi vaihtaa niitä. Napauta lopuksi Tallenna. Tämä ohje on aina ylhäällä ? takana.</string>
+
+    <string name="vmf_replace_not_file">Vain tavallinen tiedosto voidaan korvata.</string>
+
+    <string name="vi_xperia_play_sub">Rekisteröi Xperia Playn liukukytkimen vieraaseen ja lisää navigointipalkkiin painikkeen, joka työntää numeronäppäimistön ulos ja sisään. Ulkona ollessaan kelluva peliohjain lähettää näppäimensä vieraalle ja laiteohjelmisto näkee liukusäätimen avoimena (lukitus ohitetaan). Analogisia touchpadeja ei emuloida. Vain R800:lle; vaatii VM:n täyden uudelleenkäynnistyksen.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d tulos</item>
+        <item quantity="other">%d tulosta</item>
+    </plurals>
+
+    <string name="sk_help_4">Valitse ⋮-valikosta "Lisää laitepainike": Back, Home, näppäimistö, numeronäppäimistö, peliohjain tai S-Pen-kytkin. Näytön alle ilmestyy keltainen laatikko: vedä se kuvassa olevalle painikkeelle ja säädä kokoa. Sen kohdan koskettaminen VM:ssä painaa näppäintä, eikä sen kelluvaa ikkunaa näytetä. Napauta laatikkoa valitaksesi, sitten "Poista valittu näppäin".</string>
+
+    <string name="sk_help_5">Vedä punainen LED-piste sinne, missä puhelimen ilmoitusvalo on. Liukusäätimien kuvake (oikeassa alakulmassa) avaa värit, näytön kulmat, kameran loven ja peittokuvan.</string>
+
+    <string name="vi_xperia_play">Xperia Play -liukusäädin ja peliohjain</string>
+
+    <string name="vi_xperia_play_toggle">Työnnä Xperia Play -peliohjain ulos</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan-renderöijä</string>
+    <string name="vs_vulkan_sub">Antaa 64-bittisille Android 7.0+ -vieraille Vulkan 1.0 -ohjaimen, joka toimii puhelimen GPU:lla. Kokeellinen: ei vielä testattu oikealla puhelimella. Tulee voimaan seuraavalla käynnistyksellä.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Enintään 32 UTF-16-yksikköä tai 96 UTF-8-tavua joillekin Unicode-nimille</string>
+    <string name="m_sms_sender_hint">Anna puhelinnumero tai lähettäjän nimi. Modeemin rajat ylittävät nimet menevät suoraan vieraan saapuneisiin.</string>
+    <string name="m_sms_inbox_saved">Tekstiviesti lisätty vieraan saapuneisiin</string>
 </resources>

@@ -64,9 +64,69 @@ class TreeFixer(
     private fun isHidlImpl(name: String) =
         Regex("^(android\\.(hardware|hidl)|vendor\\.google|[a-z][a-z0-9_]*\\.hardware)\\.[A-Za-z0-9_.]+@[0-9.]+-impl[A-Za-z0-9_.-]*\\.so$").matches(name)
 
+    /**
+     * Added for AEmulator Plus (2026-11-30). Windows 10 Mobile "Project A" (ArcadiaArm / AoW, Android 4.4): its SurfaceFlinger
+     * is plain AOSP 4.4 but has no framebuffer fallback; with no composer it logs "hwcomposer module not found" and aborts
+     * (exit 134, restarted for ever). The firmware's own composer, hwcomposer.hyperv.so (HostConnection from
+     * libOpenglSystemCommonHyperv.so, i.e. the ADSS "GLRender" channel), is made to work by the guest shim, so on this
+     * firmware it is kept as it is: not parked, and the engine's stand-in composer is not given to it (see [framebufferComposer]).
+     */
+    private fun hypervComposerKept(): Boolean = HyperVGraphics.isTree(root)
+
+    /**
+     * Added for AEmulator Plus (2026-11-30). sanitize() runs once, at import, so an image imported by an earlier build keeps
+     * Astoria's graphics files (composer, gralloc, EGL / GLES) in system/.aemu-parked for ever: the restore has to run at every
+     * start, from fixup(), before eglConfig() and the HAL passes look at the tree.
+     */
+    private fun restoreHypervGraphics() {
+        if (!hypervComposerKept()) return
+        runCatching {
+            val parked = File(root, "system/.aemu-parked")
+            for (rel in HyperVGraphics.KEPT) {
+                val aside = File(parked, rel.replace('/', '#'))
+                val live = File(root, rel)
+                if (aside.isFile && !live.exists()) {
+                    live.parentFile?.mkdirs()
+                    if (aside.renameTo(live)) log("${live.name}: the firmware's own file is back (Windows 10 Mobile keeps its Hyper-V graphics)")
+                    else log("${live.name}: could not be taken out of system/.aemu-parked")
+                }
+            }
+        }.onFailure { log("hyperv graphics restore: ${it.message}") }
+    }
+
+    /**
+     * Added for AEmulator Plus, 2026-11-30. Rockchip firmware (RCA RCT6103W46 and other rk30 tablets) ships a "gpu"
+     * hardware module (gpu.rk30board.so, a small clock-governor HAL, no GL code) and libperformance_runtime.so, the JNI
+     * library behind com.android.server.am.DevicePerformanceTool, which system_server uses while it starts the activity
+     * manager. The library's gpuInit() does hw_get_module("gpu") and keeps the device it opens; getGpuLevels() has a path
+     * for "no device" that hands its own jobject argument to String16(const char*). With the module set aside
+     * (the "gpu" class is in sanitize()'s park list) that path ran on every boot: strlen() on a local reference
+     * (SIGSEGV at 0x26500001 in libc, thread ServerThread), system_server died, zygote exited with 137. On the tablet
+     * the module is always there, so the path is never taken. The module is therefore left in place, exactly as the
+     * firmware has it, whenever the library that needs it is in the tree. Nothing of the firmware is modified.
+     */
+    private fun gpuPerformanceHalWanted(): Boolean =
+        listOf("system/lib", "vendor/lib", "system/vendor/lib").any { File(root, "$it/libperformance_runtime.so").isFile }
+
+    /** Puts the "gpu" module back for a tree that was imported while it was still being set aside; true if one was restored. */
+    private fun restoreGpuPerformanceHal(): Boolean {
+        if (!gpuPerformanceHalWanted()) return false
+        var restored = false
+        File(root, "system/.aemu-parked").listFiles().orEmpty()
+            .filter { it.name.matches(Regex("(system|vendor|system#vendor)#lib#hw#gpu\\.[^#]+\\.so")) }
+            .forEach { parked ->
+                val dst = File(root, parked.name.replace('#', '/'))
+                if (dst.exists() || isLink(dst)) return@forEach            // something already stands there: keep it
+                dst.parentFile?.mkdirs()
+                if (parked.renameTo(dst)) { restored = true; log("gpu HAL: ${dst.name} put back (libperformance_runtime.so needs it, system_server crashed in strlen without it)") }
+            }
+        return restored
+    }
+
     fun sanitize() {
         val parked = File(root, "system/.aemu-parked").apply { mkdirs() }
         var n = 0
+        restoreHypervGraphics()
         fun park(f: File) {
             if (!f.exists() && !isLink(f)) return
             val rel = f.relativeTo(root).path.replace('/', '#')
@@ -110,7 +170,11 @@ class TreeFixer(
                     // hardware the engine replaces. Set aside, the memtrack and boot HAL services die at start ("hw_get_module
                     // ... failed: -2"), the boot control one through a link left dangling.
                     isPure32Tree(root) && (cls == "memtrack" || cls == "bootctrl") -> {}
+                    // Windows 10 Mobile (Astoria): its own composer is the only one its SurfaceFlinger will run with
+                    (cls == "hwcomposer" || cls == "gralloc") && variant == "hyperv" && hypervComposerKept() -> {}
                     // родной gralloc.default прошивки работает с fb0, который эмулирует qemu, — оставляем
+                    // Added for AEmulator Plus, 2026-11-30: see gpuPerformanceHalWanted
+                    cls == "gpu" && gpuPerformanceHalWanted() -> {}
                     cls == "gralloc" && isDefault -> {}
                     // звук даёт движок
                     cls == "gralloc" || (cls == "audio" && variant == "primary.default") -> park(f)
@@ -134,7 +198,7 @@ class TreeFixer(
                 val vendorGl = (nm.startsWith("libEGL_") || nm.startsWith("libGLESv1_CM_") || nm.startsWith("libGLESv2_") ||
                     nm.startsWith("libGLESv3_") || (nm.startsWith("libGLES_") && nm != "libGLES_android.so" && nm != X86SoftwareGles.ALIAS) ||
                     nm.startsWith("libq3dtools") || nm.startsWith("eglsubAndroid") || nm.startsWith("libRBEGL") || nm.startsWith("libRBGLES"))
-                if (vendorGl) park(f)
+                if (vendorGl && !(HyperVGraphics.isKeptName(nm) && hypervComposerKept())) park(f)
             }
         }
         // 3. аппаратные кодеки OMX переполняют стек OMXMaster и роняют mediaserver
@@ -241,6 +305,8 @@ class TreeFixer(
 
     fun fixup(owners: Boolean = true) {
         if (owners) seedOwners()
+        restoreHypervGraphics()
+        restoreGpuPerformanceHal()
         installEngineFiles()
         installSensorHal()
         File(root, "system/framework/aemu-setup.jar").let { dst ->
@@ -282,6 +348,7 @@ class TreeFixer(
         runCatching {
             if (GuestRootAliases.ensureEtc(root)) log("init: restored /etc -> /system/etc alias")
         }.onFailure { log("init: could not prepare /etc alias: ${it.message}") }
+        ProjectAFramework.enableWallpaperService(root, log)   // 2026-11-30
         miuiSdkFiles()
         parkRustRuntimeConfig()
         makeUserZeroLink()
@@ -919,6 +986,25 @@ class TreeFixer(
         f.isFile && String(f.readBytes(), Charsets.ISO_8859_1).contains(text)
     }.getOrDefault(false)
 
+    fun restoreLegacyGpuGralloc() {
+        if (engine != Engine.N64 || img.arch != GuestArch.ARM || img.api != 22) return
+        for (lib in listOf("lib64", "lib")) {
+            val module = File(root, "system/$lib/hw/gralloc.default.so")
+            val original = File(root, "system/$lib/libgralloc_legacy_original.so")
+            if (original.isFile && contains(module, "AEmulator gralloc (legacy GPU buffers)")) runCatching {
+                val temporary = File.createTempFile("gralloc-", ".so", module.parentFile)
+                try {
+                    original.copyTo(temporary, overwrite = true)
+                    temporary.setReadable(true, false)
+                    temporary.setExecutable(true, false)
+                    Os.rename(temporary.path, module.path)
+                } finally {
+                    temporary.delete()
+                }
+            }.onFailure { log("GPU buffer allocator restore failed: ${it.message}") }
+        }
+    }
+
     private fun exynosLibgui(lib: String): Boolean = runCatching {
         String(File(root, "system/$lib/libgui.so").readBytes(), Charsets.ISO_8859_1).contains("invalid gralloc handle (at %p)")
     }.getOrDefault(false)
@@ -932,7 +1018,7 @@ class TreeFixer(
      * same host renderer through /dev/socket/aemu_gl. Without the GPU option, a kernel with no bridge or no 32-bit SwiftShader
      * the files are removed again (libEGL would otherwise find them by scanning).
      */
-    private fun installPure32GpuBridge(haveSwiftShader: Boolean) {
+    private fun install32GpuBridge(haveSwiftShader: Boolean, pure32: Boolean) {
         // (Treble releases, 8.0+, only: 7.x libEGL on an emulated kernel loads the "emulation" name and nothing else, and the
         // way the 64-bit bridge gets in there is not carried over to the 32-bit side untested)
         val want = gpuOn && kernel.gpuBridge64 && kernel.treble && haveSwiftShader && assetSize(OPEN_GL) > 0
@@ -940,8 +1026,12 @@ class TreeFixer(
         val emulation = File(root, "${kernel.emulationDir32}/libGLES_emulation.so")
         val emulationWanted = want && kernel.bridgeAsEmulation
         if (!want) {
-            for (f in listOf(bridge, emulation)) if (isLink(f)) Os.remove(f.absolutePath) else if (f.isFile) f.delete()
-            if (gpuOn && kernel.gpuBridge64 && kernel.treble) log("GPU (32-bit firmware): no bridge installed (${if (haveSwiftShader) "bridge asset missing" else "no 32-bit SwiftShader or not the engine's gralloc"}), software rendering")
+            for (f in listOf(bridge, emulation)) {
+                if (pure32 || contains(f, "aemu-gl")) {
+                    if (isLink(f)) Os.remove(f.absolutePath) else if (f.isFile) f.delete()
+                }
+            }
+            if (pure32 && gpuOn && kernel.gpuBridge64 && kernel.treble) log("GPU (32-bit firmware): no bridge installed (${if (haveSwiftShader) "bridge asset missing" else "no 32-bit SwiftShader or not the engine's gralloc"}), software rendering")
             return
         }
         runCatching {
@@ -949,8 +1039,37 @@ class TreeFixer(
             installAsset(OPEN_GL, bridge)
             if (emulationWanted) { emulation.parentFile?.mkdirs(); installAsset(OPEN_GL, emulation) }
             else if (isLink(emulation)) Os.remove(emulation.absolutePath) else if (emulation.isFile) emulation.delete()
-            log("GPU (32-bit firmware): bridge in ${bridge.parentFile?.relativeTo(root)?.path}")
-        }.onFailure { log("GPU (32-bit firmware): bridge failed to install: ${it.message}") }
+            log("GPU: 32-bit bridge in ${bridge.parentFile?.relativeTo(root)?.path}")
+        }.onFailure { log("GPU: 32-bit bridge failed to install: ${it.message}") }
+    }
+
+    private fun installHybrid32GpuBridge(files: Map<String, String>) {
+        val graphicsDirs = listOf("vendor/lib/hw", "vendor/lib64/hw")
+        val graphicsStack = graphicsDirs.flatMap { dir ->
+            listOf("$dir/gralloc.default.so", "$dir/android.hardware.graphics.mapper@2.0-impl.so")
+        } + listOf(
+            "vendor/bin/hw/android.hardware.graphics.allocator@2.0-service",
+            "vendor/lib64/hw/android.hardware.graphics.allocator@2.0-impl.so",
+        )
+        val compatible = gpuOn && has32BitSide(root) &&
+            File(root, "${kernel.eglDir}/libGLES_aemu.so").isFile &&
+            File(root, "${kernel.eglDir32}/libEGL_swiftshader.so").isFile &&
+            graphicsStack.all { path ->
+                val installed = File(root, path)
+                val asset = files[path.replace('/', '#')]
+                asset != null && installed.isFile && sameContent(asset, installed)
+            } && graphicsDirs.all { dir ->
+                contains(File(root, "$dir/gralloc.default.so"), "/dev/socket/aemu_gl") &&
+                    File(root, dir).listFiles().orEmpty().none {
+                        it.isFile && ((it.name.startsWith("gralloc.") && it.name != "gralloc.default.so") ||
+                            (it.name.startsWith("android.hardware.graphics.mapper@") &&
+                                it.name != "android.hardware.graphics.mapper@2.0-impl.so"))
+                    }
+            } && File(root, "vendor/bin/hw").listFiles().orEmpty().none {
+                it.isFile && it.name.startsWith("android.hardware.graphics.allocator") &&
+                    it.name != "android.hardware.graphics.allocator@2.0-service"
+            }
+        install32GpuBridge(compatible, pure32 = false)
     }
 
     private fun installNative64() {
@@ -1051,6 +1170,18 @@ class TreeFixer(
             val had = files[n]
             if (!guest64 && had != null && is64BitElf(asset) && !is64BitElf(had)) continue
             files[n] = asset
+        }
+        if (guest64 && !foreign && (kernel == Kernel64.A5_1 || kernel == Kernel64.A7_0)) {
+            val gpuBridge = "system#lib64#egl#libGLES_aemu.so"
+            val gpuAsset = "engines/n64-23/$gpuBridge"
+            val emulationDriver = File(root, "${kernel.eglDir}/libGLES_emulation.so")
+
+            if (EngineAssets.exists(ctx, gpuAsset)) {
+                files.putIfAbsent(gpuBridge, gpuAsset)
+                if (kernel == Kernel64.A7_0 && emulationDriver.isFile && sameContent(gpuAsset, emulationDriver)) {
+                    emulationDriver.delete()
+                }
+            }
         }
         // Added for AEmulator Plus (2026-11-01). A layer with an arm32/ directory but no arm64/ one (engines/n64-34: the plain
         // files are the 64-bit programs) hands a 64-bit guest the arm32 file of the same name, because EngineAssets.layerFiles
@@ -1330,8 +1461,10 @@ class TreeFixer(
             a != null && f.isFile && runCatching { sameContent(a, f) }.getOrDefault(false)
         }
         if (foreign) log("${img.arch.id} firmware: the engine's $skippedElf arm/arm64 files and HAL declarations are not installed; the firmware's own ${img.arch.id} side is used")
-        if (pure32 && !foreign) installPure32GpuBridge(
-            (files.containsKey("system#lib#egl#libEGL_swiftshader.so") || File(root, "${kernel.eglDir32}/libEGL_swiftshader.so").isFile) && engineGralloc32)
+        if (pure32 && !foreign) install32GpuBridge(
+            (files.containsKey("system#lib#egl#libEGL_swiftshader.so") || File(root, "${kernel.eglDir32}/libEGL_swiftshader.so").isFile) && engineGralloc32,
+            pure32 = true
+        )
         // SwiftShader's libEGL finds its GLES libraries by their own names, so the name this release's libEGL asks
         // for is a link to them
         if (kernel.eglName != "swiftshader") listOf(kernel.eglDir, "system/lib/egl").flatMap { File(root, it).listFiles().orEmpty().toList() }.filter { it.name.endsWith("_swiftshader.so") }.forEach { f ->
@@ -1604,6 +1737,16 @@ class TreeFixer(
                     if (f.renameTo(dst)) { parked++; log("${f.name}: the firmware's keystore module is set aside") }
                 }
             }
+            for (dir in listOf("vendor/lib64/hw", "vendor/lib/hw", "odm/lib64/hw", "odm/lib/hw")) {
+                File(root, dir).listFiles()?.forEach { f ->
+                    if (!f.isFile || !f.name.startsWith("gatekeeper.") || !f.name.endsWith(".so") ||
+                        f.name == "gatekeeper.default.so" || "@" in f.name || isLink(f)) return@forEach
+                    val dst = File(root, "system/.aemu-parked/${f.relativeTo(root).path.replace('/', '#')}")
+                    dst.parentFile?.mkdirs()
+                    if (dst.exists()) dst.delete()
+                    if (f.renameTo(dst)) { parked++; log("${f.name}: the board's gatekeeper module is set aside (the software one answers)") }
+                }
+            }
             log("keymaster: hw modules seen: ${seen.ifEmpty { listOf("none") }.joinToString(", ")}")
             // no HIDL keymaster impl anywhere (neither android.hardware.keymaster@3.0-impl*.so nor a vendor one): keystore
             // cannot start, and system_server dies on the first KeyStore call. Say whether the firmware's own one is only
@@ -1755,6 +1898,16 @@ class TreeFixer(
                 log("wifi direct: android.hardware.wifi.direct declared ($reason)")
             } else f.delete()
         }
+        File(root, "system/etc/permissions/aemu-secure-lock.xml").let { f ->
+            val declared = listOf("system/etc/permissions", "vendor/etc/permissions", "system/vendor/etc/permissions", "odm/etc/permissions", "product/etc/permissions", "system/product/etc/permissions", "system_ext/etc/permissions", "system/system_ext/etc/permissions").any { d ->
+                File(root, d).listFiles()?.any { g -> g.isFile && g.name != f.name && g.name.endsWith(".xml") && g.length() < 65536 &&
+                    runCatching { g.readText().contains("<feature name=\"android.software.secure_lock_screen\"") }.getOrDefault(false) } == true
+            }
+            if (img.api >= 29 && !declared) {
+                f.writeText("<permissions><feature name=\"android.software.secure_lock_screen\" /></permissions>")
+                log("secure lock: android.software.secure_lock_screen declared (Settings would hide PIN, pattern and password without it)")
+            } else f.delete()
+        }
         // Added for AEmulator Plus (2026-11-19). ColorOS / OxygenOS 16+ (oplus-wifi-service.jar): the constructor of
         // OplusWifiSwitchStateMonitor picks a supplicant monitor by asking the service managers whether a supplicant HAL is
         // declared: ServiceManager.isDeclared("android.hardware.wifi.supplicant.ISupplicant/default"), else the HIDL getTransport()
@@ -1848,10 +2001,6 @@ class TreeFixer(
                 else File(egl32, "libGLES.so").let { if (isLink(it) && Os.readlink(it.absolutePath) == "libGLES_android.so") Os.remove(it.absolutePath) }
             }
         }
-        // Added 2026-11-18: a hybrid 64/32 Treble tree with no 32-bit bridge. Its 64-bit libEGL finds libGLES_aemu.so through
-        // ro.hardware.egl=aemu; the 32-bit one asks the sphal namespace for libEGL_aemu.so, libGLESv1_CM_aemu.so and
-        // libGLESv2_aemu.so first (vendor/lib/egl), so those names are links to the engine's 32-bit SwiftShader there. A 32-bit-only
-        // firmware (installPure32GpuBridge, the links above) and a kernel with its own 32-bit bridge are left alone.
         if (kernel.treble && !foreign && !isPure32Tree(root) && has32BitSide(root) && !(gpuOn && kernel.gpuBridge32 != null)) {
             val dir32 = File(root, kernel.eglDir32)
             for (api in listOf("libEGL", "libGLESv1_CM", "libGLESv2")) {
@@ -1891,6 +2040,7 @@ class TreeFixer(
         useSoftwareGrallocOnPure32()
         useSoftwareGrallocOnX86()
         useEngineComposerOnPure32()
+        if (!pure32 && img.arch == GuestArch.ARM && img.api in 26..32) installHybrid32GpuBridge(files)
         // Android 15-17 without a hwservicemanager: the engine's own one is put in place and the composer stays a hwbinder
         // service; only when that cannot be done (no binary in the engine set) does the composer fall back to passthrough
         if (useEngineHwServiceManager()) restoreComposerHwbinderDeclaration() else useComposerPassthroughWithoutHwServiceManager()
@@ -1919,13 +2069,93 @@ class TreeFixer(
         </interface>
     </hal>
 """
+    private val RADIO_HAL_14_XML = RADIO_HAL_XML.replace("<version>1.0</version>", "<version>1.4</version>")
+    private val RADIO_CONFIG_XML = RADIO_HAL_XML
+        .replace("<name>android.hardware.radio</name>", "<name>android.hardware.radio.config</name>")
+        .replace("<version>1.0</version>", "<version>1.1</version>")
+        .replace("<name>IRadio</name>", "<name>IRadioConfig</name>")
+        .replace("<instance>slot1</instance>", "<instance>default</instance>")
+    private val RADIO_CONFIG_MANIFEST = "vendor/etc/vintf/manifest/aemu-radio-config.xml"
+
+    private fun useRadioHal14(): Boolean = NetworkType.modernHalAvailable(ctx, img)
+
+    /**
+     * Added for AEmulator Plus (2026-11-30): the AIDL radio HAL (native/radiohal-aidl) for guests of Android 14 and newer. Their
+     * telephony framework refuses the HIDL android.hardware.radio@1.0 service above ("IRadio <1.4 is no longer supported",
+     * "service VOICE is missing") and looks for the AIDL services android.hardware.radio.{config,modem,sim,network,data,voice,
+     * messaging} (version 5 is what this HAL implements). Same configuration file and host socket as the HIDL service.
+     */
+    private val RADIO_AIDL_ASSET = "engines/radio-hal/vendor#bin#hw#android.hardware.radio-service.aemu"
+    private val RADIO_AIDL_BIN = "android.hardware.radio-service.aemu"
+    private val RADIO_AIDL_MIN_API = 34
+    private val RADIO_AIDL_HALS = listOf(
+        "config" to "IRadioConfig/default", "modem" to "IRadioModem/slot1", "sim" to "IRadioSim/slot1",
+        "network" to "IRadioNetwork/slot1", "data" to "IRadioData/slot1", "voice" to "IRadioVoice/slot1",
+        "messaging" to "IRadioMessaging/slot1",
+    )
+
+    private fun radioAidlManifest(): String = buildString {
+        append("<manifest version=\"1.0\" type=\"device\">\n")
+        for ((pkg, fq) in RADIO_AIDL_HALS) {
+            append("    <hal format=\"aidl\">\n        <name>android.hardware.radio.").append(pkg).append("</name>\n")
+            append("        <version>5</version>\n        <fqname>").append(fq).append("</fqname>\n    </hal>\n")
+        }
+        append("</manifest>\n")
+    }
+
+    private fun firmwareDeclaresAidlRadio(): Boolean {
+        val files = listOf("vendor/etc/vintf/manifest.xml", "system/vendor/etc/vintf/manifest.xml", "odm/etc/vintf/manifest.xml").map { File(root, it) } +
+            listOf("vendor/etc/vintf/manifest", "system/vendor/etc/vintf/manifest", "odm/etc/vintf/manifest").flatMap { d ->
+                File(root, d).listFiles { f -> f.isFile && f.name != "aemu-radio.xml" }?.toList().orEmpty()
+            }
+        return files.any { f ->
+            f.isFile && runCatching {
+                manifestHalBlock.findAll(f.readText()).any { b ->
+                    manifestHalFormat.find(b.value)?.groupValues?.get(1) == "aidl" &&
+                        manifestHalName.find(b.value)?.groupValues?.get(1) == "android.hardware.radio.modem"
+                }
+            }.getOrDefault(false)
+        }
+    }
+
+    private fun installAidlRadioHal() {
+        // an earlier start may have put the HIDL service in: the framework does not take it and it must not run beside this one
+        File(root, "vendor/bin/hw/$RADIO_HAL_BIN").delete()
+        File(root, "vendor/etc/init/$RADIO_HAL_BIN.rc").delete()
+        declareInMonolithicManifests("android.hardware.radio", RADIO_HAL_XML)
+        declareInMonolithicManifests("android.hardware.radio", RADIO_HAL_14_XML)
+        installRadioConfigManifest(false)   // a HIDL radio.config fragment of an earlier start must not stay beside the AIDL services
+        if (firmwareDeclaresAidlRadio()) { log("radio HAL: the firmware already declares android.hardware.radio.modem (AIDL), not installed"); return }
+        if (!EngineAssets.exists(ctx, RADIO_AIDL_ASSET)) { log("radio HAL: no AIDL service in the engine set, telephony stays without a modem"); return }
+        val bin = File(root, "vendor/bin/hw/$RADIO_AIDL_BIN")
+        runCatching {
+            bin.parentFile?.mkdirs()
+            val same = bin.isFile && bin.length() == EngineAssets.size(ctx, RADIO_AIDL_ASSET) &&
+                bin.readBytes().contentEquals(EngineAssets.open(ctx, RADIO_AIDL_ASSET).use { it.readBytes() })
+            if (!same) {
+                bin.delete()
+                EngineAssets.open(ctx, RADIO_AIDL_ASSET).use { src -> bin.outputStream().use { src.copyTo(it) } }
+            }
+            bin.setReadable(true, false); bin.setExecutable(true, false)
+            val rc = File(root, "vendor/etc/init/$RADIO_AIDL_BIN.rc")
+            rc.parentFile?.mkdirs()
+            val rcText = "service aemu-radio /vendor/bin/hw/$RADIO_AIDL_BIN\n    class hal\n    user radio\n    group radio\n"
+            if (!rc.isFile || rc.readText() != rcText) rc.writeText(rcText)
+            rc.setReadable(true, false)
+            val frag = File(root, "vendor/etc/vintf/manifest/aemu-radio.xml")
+            frag.parentFile?.mkdirs()
+            val xml = radioAidlManifest()
+            if (!frag.isFile || frag.readText() != xml) { frag.writeText(xml); frag.setReadable(true, false) }
+        }.onFailure { log("radio HAL: AIDL service not installed: ${it.message}"); return }
+        log("radio HAL: android.hardware.radio.{config,modem,sim,network,data,voice,messaging} (AIDL V5) installed")
+    }
 
     private fun firmwareDeclaresHidl(halName: String): Boolean {
         val legacy = listOf("vendor/manifest.xml", "system/vendor/manifest.xml", "odm/manifest.xml").map { File(root, it) }
         val seen = HashSet<String>()
         return (deviceManifestFiles() + skuManifests() + legacy).any { f ->
             f.isFile && seen.add(runCatching { f.canonicalPath }.getOrDefault(f.path)) && runCatching {
-                val text = f.readText().replace(RADIO_HAL_XML, "")
+                val text = f.readText().replace(RADIO_HAL_XML, "").replace(RADIO_HAL_14_XML, "").replace(RADIO_CONFIG_XML, "")
                 manifestHalBlock.findAll(text).any { b ->
                     manifestHalName.find(b.value)?.groupValues?.get(1) == halName && manifestHalFormat.find(b.value)?.groupValues?.get(1) == "hidl"
                 }
@@ -1934,52 +2164,90 @@ class TreeFixer(
     }
 
     fun writeRadioHalConfig(config: (secbridge: Boolean) -> String) {
-        if (img.api < 26 || !File(root, "vendor/bin/hw/$RADIO_HAL_BIN").isFile) return
+        if (img.api < 26 || !(File(root, "vendor/bin/hw/$RADIO_HAL_BIN").isFile || File(root, "vendor/bin/hw/$RADIO_AIDL_BIN").isFile)) return
         runCatching {
             val f = File(root, "vendor/etc/aemu-radio.conf")
+            val modern = useRadioHal14()
+            val radioConfig = modern && File(root, RADIO_CONFIG_MANIFEST).isFile
+
             f.parentFile?.mkdirs()
-            f.writeText(config(firmwareDeclaresHidl("vendor.samsung.hardware.radio.secbridge")))
+            f.writeText(config(firmwareDeclaresHidl("vendor.samsung.hardware.radio.secbridge")) +
+                "hidl14=${if (modern) 1 else 0}\nradio_config=${if (radioConfig) 1 else 0}\n")
             f.setReadable(true, false)
         }.onFailure { log("radio HAL: configuration not written: ${it.message}") }
     }
 
-    private fun installRadioHal() {
-        if (img.api < 26 || !img.settings.radio || !kernel.treble || img.arch.foreign || isPure32Tree(root)) return
-        if (!EngineAssets.exists(ctx, RADIO_HAL_ASSET)) { log("radio HAL: no service in the engine set, telephony stays without a modem"); return }
-        if (!File(root, "vendor").isDirectory) return
-        val bin = File(root, "vendor/bin/hw/$RADIO_HAL_BIN")
+    private fun installRadioConfigManifest(modern: Boolean) {
+        val fragment = File(root, RADIO_CONFIG_MANIFEST)
+        val xml = "<manifest version=\"1.0\" type=\"device\">\n$RADIO_CONFIG_XML</manifest>\n"
+
         runCatching {
-            bin.parentFile?.mkdirs()
-            val same = bin.isFile && bin.length() == EngineAssets.size(ctx, RADIO_HAL_ASSET) &&
-                bin.readBytes().contentEquals(EngineAssets.open(ctx, RADIO_HAL_ASSET).use { it.readBytes() })
-            if (!same) {
-                bin.delete()
-                EngineAssets.open(ctx, RADIO_HAL_ASSET).use { src -> bin.outputStream().use { src.copyTo(it) } }
+            if (!modern || firmwareDeclaresHidl("android.hardware.radio.config")) {
+                fragment.delete()
+            } else {
+                fragment.parentFile?.mkdirs()
+                if (!fragment.isFile || fragment.readText() != xml) fragment.writeText(xml)
+                fragment.setReadable(true, false)
             }
-            bin.setReadable(true, false); bin.setExecutable(true, false)
-            val rc = File(root, "vendor/etc/init/$RADIO_HAL_BIN.rc")
-            rc.parentFile?.mkdirs()
-            val rcText = "service aemu-radio /vendor/bin/hw/$RADIO_HAL_BIN\n    class hal\n    user radio\n    group radio\n"
-            if (!rc.isFile || rc.readText() != rcText) rc.writeText(rcText)
-            rc.setReadable(true, false)
-        }.onFailure { log("radio HAL: service not installed: ${it.message}"); return }
+        }.onFailure { log("radio config HAL: manifest not updated: ${it.message}") }
+    }
+
+    private fun installRadioHal() {
+        val modern = useRadioHal14()
+        val asset = if (modern) NetworkType.MODERN_HAL_ASSET else RADIO_HAL_ASSET
+        val hal = if (modern) RADIO_HAL_14_XML else RADIO_HAL_XML
+        val bin = File(root, "vendor/bin/hw/$RADIO_HAL_BIN")
         val frag = File(root, "vendor/etc/vintf/manifest/aemu-radio.xml")
-        val hal = RADIO_HAL_XML
         val monolithic = listOf("vendor/etc/vintf/manifest.xml", "system/vendor/etc/vintf/manifest.xml", "odm/etc/vintf/manifest.xml")
         val legacy = listOf("vendor/manifest.xml", "system/vendor/manifest.xml")
-        val ours = fun(f: File) = f.isFile && runCatching { f.readText().contains(hal) }.getOrDefault(false)
-        val already = (monolithic + legacy).map { File(root, it) }.any(ours) || frag.isFile
-        if (!already && firmwareDeclaresHidl("android.hardware.radio")) { log("radio HAL: the firmware already declares android.hardware.radio, not declared again"); return }
+        val ours = fun(f: File) = f.isFile && runCatching {
+            val text = f.readText()
+            text.contains(RADIO_HAL_XML) || text.contains(RADIO_HAL_14_XML)
+        }.getOrDefault(false)
+
+        if (img.api < 26 || !img.settings.radio || !kernel.treble || img.arch.foreign || isPure32Tree(root)) return
+        if (img.api >= RADIO_AIDL_MIN_API) { installAidlRadioHal(); return }
+        if (!EngineAssets.exists(ctx, asset)) { log("radio HAL: no service in the engine set, telephony stays without a modem"); return }
+        if (!File(root, "vendor").isDirectory) return
+        runCatching {
+            val same = bin.isFile && bin.length() == EngineAssets.size(ctx, asset) &&
+                bin.readBytes().contentEquals(EngineAssets.open(ctx, asset).use { it.readBytes() })
+
+            bin.parentFile?.mkdirs()
+            if (!same) {
+                bin.delete()
+                EngineAssets.open(ctx, asset).use { src -> bin.outputStream().use { src.copyTo(it) } }
+            }
+            bin.setReadable(true, false)
+            bin.setExecutable(true, false)
+        }.onFailure { log("radio HAL: service not installed: ${it.message}"); return }
+        runCatching {
+            val rc = File(root, "vendor/etc/init/$RADIO_HAL_BIN.rc")
+            val rcText = "service aemu-radio /vendor/bin/hw/$RADIO_HAL_BIN\n    class hal\n    user radio\n    group radio\n"
+
+            rc.parentFile?.mkdirs()
+            if (!rc.isFile || rc.readText() != rcText) rc.writeText(rcText)
+            rc.setReadable(true, false)
+        }.onFailure { log("radio HAL: init service declaration not installed: ${it.message}"); return }
+        installRadioConfigManifest(modern)
+        if (!frag.isFile && !(monolithic + legacy).map { File(root, it) }.any(ours) &&
+            firmwareDeclaresHidl("android.hardware.radio")) {
+            log("radio HAL: using the firmware's android.hardware.radio declaration")
+            return
+        }
         if (img.api >= 29) {
+            declareInMonolithicManifests("android.hardware.radio", RADIO_HAL_XML)
+            declareInMonolithicManifests("android.hardware.radio", RADIO_HAL_14_XML)
             runCatching {
-                frag.parentFile?.mkdirs()
                 val xml = "<manifest version=\"1.0\" type=\"device\">\n" + hal + "</manifest>\n"
+
+                frag.parentFile?.mkdirs()
                 if (!frag.isFile || frag.readText() != xml) { frag.writeText(xml); frag.setReadable(true, false) }
             }.onFailure { log("radio HAL: fragment not written: ${it.message}"); return }
-            declareInMonolithicManifests("android.hardware.radio", hal)
         } else {
-            frag.delete()
             val target = (monolithic.take(2) + legacy).map { File(root, it) }.firstOrNull { it.isFile }
+
+            frag.delete()
             for (rel in monolithic + legacy) {
                 val f = File(root, rel)
                 if (f == target || !ours(f)) continue
@@ -1995,7 +2263,7 @@ class TreeFixer(
                 log("${target.name}: radio@1.0 declared")
             }.onFailure { log("radio HAL: declaration not added: ${it.message}"); return }
         }
-        log("radio HAL: android.hardware.radio@1.0::IRadio/slot1 installed")
+        log("radio HAL: android.hardware.radio@${if (modern) "1.4" else "1.0"}::IRadio/slot1 installed")
     }
 
     /**
@@ -5469,6 +5737,15 @@ class TreeFixer(
                 }
             }
             Engine.KK -> {
+                // Windows 10 Mobile (Astoria): the firmware's Hyper-V EGL stays and the shim's GLRender channel is its GPU (HyperVGraphics).
+                // None of the bridge's names may stay in egl/: libEGL would find them before the firmware's libEGL_hyperv.so.
+                if (gpu && img.arch == GuestArch.ARM && hypervComposerKept()) {
+                    for (n in listOf("libGLES.so", "libGLES_aemu.so", "libEGL_aemu.so", "libGLESv1_CM_aemu.so", "libGLESv2_aemu.so", "libGLES_bridge.so", "libGLES_split.so"))
+                        File(dir, n).delete()
+                    cfg.writeText("0 0 hyperv\n")
+                    log("GL: the firmware's Hyper-V EGL is kept (egl.cfg \"0 0 hyperv\"), its GLRender channel is served by the shim")
+                    return
+                }
                 // сам мост лежит как libGLES_bridge.so; все имена, которые ищут загрузчики EGL (libGLES.so у 4.4,
                 // libGLES_<тег>.so по egl.cfg, раздельные libEGL_/libGLESv*_), занимает переходник libGLES_split:
                 // он чинит загрузку текстур, сводит раздельные библиотеки в один мост и даёт SurfaceFlinger ES2
@@ -6137,6 +6414,11 @@ class TreeFixer(
             if (ours && dst.delete()) log("hwcomposer: stand-in composer removed (file \"nohwc\" in the image directory)")
             return@runCatching
         }
+        // Windows 10 Mobile (Astoria) runs on its own hwcomposer.hyperv.so (see hypervComposerKept): no stand-in, and one an earlier build left is taken out
+        if (hypervComposerKept()) {
+            if (ours && dst.delete()) log("hwcomposer: stand-in composer removed (the firmware's own hwcomposer.hyperv.so is used)")
+            return@runCatching
+        }
         if (hasHwcModule() && !ours) return@runCatching              // the firmware keeps a composer of its own: not touched
         // Does this firmware's SurfaceFlinger speak the stand-in's composer ABI at all? Read from its own libsurfaceflinger.so
         // (HwcAbi): a vendor-extended one (MediaTek's hwc_layer_1_t is 224 bytes, AOSP's and the stand-in's 96) is left on the
@@ -6579,6 +6861,20 @@ class TreeFixer(
                 log("adss: placeholder /dev/$n (AdssBus.getInstance() opens it before zygote forks system_server)")
             }
             f.setReadable(true, false); f.setWritable(true, false)
+        }
+        // Added for AEmulator Plus (2026-11-30): the AoW build of netd does not start serving until /data/system/packages.list exists
+        // ("missing packages.list; retrying"), and that file is written by PackageManager inside system_server, which the engine starts
+        // only after netd has answered (GuestVm.ensureNetdServing): on a first boot neither side moved, and system_server came up only
+        // after three 15 s attempts, if at all. An empty list lets netd go on; PackageManager replaces it with the real one.
+        val netd = File(root, "system/bin/netd")
+        if (netd.isFile && indexOf(netd.readBytes(), "missing packages.list".toByteArray(Charsets.ISO_8859_1)) >= 0) {
+            val list = File(root, "data/system/packages.list")
+            if (!list.exists()) {
+                list.parentFile?.mkdirs()
+                list.createNewFile()
+                list.setReadable(true, false)
+                log("netd: empty /data/system/packages.list placed (AoW netd waits for it before it answers; PackageManager rewrites it)")
+            }
         }
     }.onFailure { log("adss: placeholder nodes not made: ${it.message}") }
 
@@ -8525,6 +8821,28 @@ val db = settingsDb()
                 true
             }
         }.onFailure { log("glass: could not set the default input method: ${it.message}") }.getOrDefault(false)
+    }
+
+    /**
+     * Added for AEmulator Plus (2026-11-30): system_server died in GeofenceProxy because Play services answered the
+     * geofence provider action with a NullBinder ("Service without Chimera impl", see GeofenceProviderPolicy). The class
+     * that answers the action is switched off for user 0 while the system is down. Returns true when a restriction was
+     * written, so the caller can start the system again.
+     */
+    fun disableGeofenceProvider(guestLog: String): Boolean {
+        val f = File(root, "data/system/users/0/package-restrictions.xml")
+        if (!f.isFile) { log("geofence provider: no package-restrictions.xml in the tree"); return false }
+        val pkgs = runCatching { File(root, "data/system/packages.xml").readText() }.getOrNull()
+        if (pkgs == null || !pkgs.contains("<package name=\"${GeofenceProviderPolicy.PACKAGE}\"")) {
+            log("geofence provider: ${GeofenceProviderPolicy.PACKAGE} is not installed, nothing to switch off"); return false
+        }
+        val comp = GeofenceProviderPolicy.component(guestLog) ?: GeofenceProviderPolicy.FALLBACK_COMPONENT
+        return runCatching {
+            val xml = f.readText()
+            val out = GeofenceProviderPolicy.disable(xml, GeofenceProviderPolicy.PACKAGE, comp)
+            if (out == null) { log("geofence provider: $comp is already switched off"); false }
+            else { f.writeText(out); log("geofence provider: ${GeofenceProviderPolicy.PACKAGE}/$comp switched off for user 0"); true }
+        }.onFailure { log("geofence provider: ${it.message}") }.getOrDefault(false)
     }
 
     /**

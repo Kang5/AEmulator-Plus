@@ -187,7 +187,7 @@ class LibraryModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
                 val root = app.aemu.core.VmPaths(getApplication(), img.id).root
-                if (java.io.File(root, WifiEmu.FILE).isFile) WifiEmu.write(root, s, true)
+                if (java.io.File(root, WifiEmu.FILE).isFile) WifiEmu.write(root, s, true, img.api)
             }
         }
     }

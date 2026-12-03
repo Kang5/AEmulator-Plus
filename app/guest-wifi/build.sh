@@ -11,7 +11,7 @@ DX=${DX:-$(command -v dalvik-exchange || command -v dx || true)}
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/classes" "$work/dex"
 # stubs/ only stands in for hidden framework classes at compile time; it is not packaged
-javac --release 8 -nowarn -Xlint:-options -cp "$ANDROID_JAR" -d "$work/classes" \
+javac -encoding UTF-8 --release 8 -nowarn -Xlint:-options -cp "$ANDROID_JAR" -d "$work/classes" \
     $(find "$here/java" "$here/stubs" -name '*.java')
 find "$work/classes" -path '*/android' -prune -exec rm -rf {} + 2>/dev/null || true
 if [ -n "${D8_JAR:-}" ]; then

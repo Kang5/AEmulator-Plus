@@ -220,7 +220,7 @@ enum class Kernel64(
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n")),
     // Android 5.1: starts as kernel 23. A board's own infrared HAL (consumerir.<board>.so) is set aside with the other
     // vendor HALs, and 5.1 takes "feature declared, HAL missing" for fatal.
-    A5_1("22", 22..22, registeredNetwork = true, dnsLayoutProbe = true, exynosHandles = true, wideAudioFormat = true, bootImageInCache = true, ethernetStandIn = true, eglCfgTags = true, taskMapsIsSelfMaps = true, trafficAccounting = true, treble = false, eglDir = "system/lib64/egl", gles = "1",
+    A5_1("22", 22..22, gpuBridge64 = true, gpuBridgeMode = "2", registeredNetwork = true, dnsLayoutProbe = true, exynosHandles = true, wideAudioFormat = true, bootImageInCache = true, ethernetStandIn = true, eglCfgTags = true, taskMapsIsSelfMaps = true, trafficAccounting = true, treble = false, eglDir = "system/lib64/egl", gles = "1",
         absentFeatures = listOf("consumerir"),
         standInServices = mapOf("Exynos.HWCService" to "system/lib64/libsurfaceflinger.so"),
         sysFiles = mapOf(
@@ -241,7 +241,7 @@ enum class Kernel64(
         // never mounts the emulated volume: no /sdcard for the apps.
         props = mapOf("ro.vold.primary_physical" to "0")),
     // Android 7.0: starts as kernel 23
-    A7_0("24", 24..24, registeredNetwork = true, qcomHandles = true, irFollowsHal = true, xmlSettings = true, treble = false, eglDir = "system/lib64/egl", gles = "1", absentFeatures = emptyList(),
+    A7_0("24", 24..24, gpuBridge64 = true, gpuBridgeMode = "2", bridgeAsEmulation = true, registeredNetwork = true, qcomHandles = true, irFollowsHal = true, xmlSettings = true, treble = false, eglDir = "system/lib64/egl", gles = "1", absentFeatures = emptyList(),
         eglName = "emulation",
         procFiles = mapOf("asound/cards" to "--- no soundcards ---\n")),
     // Android 7.1: starts as kernel 23

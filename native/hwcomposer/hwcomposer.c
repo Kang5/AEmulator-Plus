@@ -127,6 +127,14 @@ static void read_refresh(void) {
     if (t) g_tick_ns = hz_to_ns(t); else if (r) g_tick_ns = g_report_ns;
 }
 #define DPI_MILLI 240000
+/* Added for AEmulator Plus (2026-12-03): the screen's physical density, spoofed. The app sets ro.aemu.dpi_x / ro.aemu.dpi_y (VM settings >
+ * Hardware > Screen size) to dpi * 1000. Unset or outside 20..1500 dpi: 240 dpi, as before. No division: see hz_to_ns. */
+static int32_t dpi_prop(const char *name, int32_t fallback) {
+    char v[92] = {0}; long n = 0;
+    if (__system_property_get(name, v) <= 0) return fallback;
+    for (int i = 0; v[i] >= '0' && v[i] <= '9'; i++) { n = n * 10 + (v[i] - '0'); if (n > 2000000) return fallback; }
+    return (n >= 20000 && n <= 1500000) ? (int32_t)n : fallback;
+}
 
 /* ---------------------------------------------------------------- state */
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -672,8 +680,8 @@ static int32_t h_getDisplayAttribute(hwc2_device_t *dev, hwc2_display_t d, hwc2_
     case HWC2_ATTRIBUTE_WIDTH: *out = g_w; break;
     case HWC2_ATTRIBUTE_HEIGHT: *out = g_h; break;
     case HWC2_ATTRIBUTE_VSYNC_PERIOD: *out = (int32_t)g_report_ns; break;
-    case HWC2_ATTRIBUTE_DPI_X:
-    case HWC2_ATTRIBUTE_DPI_Y: *out = DPI_MILLI; break;
+    case HWC2_ATTRIBUTE_DPI_X: *out = dpi_prop("ro.aemu.dpi_x", DPI_MILLI); break;
+    case HWC2_ATTRIBUTE_DPI_Y: *out = dpi_prop("ro.aemu.dpi_y", DPI_MILLI); break;
     case HWC2_ATTRIBUTE_CONFIG_GROUP: *out = 0; break;
     default: *out = -1; return HWC2_ERROR_BAD_PARAMETER;
     }
@@ -732,9 +740,37 @@ static int32_t h_getDozeSupport(hwc2_device_t *dev, hwc2_display_t d, int32_t *s
     TR("getDozeSupport", "s=%p", (void *)s);
     (void)dev; CHK_DISPLAY(d); if (s) *s = 0; return HWC2_ERROR_NONE;
 }
+/* Added for AEmulator Plus (2026-12-03): the HDR types the display claims, spoofed (the picture is never tone mapped). ro.aemu.hdr holds
+ * the hdr_type_t numbers one digit each: 1 Dolby Vision, 2 HDR10, 3 HLG, 4 HDR10+. Unset: no HDR, as before. */
+static int hdr_types(int32_t *out) {
+    char v[92] = {0}; int n = 0;
+    if (__system_property_get("ro.aemu.hdr", v) <= 0) return 0;
+    for (int i = 0; v[i] && n < 4; i++) {
+        if (v[i] < '1' || v[i] > '4') continue;
+        int32_t t = v[i] - '0', dup = 0;
+        for (int k = 0; k < n; k++) if (out[k] == t) dup = 1;
+        if (!dup) out[n++] = t;
+    }
+    return n;
+}
 static int32_t h_getHdrCapabilities(hwc2_device_t *dev, hwc2_display_t d, uint32_t *n, int32_t *t, float *mx, float *avg, float *mn) {
     TR("getHdrCapabilities", "n=%p t=%p mx=%p avg=%p mn=%p", (void *)n, (void *)t, (void *)mx, (void *)avg, (void *)mn);
-    (void)dev; (void)t; CHK_DISPLAY(d);
+    (void)dev; CHK_DISPLAY(d);
+    int32_t types[4]; int count = hdr_types(types);
+    if (count > 0 && probe_rw(n, 4)) {
+        /* the two-call idiom: t == NULL asks for the count, then t points to room for *n types and the luminances are filled */
+        if (!t) { *n = (uint32_t)count; return HWC2_ERROR_NONE; }
+        if (probe_rw(t, 4)) {
+            uint32_t room = *n < (uint32_t)count ? *n : (uint32_t)count;
+            for (uint32_t i = 0; i < room; i++) t[i] = types[i];
+            *n = room;
+            if (mx != (float *)(void *)n && probe_rw(mx, 4)) *mx = 1000.0f;
+            if (avg != (float *)(void *)n && probe_rw(avg, 4)) *avg = 400.0f;
+            if (mn != (float *)(void *)n && probe_rw(mn, 4)) *mn = 0.0005f;
+            return HWC2_ERROR_NONE;
+        }
+    }
+    (void)t;
     /* MTK passes only (dev, display, out*): mx/avg/mn are stack garbage. Zero the count (it is the real out param) and
      * touch the floats only if they are demonstrably writable; "no HDR" is what zeroed outputs mean anyway. */
     if (probe_rw(n, 4)) *n = 0;

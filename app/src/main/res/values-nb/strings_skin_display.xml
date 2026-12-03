@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Skjermform</string>
+    <string name="sk_round">Rund skjerm</string>
+    <string name="sk_round_sub">Gjesten vises gjennom en sirkel (en klokke). Hjørnene i skjermområdet forblir skin-bildet, og berøringer der når ikke gjesten. Gjestens skjerm gjøres kvadratisk.</string>
+    <string name="sk_rotation">Roter skjermen</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Tegner gjestens skjerm rotert med klokken inne i skjermområdet, som en skjerm montert sidelengs i telefonen. Berøringen følger med. Bare bildet roteres: ROM-en, dens retning og oppløsning forblir som de er, og skjermbilder beholder gjestens egen retning. Pilen i editoren viser hvor toppen av gjestens skjerm peker.</string>
+    <string name="sk_soft">Programvareknapper</string>
+    <string name="sk_soft_sub">Fjerner appens egne Tilbake-, Hjem- og Meny-taster fra dette skinnet og legger ikke noe til bildet. Navigasjonslinjen på skjermen slås på automatisk hver gang dette skinnet vises, uansett innstillingen for navigasjonslinje i VM-en.</string>
+</resources>

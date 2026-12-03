@@ -18,6 +18,8 @@
     <string name="nav_left">Styrkors vänster</string>
     <string name="nav_right">Styrkors höger</string>
     <string name="nav_center">Styrkors mitt</string>
+    <string name="nav_call">Ring</string>
+    <string name="nav_end_call">Lägg på</string>
     <string name="nav_trackball">Styrkula</string>
     <string name="nav_trackball_sub">Svep på cirkeln ovanför navigeringsfältet för att rulla; tryck för att välja.</string>
     <string name="nav_dpad_mode">Piltangentläge</string>

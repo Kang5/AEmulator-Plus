@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Hugis ng screen</string>
+    <string name="sk_round">Bilog na display</string>
+    <string name="sk_round_sub">Lumalabas ang guest sa loob ng bilog (isang relo). Ang mga sulok ng screen area ay nananatiling larawan ng skin, at ang mga pagpindot doon ay hindi umaabot sa guest. Ginagawang parisukat ang screen ng guest.</string>
+    <string name="sk_rotation">Iikot ang display</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Iginuguhit ang display ng guest na nakaikot nang pakanan sa loob ng screen area, tulad ng screen na nakakabit nang patagilid sa telepono. Sumusunod ang pagpindot. Ang larawan lang ang iniikot: ang ROM, ang orientation at resolution nito ay nananatili, at ang mga screenshot ay nagpapanatili ng sariling orientation ng guest. Ipinapakita ng arrow sa editor kung saan nakaturo ang itaas ng screen ng guest.</string>
+    <string name="sk_soft">Mga software button</string>
+    <string name="sk_soft_sub">Inaalis sa skin na ito ang sariling Back, Home at Menu key ng app at walang idinaragdag sa larawan. Awtomatikong bubuksan ang on-screen navigation bar tuwing ipinapakita ang skin na ito, anuman ang setting ng navigation bar ng VM.</string>
+</resources>

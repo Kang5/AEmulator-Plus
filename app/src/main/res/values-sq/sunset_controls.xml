@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad majtas</string>
     <string name="nav_right">D-pad djathtas</string>
     <string name="nav_center">D-pad qendër</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Rrëshqitni gishtin mbi rrethin sipër shiritit të navigimit për ta rrotulluar; trokitni për të zgjedhur.</string>
     <string name="nav_dpad_mode">Modaliteti i shigjetave</string>

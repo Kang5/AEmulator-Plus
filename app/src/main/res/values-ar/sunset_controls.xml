@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad لليسار</string>
     <string name="nav_right">D-pad لليمين</string>
     <string name="nav_center">D-pad المركز</string>
+    <string name="nav_call">اتصال</string>
+    <string name="nav_end_call">إنهاء المكالمة</string>
     <string name="nav_trackball">كرة التتبع</string>
     <string name="nav_trackball_sub">اسحب على الدائرة فوق شريط التنقل للتدحرج؛ واضغط للتحديد.</string>
     <string name="nav_dpad_mode">وضع مفاتيح الأسهم</string>

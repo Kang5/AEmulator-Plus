@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad chapga</string>
     <string name="nav_right">D-pad oʻngga</string>
     <string name="nav_center">D-pad markaz</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trekbol</string>
     <string name="nav_trackball_sub">Aylantirish uchun navigatsiya paneli ustidagi doiradan suring; tanlash uchun bosing.</string>
     <string name="nav_dpad_mode">Strelka tugmalari rejimi</string>

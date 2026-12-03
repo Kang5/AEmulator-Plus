@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">螢幕形狀</string>
+    <string name="sk_round">圓形顯示器</string>
+    <string name="sk_round_sub">客體透過圓形（手錶）顯示。螢幕區域的四角仍為外觀圖片，該處的觸控不會傳給客體。客體螢幕會變成正方形。</string>
+    <string name="sk_rotation">旋轉顯示</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">在螢幕區域內將客體的顯示以順時針方向旋轉繪製，就像橫向安裝在手機中的螢幕。觸控會隨之旋轉。只旋轉畫面：ROM、其方向與解析度維持不變，螢幕截圖保留客體本身的方向。編輯器中的箭頭顯示客體螢幕頂端所指的方向。</string>
+    <string name="sk_soft">軟體按鍵</string>
+    <string name="sk_soft_sub">從此外觀中移除應用程式自帶的返回、主畫面與選單鍵，且不向圖片新增任何內容。只要顯示此外觀，無論虛擬機的導覽列設定為何，螢幕導覽列都會自動開啟。</string>
+</resources>

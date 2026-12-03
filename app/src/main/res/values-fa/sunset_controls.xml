@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad چپ</string>
     <string name="nav_right">D-pad راست</string>
     <string name="nav_center">D-pad مرکز</string>
+    <string name="nav_call">تماس</string>
+    <string name="nav_end_call">پایان تماس</string>
     <string name="nav_trackball">ترک‌بال</string>
     <string name="nav_trackball_sub">برای غلتاندن، روی دایره بالای نوار پیمایش بکشید؛ برای انتخاب، لمس کنید.</string>
     <string name="nav_dpad_mode">حالت کلیدهای جهت‌نما</string>

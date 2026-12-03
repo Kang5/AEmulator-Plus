@@ -45,6 +45,9 @@ object DiagExport {
         out.use { raw ->
             ZipOutputStream(raw.buffered()).use { zip ->
                 zip.setLevel(6)
+                vm.screenTiming?.invoke()?.let { timing ->
+                    entry(zip, "screen-timing.txt") { it.write(timing.toByteArray()) }
+                }
                 entry(zip, "diag.txt") { it.write(diag(ctx, vm).toByteArray()) }
                 entry(zip, "guest-data-perms.txt") { it.write(runCatching { dataPerms(vm.paths.root, vm.paths.owners) }.getOrElse { "[failed: $it]" }.toByteArray()) }
                 // Added for AEmulator Plus (2026-11-11): the whole guest tree as a recursive file list (no contents)
@@ -77,6 +80,7 @@ object DiagExport {
                         // who the input dispatcher is waiting for, and the IME's own view of the focused client
                         "guest-input-method.txt" to "dumpsys input_method",
                         "guest-sf-dump.txt" to "dumpsys SurfaceFlinger",
+                        "guest-sf-frame-timing.txt" to "dumpsys SurfaceFlinger --latency",
                         "guest-window-dump.txt" to "dumpsys window windows", "guest-activity-top.txt" to "dumpsys activity top")) {
                         entry(zip, file) { o ->
                             val (code, text) = vm.guestRunner.run(listOf("/system/bin/sh", "-c",
@@ -605,6 +609,11 @@ object DiagExport {
         appendLine()
         appendLine("-- HALs: what the manifest promises vs what the tree can start --")
         runCatching { append(halReport(p.root)) }.onFailure { appendLine("[failed: $it]") }
+        appendLine()
+        appendLine("-- Samsung /preload links (stock apps that /system/app only links to) --")
+        runCatching { PreloadLinks.scan(p.root) }
+            .onSuccess { r -> appendLine("links into /preload: ${r.total}, dangling: ${r.dangling}" + (if (r.sample.isEmpty()) "" else " (e.g. ${r.sample.joinToString()})")); PreloadLinks.describe(r)?.let { appendLine("PROBLEM: $it") } }
+            .onFailure { appendLine("[failed: $it]") }
         appendLine()
         appendLine("-- run dir --")
         p.bin.listFiles()?.sortedBy { it.name }?.forEach { appendLine("${it.name}: ${kind(it)} ${it.length()} bytes, ${java.util.Date(it.lastModified())}") }

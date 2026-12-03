@@ -217,6 +217,18 @@ package app.aemu.core
  *  - Known limits: Exynos 5422's package ids (A7 cluster 1, A15 cluster 0) and the dumps' cpu0-only BogoMIPS differences cannot be printed; GL_RENDERER of the Spreadtrum / Marvell rows is left blank on purpose.
  *  - Not added although a dump exists: Leadcore LC1860 (five cpus, per-block "Processor" line in a layout seen once), Actions ATM7029B (no CPU part / revision lines), Allwinner "sun8i" (platform
  *    property contradicts the board), Kirin 920, Atom Z2520 / Z2560 (the x86 renderer lacks the 32-bit kernel's fdiv_bug / f00f_bug / coma_bug lines and prints a different flag set).
+ *
+ * Added 2026-11-29 (thirteenth pass: 20 rows). Sources: the pytorch/cpuinfo dump collection, the newandroidbook.com device database (a real Pixel 11 and an Alldocube T701), vendor spec pages as reported by Android
+ *  Authority / Notebookcheck / heise / 91mobiles, Arm's MIDR part numbers (pytorch/cpuinfo uarch.c), the Linux qcom ids table. Every row carries its own VERIFIED / DERIVED / UNVERIFIED mark. In SocProfile.kt:
+ *  - cpu masks (core_siblings, thread_siblings) are (nr_cpus + 3) / 4 hex digits wide as in the kernel ("3" / "c" on four cpus; they were always padded to two digits);
+ *  - ArmKernel.packageIds (explicit package id of every cluster: Kirin 920 prints A7 = 1, A15 = 0; Exynos 5422 could use it too) and ArmKernel.cpuinfoHeader (false: no "Processor" summary line on a legacy kernel);
+ *  - CpuinfoStyle.ARM_K30H (Honor 6 / Kirin 920 layout: shared block, "0x0 & 0x3" joins, per-cluster BogoMIPS); HWCAP table extended to rprfm / sme2 / hbc / lrcpc3 and the other bits above 63.
+ *  - VERIFIED against real dumps (the rendered /proc/cpuinfo was diffed with the dump): Snapdragon 821 MSM8996pro (OnePlus 3T, identical; its soc0 chip-level nodes match too), Kirin 920 (Honor 6, identical), Google Tensor G6
+ *    (Pixel 11 values, identical), MT6735P (Lenovo A6600 Plus: cpu0 block and trailer identical), OMAP4460 (Galaxy Nexus: identical but for the capture's two-space "Processor  :" and the device's own serial), SC9832E (Alldocube T701).
+ *  - PARTLY VERIFIED: Snapdragon 653 (Galaxy C9 Pro: ids / platform / clocks, not its Samsung layout), Unisoc UMS312 (astro-55r: core layout and Hardware string, not its 32-bit view).
+ *  - DERIVED from sibling dumps / rows, platform names and most strings UNVERIFIED: Snapdragon 730G / 855+ / 865+, Helio X10 MT6795, Dimensity 9500, Exynos 2600 / 2500 / 1480 / 9610 / 7904, Kirin 985 / 820.
+ *  - Left out: Snapdragon 7s Gen 2 (sources disagree on its core types).
+ *  - Not changed although the new dumps suggest it: the mt6735 row (both real MT6735-family dumps are 32-bit ARMv7 kernels, the row is arm64) and the msm8996 row (the Galaxy S7 US dump has no "Processor" line).
  */
 object SocPresetTable {
     private const val QTI = "QTI"
@@ -367,6 +379,36 @@ object SocPresetTable {
         qc("sm8850", "Snapdragon 8 Elite Gen 5 SM8850", "SM8850", "canoe", "660", 8, A64_ORYON, listOf(c(6, 81, 1, 0x001, 0, 3630, 384), c(2, 81, 1, 0x001, 0, 4610, 384)), "Adreno (TM) 840", "3 nm", hw = "Qualcomm Technologies, Inc SM8850"),
         qc("sm8950", "Snapdragon 8 Elite Gen 6 SM8950", "SM8950", "", "735", 8, A64_ORYON, listOf(c(3, 81, 1, 0x001, 0, 3740, 384), c(3, 81, 1, 0x001, 0, 4030, 384), c(2, 81, 1, 0x001, 0, 5010, 384)), "Adreno (TM) 845", "2 nm"),
         qc("sm8975", "Snapdragon 8 Elite Extreme Gen 6 SM8975", "SM8975", "", "707", 8, A64_ORYON, listOf(c(3, 81, 1, 0x001, 0, 3740, 384), c(3, 81, 1, 0x001, 0, 4030, 384), c(2, 81, 1, 0x001, 0, 5010, 384)), "Adreno (TM) 850", "2 nm"),
+        // ---- Snapdragon rows added 2026-11-29 (thirteenth pass; marks VERIFIED / DERIVED / UNVERIFIED as in the notes at the top)
+        // Snapdragon 821 = MSM8996 Pro: VERIFIED by three real dumps (pytorch/cpuinfo oneplus-3t, pixel, pixel-xl; kernel 3.18) and the OnePlus 3T's complete soc0 directory. The little cores are part 0x201 (the 820's are 0x211), both
+        // clusters variant 2 revision 1; "Hardware" is "Qualcomm Technologies, Inc MSM8996pro"; soc0: machine "MSM8996pro", soc_id 305 (QCOM_ID_MSM8996SG of the kernel's id list), revision 1.1, foundry 3, raw_id 95, raw_version 1, pmic_model 65545,
+        // pmic_die_revision 131072. That 3.18 kernel has none of chip_name / raw_device_family / raw_device_number / nmodem_supported / num_clusters / ncluster_array_offset / ndefective_parts_array_offset / num_defective_parts, which the
+        // engine would add: a blank value in soc0Extra removes a node. Clocks are the OnePlus 3T's (307.2 - 2188.8 / 2342.4 MHz; the Pixel, held back by Google, stops at 1593.6 / 2150.4); BogoMIPS 38.40 (the Pixel prints 38.00);
+        // the layout is the OnePlus 3T's too: no "Processor" summary line (ArmKernel.cpuinfoHeader = false; the Pixels print one, plus Google's min_vddcx / min_vddmx / "CPU param" lines, which are not modelled);
+        // msm cpufreq, msm_idle, governors "interactive conservative ondemand userspace powersave performance", one physical_package_id per cluster. ro.board.platform msm8996 and GLES 3.2 are the Pixel XL's. Adreno 530 at 653 MHz is Qualcomm's figure.
+        qc("msm8996pro", "Snapdragon 821 MSM8996pro", "MSM8996pro", "msm8996", "305", 8, A64_BASE,
+           listOf(c(2, 0x51, 2, 0x201, 1, 2188, 307), c(2, 0x51, 2, 0x205, 1, 2342, 307)), "Adreno (TM) 530", "14 nm", rev = "1.1", bogo = "38.40")
+            .copy(kernel = ArmKernel("msm_idle", "msm", "interactive conservative ondemand userspace powersave performance", packageIdPerCluster = true, cpuinfoHeader = false),
+                  soc0Extra = mapOf("raw_id" to "95", "raw_version" to "1", "pmic_model" to "65545", "pmic_die_revision" to "131072", "chip_name" to "", "raw_device_family" to "",
+                      "raw_device_number" to "", "nmodem_supported" to "", "num_clusters" to "", "ncluster_array_offset" to "", "ndefective_parts_array_offset" to "", "num_defective_parts" to "")),
+        // Snapdragon 653 = MSM8976 (PARTLY VERIFIED, Galaxy C9 Pro dump, kernel 3.18, Android 6.0): Hardware "Qualcomm Technologies, Inc MSM8976", soc_id 278, revision 1.1, foundry 1, hw_platform MTP, ro.board.platform msm8952 (the 652 row
+        // leaves it blank), msm cpufreq / msm_idle, governors "interactive ondemand userspace powersave performance", little cluster 400 - 1401.6 MHz; the cpu that read that file is an A72 variant 0 revision 0. Samsung's kernel prints ONE shared
+        // Features / CPU block of the reading cpu, which this engine cannot show as that cpu, so the row uses the standard Qualcomm layout of the 652 row. A72 up to 1.95 GHz is Qualcomm's figure. UNVERIFIED: the A53 revision (the 652 row's 4),
+        // minimum clock of the big cluster, GPU clock (the 652's 600).
+        qc("msm8976_653", "Snapdragon 653 MSM8976", "MSM8976", "msm8952", "278", 8, A64_BASE,
+           listOf(c(4, 0x41, 0, 0xd03, 4, 1401, 400), c(4, 0x41, 0, 0xd08, 0, 1951, 400)), "Adreno (TM) 510", "28 nm", rev = "1.1")
+            .copy(kernel = ArmKernel("msm_idle", "msm", "interactive ondemand userspace powersave performance", packageIdPerCluster = true)),
+        // Snapdragon 730G = SM7150-AB (DERIVED from the 732G rows, which are the Pixel 4a dump's Kryo 470: 6 x 0x805 + 2 x 0x804, variant 0 revision 0; the 730G's prime cores run at 2.2 GHz, Qualcomm). Pixel 4a platform "sm6150".
+        // UNVERIFIED: GPU clock (750), soc_id 365 (the kernel's SM7150 entry; the 730G has no entry of its own).
+        qc("sm7150ab", "Snapdragon 730G SM7150-AB", "SM7150-AB", "sm6150", "365", 8, A64_V82,
+           listOf(c(6, 0x51, 0, 0x805, 0, 1800, 300), c(2, 0x51, 0, 0x804, 0, 2200, 710)), "Adreno (TM) 618", "8 nm"),
+        // Snapdragon 855+ = SM8150-AC and 865+ = SM8250-AB (DERIVED from the 855 / 865 rows: same cores and revisions, only the prime core's clock differs: 2.96 and 3.1 GHz, Qualcomm). UNVERIFIED: the GPU clocks (700 / 670 MHz: Qualcomm's
+        // "15 % / 10 % faster" claims), the 855+'s soc_id (the kernel lists only SM8150 = 339), the 865+'s soc_id (blank, as for the 870: the kernel lists only SM8250 = 356).
+        qc("sm8150ac", "Snapdragon 855+ SM8150-AC", "SM8150-AC", "msmnile", "339", 8, A64_V82,
+           listOf(c(4, 0x51, 0, 0x805, 14, 1785, 300), c(3, 0x51, 0, 0x804, 14, 2419, 710), c(1, 0x51, 0, 0x804, 14, 2956, 825)), "Adreno (TM) 640", "7 nm",
+           hw = "Qualcomm Technologies, Inc SM8150", rev = "2.1", bogo = "38.40"),
+        qc("sm8250ab", "Snapdragon 865+ SM8250-AB", "SM8250-AB", "kona", "", 8, A64_V82,
+           listOf(c(4, 0x41, 0, 0xd05, 0, 1800, 300), c(3, 0x41, 0, 0xd0d, 0, 2420, 710), c(1, 0x41, 0, 0xd0d, 0, 3100, 844)), "Adreno (TM) 650", "7 nm"),
         // ==== MediaTek, oldest first
         mt("mt6582", "MediaTek MT6582", "MT6582", "mt6582", "6582", 7, V7, listOf(c(4, 0x41, 0, 0xc07, 3, 1300, 598)), "Mali-400 MP", ARM_GPU, "28 nm"),
         mt("mt6592", "MediaTek MT6592", "MT6592", "mt6592", "6592", 7, V7, listOf(c(8, 0x41, 0, 0xc07, 3, 1700, 598)), "Mali-450 MP", ARM_GPU, "28 nm"),
@@ -470,6 +512,25 @@ object SocPresetTable {
         mt("mt6991", "MediaTek Dimensity 9400 MT6991", "MT6991", "mt6991", "6991", 8, A64_V9, listOf(c(4, 0x41, 0, 0xd81, 0, 2400, 500), c(3, 0x41, 0, 0xd82, 0, 3300, 500), c(1, 0x41, 0, 0xd85, 0, 3620, 500)), "Immortalis-G925 MC12", ARM_GPU, "3 nm"),
         mt("mt6899", "MediaTek Dimensity 8400 MT6899", "MT6899", "mt6899", "6899", 8, A64_V9, listOf(c(4, 0x41, 0, 0xd87, 0, 2100, 500), c(3, 0x41, 0, 0xd87, 0, 3000, 500), c(1, 0x41, 0, 0xd87, 0, 3250, 500)), "Mali-G720 MC7", ARM_GPU, "4 nm"),
         mt("mt6991_plus", "MediaTek Dimensity 9400+ MT6991", "MT6991", "mt6991", "6991", 8, A64_V9, listOf(c(4, 0x41, 0, 0xd81, 0, 2400, 500), c(3, 0x41, 0, 0xd82, 0, 3300, 500), c(1, 0x41, 0, 0xd85, 0, 3730, 500)), "Immortalis-G925 MC12", ARM_GPU, "3 nm"),
+        // ---- MediaTek rows added 2026-11-29 (thirteenth pass)
+        // MT6735P = Lenovo A6600 Plus (VERIFIED, real dump pytorch/cpuinfo lenovo-a6600-plus: kernel 3.10, Android 6.0, a 32-bit ARMv7 KERNEL on A53 cores): the ARM32 layout ("Processor : ARMv7 Processor rev 4 (v7l)", per-cpu blocks with "model name",
+        // trailing space after Features, Hardware / Revision / Serial last), 4 x A53 r0p4, BogoMIPS 32.39, Features "... idivt vfpd32 lpae evtstrm sha2" (no aes / pmull / sha1 / crc32: the BLU R1 HD's MT6735 dump prints exactly this too), 221 - 988 MHz
+        // (mt-cpufreq, governors "ondemand userspace powersave interactive performance", latency 1000, mt6735_cpuidle, physical_package_id 0), Hardware "MT6735P", Revision 0000, Serial zeros, ro.board.platform "mt6735m", ro.mediatek.platform "MT6735" (not
+        // MT6735P), WLAN CONSYS_MT6735, GLES 3.0 (196608). Only cpu0 was online in that dump (hotplug); its extra "Hardware" line after cpu0's block is absent from the BLU R1 HD's four-cpu dump, so it is not printed. UNVERIFIED: GPU name
+        // Mali-T720 and the 28 nm node (MediaTek's published figures). Note the existing mt6735 row above uses the arm64 layout, while both real MT6735-family dumps are 32-bit kernels.
+        mt("mt6735p", "MediaTek MT6735P", "MT6735P", "mt6735m", "6735", 7, "half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm sha2",
+           listOf(c(4, 0x41, 0, 0xd03, 4, 988, 221)), "Mali-T720", ARM_GPU, "28 nm", serial = "0000000000000000", bogo = "32.39")
+            .copy(cpuinfoStyle = CpuinfoStyle.ARM32, hwRevision = "0000", kernel = ArmKernel("mt6735_cpuidle", "mt-cpufreq", "ondemand userspace powersave interactive performance", 1000, 0),
+                  extraProps = mapOf("ro.mediatek.platform" to "MT6735", "ro.opengles.version" to "196608")),
+        // MT6795 = Helio X10 (DERIVED from the MT6752 / Xperia C4 dump: the same MediaTek 3.10 layout, A64_K310M, 8 x A53 r0p2). MediaTek: 8 x A53 up to 2.0 GHz, PowerVR G6200, 28 nm HPM. UNVERIFIED: the A53 revision, the 468 MHz minimum
+        // (the MT6752 dump's), GLES 3.0 (the G6200's: the MT6595 row's), the platform name "mt6795" (the "mt" + model rule).
+        mt("mt6795", "MediaTek Helio X10 MT6795", "MT6795", "mt6795", "6795", 8, "fp asimd aes pmull sha1 sha2 crc32", listOf(c(4, 0x41, 0, 0xd03, 2, 2000, 468), c(4, 0x41, 0, 0xd03, 2, 2000, 468)),
+           "PowerVR Rogue G6200", IMG, "28 nm").copy(cpuinfoStyle = CpuinfoStyle.A64_K310M, extraProps = mapOf("ro.opengles.version" to "196608")),
+        // Dimensity 9500 = MT6993 (DERIVED: clusters 4 x C1-Pro 2.7, 3 x C1-Premium 3.5, 1 x C1-Ultra 4.21 GHz, Mali-G1 Ultra MC12, TSMC N3P: MediaTek's launch figures, repeated by Android Authority, Notebookcheck, heise, 91mobiles). Core parts are
+        // Arm's MIDR numbers (C1-Pro 0xd8b, C1-Ultra 0xd8c, C1-Premium 0xd90: pytorch/cpuinfo uarch.c). Variant / revision of the C1-Pro (1 / 1) and C1-Ultra (1 / 0) are the real Pixel 11 dump's for the same cores; the C1-Premium's is UNVERIFIED (assumed
+        // as the C1-Ultra's). Features are the Pixel 11's (kernel 6.12; a 6.6 kernel may print fewer words: UNVERIFIED). UNVERIFIED too: GL_RENDERER "Mali-G1-Ultra MC12", minimum clocks, platform name.
+        mt("mt6993", "MediaTek Dimensity 9500 MT6993", "MT6993", "mt6993", "6993", 8, V9_PIXEL11,
+           listOf(c(4, 0x41, 1, 0xd8b, 1, 2700, 500), c(3, 0x41, 1, 0xd90, 0, 3500, 500), c(1, 0x41, 1, 0xd8c, 0, 4210, 500)), "Mali-G1-Ultra MC12", ARM_GPU, "3 nm"),
         // ==== Samsung Exynos, oldest first. id, menu name, ro.soc.model, platform, ARM version, Features, clusters, GL_RENDERER, GL_VENDOR, node, cpuinfo layout
         ex("exynos3110", "Samsung Exynos 3110 (Hummingbird)", "exynos3110", "s5pc110", 7, EXY_A8, listOf(c(1, 0x41, 2, 0xc08, 2, 1000, 100)),
             "PowerVR SGX 540", IMG, "45 nm", CpuinfoStyle.ARM_K30, hardware = "herring", bogo = "994.65", hwRev = "0022",
@@ -625,6 +686,41 @@ object SocPresetTable {
             listOf(c(4, 0x41, 2, 0xd05, 0, 2200, 400), c(3, 0x41, 1, 0xd41, 1, 2810, 500), c(1, 0x41, 1, 0xd44, 0, 2900, 500)),
             "Mali-G78 MP14", ARM_GPU, "5 nm", CpuinfoStyle.A64_K49, bogo = "52.00",
             props = mapOf("ro.hardware" to "s5e9840", "ro.boot.hardware" to "s5e9840", "ro.opengles.version" to "196610")),
+        // ---- Samsung Exynos rows added 2026-11-29 (thirteenth pass)
+        // Exynos 2600 (Galaxy S26 / S26+): 6 x C1-Pro 2.75 + 3 x C1-Pro 3.25 + 1 x C1-Ultra 3.8 GHz, 2 nm GAA, Xclipse 960, model number S5E9965: Samsung's own figures (via Android Authority, Notebookcheck, heise, TechPowerUp, 91mobiles). Cores
+        // numbered small to big as on the 2400 row. MIDR parts 0xd8b / 0xd8c (pytorch/cpuinfo); variant / revision from the real Pixel 11 dump (DERIVED: same Arm cores, UNVERIFIED for Samsung's build). UNVERIFIED: Features (the Pixel 11's set), platform
+        // name s5e9965 (pattern of the 2200 / 2400 rows), the ANGLE / Vulkan string (pattern of the 2400 row), BogoMIPS, minimum clocks.
+        ex("exynos2600", "Samsung Exynos 2600", "s5e9965", "s5e9965", 8, V9_PIXEL11,
+           listOf(c(6, 0x41, 1, 0xd8b, 1, 2750, 400), c(3, 0x41, 1, 0xd8b, 1, 3250, 400), c(1, 0x41, 1, 0xd8c, 0, 3800, 400)),
+           "ANGLE (Samsung Xclipse 960) on Vulkan 1.3.279", SAMSUNG_GPU, "2 nm", CpuinfoStyle.A64_K49, bogo = "52.00",
+           props = mapOf("ro.hardware" to "s5e9965", "ro.boot.hardware" to "s5e9965", "ro.opengles.version" to "196610")),
+        // Exynos 2500 (Galaxy Z Flip7): 2 x A520 1.8 + 5 x A725 2.36 + 2 x A725 2.74 + 1 x X925 3.3 GHz, 3 nm GAA, Xclipse 950 (Samsung; Notebookcheck lists 10 cores, 1.8 - 3.3 GHz). DERIVED: parts 0xd80 / 0xd87 / 0xd85 with the revisions the Tensor G5
+        // and XRING O1 rows carry (variant 0 revision 1). UNVERIFIED: model number S5E9955 and the platform name, Features (the 2400 row's set), the ANGLE string, minimum clocks.
+        ex("exynos2500", "Samsung Exynos 2500", "s5e9955", "s5e9955", 8, V9_PIXEL10,
+           listOf(c(2, 0x41, 0, 0xd80, 1, 1800, 400), c(5, 0x41, 0, 0xd87, 1, 2360, 400), c(2, 0x41, 0, 0xd87, 1, 2740, 400), c(1, 0x41, 0, 0xd85, 1, 3300, 400)),
+           "ANGLE (Samsung Xclipse 950) on Vulkan 1.3.279", SAMSUNG_GPU, "3 nm", CpuinfoStyle.A64_K49, bogo = "52.00",
+           props = mapOf("ro.hardware" to "s5e9955", "ro.boot.hardware" to "s5e9955", "ro.opengles.version" to "196610")),
+        // Exynos 1480 (Galaxy A55 5G): 4 x A78 2.75 + 4 x A55 2.05 GHz, Xclipse 530, 4 nm (Samsung). DERIVED from the Exynos 1280 dump / 1380 row (same A55 variant 2 revision 0, A78 variant 1 revision 1, kernel 5.10 layout).
+        // UNVERIFIED: model number S5E8845 / platform name, ANGLE string, minimum clocks.
+        ex("exynos1480", "Samsung Exynos 1480", "s5e8845", "s5e8845", 8, A64_V82,
+           listOf(c(4, 0x41, 2, 0xd05, 0, 2050, 400), c(4, 0x41, 1, 0xd41, 1, 2750, 500)),
+           "ANGLE (Samsung Xclipse 530) on Vulkan 1.3.279", SAMSUNG_GPU, "4 nm", CpuinfoStyle.A64_K49, bogo = "52.00",
+           props = mapOf("ro.hardware" to "s5e8845", "ro.boot.hardware" to "s5e8845", "ro.opengles.version" to "196610")),
+        // Exynos 9610 (Galaxy A50, Android 9, kernel 4.4) and 7904 (Galaxy A30 / M30): DERIVED from the Exynos 7885 dump (A8 2018: the K44 layout, Features without cpuid, BogoMIPS 52.00, A53 r0p4 + A73 r0p2) and the 9611 row (same clocks as the
+        // A51's table: 1742 / 2314 MHz). Samsung: 9610 = 4 x A73 2.3 + 4 x A53 1.7 GHz, Mali-G72 MP3, 10 nm; 7904 = 2 x A73 1.8 + 6 x A53 1.6 GHz, Mali-G71 MP2, 14 nm. UNVERIFIED: every property and soc0 string (patterns of the 7885 / 9611 rows),
+        // the 7904's 1794 MHz table value and minimum clocks, ro.board.platform of the 7904 ("exynos5" as on the 7885).
+        ex("exynos9610", "Samsung Exynos 9610", "exynos9610", "exynos9610", 8, A64_BASE,
+           listOf(c(4, 0x41, 0, 0xd03, 4, 1742, 403), c(4, 0x41, 0, 0xd09, 2, 2314, 403)),
+           "Mali-G72 MP3", ARM_GPU, "10 nm", CpuinfoStyle.A64_K44, bogo = "52.00",
+           props = mapOf("ro.hardware" to "exynos9610", "ro.boot.hardware" to "exynos9610", "ro.product.board" to "universal9610", "ro.chipname" to "exynos9610",
+               "ro.arch" to "exynos9610", "ro.opengles.version" to "196610"),
+           family = "Samsung Exynos", socId = "EXYNOS9610"),
+        ex("exynos7904", "Samsung Exynos 7904 (Exynos 7 Octa)", "exynos7904", "exynos5", 8, A64_BASE,
+           listOf(c(6, 0x41, 0, 0xd03, 4, 1586, 449), c(2, 0x41, 0, 0xd09, 2, 1794, 936)),
+           "Mali-G71 MP2", ARM_GPU, "14 nm", CpuinfoStyle.A64_K44, bogo = "52.00",
+           props = mapOf("ro.hardware" to "samsungexynos7904", "ro.boot.hardware" to "samsungexynos7904", "ro.product.board" to "universal7904", "ro.chipname" to "exynos7904",
+               "ro.arch" to "exynos7904", "ro.opengles.version" to "196610"),
+           family = "Samsung Exynos", socId = "EXYNOS7904"),
     )
 
     // ---- Spreadtrum / Unisoc and NVIDIA Tegra (added 2026-11-22) ------------------------------------------------------------
@@ -677,6 +773,18 @@ object SocPresetTable {
         sp("ums9620_t7520", "Unisoc Tiger T7520", "T7520", "ums9620", 8, A64_V82,
             listOf(c(4, 0x41, 0, 0xd05, 0, 2000, 500), c(3, 0x41, 0, 0xd0b, 0, 2200, 500), c(1, 0x41, 0, 0xd0b, 0, 2200, 500)), "Mali-G57 MC4", ARM_GPU, "6 nm", hw = "Unisoc ums9620", bogo = "52.00", gles = 196610,
             board = "ums9620_2h10", kernel = ArmKernel(dtModel = "Spreadtrum UMS9620 2H10 Board", dtCompatible = listOf("sprd,ums9620-2h10"))),
+        // ---- Unisoc rows added 2026-11-29 (thirteenth pass)
+        // SC9832E = Alldocube iPlay 7T "T701" (VERIFIED, real capture newandroidbook.com/ddb/Alldocube, Android 9, kernel 4.4.147): GENERIC layout without a "Processor" header, 4 x A53 r0p4 (variant 0 part 0xd03 revision 4), BogoMIPS 52.00,
+        // Features exactly "fp asimd evtstrm aes pmull sha1 sha2 crc32", "Hardware : Unisoc SC9832e" last; ro.board.platform sp9832e, ro.hardware / ro.boot.hardware sp9832e_1h10, GLES 3.2 (196610), a Mali kernel module (Mali-T820 as the SC7731E row).
+        // Clock: Unisoc's 1.4 GHz maximum; the 768 MHz minimum is the other Unisoc rows'. UNVERIFIED: the minimum, ro.soc.model.
+        sp("sc9832e", "Unisoc SC9832E", "SC9832E", "sp9832e", 8, A64_BASE, listOf(c(4, 0x41, 0, 0xd03, 4, 1400, 768)), "Mali-T820", ARM_GPU, "28 nm",
+           hw = "Unisoc SC9832e", bogo = "52.00", gles = 196610, board = "sp9832e_1h10"),
+        // UMS312 = Tiger T310 (PARTLY VERIFIED: a real /proc/cpuinfo, pytorch/cpuinfo astro-55r, Android 10, printing the 32-bit view of a 3 + 1 chip): cpu0-2 = A55 variant 1 revision 0 (part 0xd05), cpu3 = A75 variant 3 revision 1 (part 0xd0a),
+        // "Hardware : Unisoc UMS312". Clocks (A55 1.8, A75 2.0 GHz) and the PowerVR GE8300 / 12 nm are Unisoc's published figures. NOT shown right: that capture's "model name : ARMv8 Processor" without a revision, its Revision / Serial lines and its
+        // per-cpu BogoMIPS (41.60 / 62.71, a 32-bit kernel's delay-loop values): the engine prints its generic 32-bit view. UNVERIFIED: BogoMIPS 52.00 (the SC9832E dump's, same Unisoc timer), platform name ums312 and board ums312_1h10 (pattern of the
+        // ums9230 / ums9620 rows), minimum clocks, Features (V82 words of the other Unisoc A55 rows).
+        sp("ums312_t310", "Unisoc Tiger T310", "T310", "ums312", 8, A64_V82, listOf(c(3, 0x41, 1, 0xd05, 0, 1800, 614), c(1, 0x41, 3, 0xd0a, 1, 2000, 768)),
+           "PowerVR Rogue GE8300", IMG, "12 nm", hw = "Unisoc UMS312", bogo = "52.00", gles = 196610, board = "ums312_1h10"),
         // ---- Marvell (added 2026-11-27)
         // PXA986 = Galaxy Tab 3 7.0 SM-T210L (VERIFIED, real dump pytorch/cpuinfo galaxy-tab-3-7.0, kernel 3.4, Android 4.1.2): ARM_K30 layout, 2 x Cortex-A9 variant 3 part 0xc09 rev 0, Features
         // "swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls ", BogoMIPS 313.53 (the 312 MHz boot clock), Hardware "PXA988", Revision 0007, 312-1205 MHz (pxa988-cpufreq, pxa988_idle, latency 10000,
@@ -719,6 +827,15 @@ object SocPresetTable {
             "PowerVR D-Series DXT-48-1536", IMG, "3 nm", CpuinfoStyle.A64_K49, bogo = "76.80",
             props = mapOf("ro.boot.hardware.platform" to "laguna", "ro.opengles.version" to "196610"),
             kernel = ArmKernel(cpuidleDriver = "psci_idle", packageId = 0, dtModel = "FRANKEL MP based on LGA", dtCompatible = listOf("google,lga-frankel", "google,lga"))),
+        // Google Tensor G6 (Pixel 11 "cubs", Android 17, kernel 6.12.69): VERIFIED by a real capture (newandroidbook.com/ddb/Pixel11, 2026-09): 7 cpus = 6 x C1-Pro (impl 0x41 variant 1 part 0xd8b revision 1) + 1 x C1-Ultra (variant 1 part 0xd8c
+        // revision 0), BogoMIPS 1999.99 on every cpu (a 1 GHz timer), the Features line above (V9_PIXEL11, no mte), ro.board.platform malibu, ro.boot.hardware.platform malibu, ro.hardware.egl / vulkan powervr, GLES 3.2, ro.soc.manufacturer Google,
+        // ro.soc.model "Tensor G6". The cluster split and clocks are Google's (Android Authority, Notebookcheck, Beebom, 91mobiles, GSMArena agree): 2 x C1-Pro 2.65 (cpu0-1) + 4 x C1-Pro 3.38 (cpu2-5) + 1 x C1-Ultra 4.11 GHz, TSMC 2 nm, PowerVR
+        // CXTP-48-1536 at 1.286 GHz. UNVERIFIED: GL_RENDERER (the G5 row's "D-Series" pattern; Geekbench says "C-Series CXTP-48-1536 MC1"), minimum clocks, the kernel block (psci_idle, package id 0 as every Pixel dump).
+        ot("tensor_g6", "Google Tensor G6 (Malibu)", "Google", "Tensor G6", "malibu", "", 8, V9_PIXEL11,
+            listOf(c(2, 0x41, 1, 0xd8b, 1, 2650, 400), c(4, 0x41, 1, 0xd8b, 1, 3380, 500), c(1, 0x41, 1, 0xd8c, 0, 4110, 500)),
+            "PowerVR C-Series CXTP-48-1536", IMG, "2 nm", CpuinfoStyle.A64_K49, bogo = "1999.99",
+            props = mapOf("ro.boot.hardware.platform" to "malibu", "ro.hardware.egl" to "powervr", "ro.hardware.vulkan" to "powervr", "ro.opengles.version" to "196610"),
+            kernel = ArmKernel(cpuidleDriver = "psci_idle", packageId = 0)),
 
         // ---- HiSilicon Kirin, older chips (added 2026-11-25)
         // Kirin 910T: Ascend P7 dump (VERIFIED). Kirin 910 proper is 1.6 GHz; the dump is the 1.8 GHz "T".
@@ -726,6 +843,16 @@ object SocPresetTable {
             listOf(c(4, 0x41, 4, 0xc09, 1, 1795, 208)), "Mali-450 MP4", ARM_GPU, "28 nm", CpuinfoStyle.ARM_K30, bogo = "3577.00", hwRev = "0000", serial = "0000000000000000",
             props = mapOf("ro.opengles.version" to "131072"), legacy = true,
             kernel = ArmKernel(cpuidleDriver = "cpuidle", cpufreqDriver = "k3v2cpufreq", governors = "pwrctrl_hotplug", transitionLatencyNs = 1000, packageId = -1)),
+        // Kirin 920: Honor 6 (H60-L02) dump (VERIFIED, pytorch/cpuinfo huawei-honor-6, Android 4.4.2): the new ARM_K30H layout (one shared block; "CPU variant : 0x0 & 0x3", "CPU part : 0xc07 & 0xc0f", "CPU revision : 5 & 3"; BogoMIPS 12.80 on the
+        // A7 cpus 0-3, 38.40 on the A15 cpus 4-7), 4 x A7 r0p5 403.2 - 1305.6 MHz + 4 x A15 r3p3 806.4 - 1708.8 MHz, Features as KRAIT's, Hardware "Kirin920", Revision 0000, Serial zeros, ro.board.platform hi3630, GLES 3.0, ro.hardware.alter
+        // Kirin920, cpuidle little_idle, cpufreq arm-big-little (governors "interactive conservative ondemand userspace powersave performance", latency 0), physical_package_id 1 for the A7 cluster and 0 for the A15 cluster (ArmKernel.packageIds),
+        // core_siblings 0f / f0. Clocks are rounded to whole MHz (1305.6 -> 1306). UNVERIFIED: Mali-T628 MP4 and the 28 nm node (Huawei's published figures).
+        ot("kirin920", "HiSilicon Kirin 920", "HiSilicon", "Kirin920", "hi3630", "Kirin920", 7, "swp half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt",
+            listOf(SocCluster(4, 0x41, 0, 0xc07, 5, 1306, 403, "12.80"), SocCluster(4, 0x41, 3, 0xc0f, 3, 1709, 806, "38.40")), "Mali-T628 MP4", ARM_GPU, "28 nm",
+            CpuinfoStyle.ARM_K30H, bogo = "38.40", hwRev = "0000", serial = "0000000000000000",
+            props = mapOf("ro.hardware.alter" to "Kirin920", "ro.opengles.version" to "196608"), legacy = true,
+            kernel = ArmKernel(cpuidleDriver = "little_idle", cpufreqDriver = "arm-big-little", governors = "interactive conservative ondemand userspace powersave performance",
+                transitionLatencyNs = 0, packageIdPerCluster = true, packageIds = listOf(1, 0))),
         // Kirin 620: P8 Lite dump (VERIFIED): the HiSilicon 3.10 layout, A53 r0p3.
         ot("kirin620", "HiSilicon Kirin 620", "HiSilicon", "Kirin620", "hi6210sft", "hi6210sft", 8, "fp asimd evtstrm aes pmull sha1 sha2 crc32",
             listOf(c(4, 0x41, 0, 0xd03, 3, 1200, 208), c(4, 0x41, 0, 0xd03, 3, 1200, 208)), "Mali-450 MP4", ARM_GPU, "28 nm", CpuinfoStyle.A64_K310H, bogo = "",
@@ -771,6 +898,16 @@ object SocPresetTable {
             listOf(c(4, 0x41, 1, 0xd05, 0, 1950, 500), c(2, 0x48, 1, 0xd40, 0, 2360, 800), c(2, 0x48, 1, 0xd40, 0, 2860, 1000)), "Mali-G76 MP16", ARM_GPU, "7 nm", CpuinfoStyle.A64_K49, bogo = "3.84",
             props = mapOf("ro.hardware" to "kirin990", "ro.boot.hardware" to "kirin990", "ro.opengles.version" to "196610"),
             kernel = ArmKernel(cpuidleDriver = "hisi_middle_cluster_idle", cpufreqDriver = "cpufreq-dt", governors = "interactive conservative ondemand userspace powersave performance schedutil", transitionLatencyNs = 2000000, packageIdPerCluster = true)),
+        // Kirin 985 (Nova 7 5G / Honor 30 Pro era) and Kirin 820 (Honor 30S): DERIVED from the same Kirin 980 dump as the 810 / 990 rows (HiSilicon A76 = impl 0x48 part 0xd40 variant 1 revision 0, A55 variant 1 revision 0, K49 layout). Huawei: 985 = 4 x A55 1.84 +
+        // 3 x A76 2.40 + 1 x A76 2.58 GHz, Mali-G77 MP8; 820 = 4 x A55 1.84 + 3 x A76 2.22 + 1 x A76 2.36 GHz, Mali-G57 MP6; both 7 nm. UNVERIFIED: the platform names "kirin985" / "kirin820" (pattern of the other rows), minimum clocks, Features.
+        ot("kirin985", "HiSilicon Kirin 985", "HiSilicon", "Kirin985", "kirin985", "", 8, A64_V82,
+            listOf(c(4, 0x41, 1, 0xd05, 0, 1840, 500), c(3, 0x48, 1, 0xd40, 0, 2400, 800), c(1, 0x48, 1, 0xd40, 0, 2580, 1000)), "Mali-G77 MP8", ARM_GPU, "7 nm", CpuinfoStyle.A64_K49, bogo = "3.84",
+            props = mapOf("ro.hardware" to "kirin985", "ro.boot.hardware" to "kirin985", "ro.opengles.version" to "196610"),
+            kernel = ArmKernel(cpuidleDriver = "hisi_middle_cluster_idle", cpufreqDriver = "cpufreq-dt", governors = "interactive conservative ondemand userspace powersave performance schedutil", transitionLatencyNs = 2000000, packageIdPerCluster = true)),
+        ot("kirin820", "HiSilicon Kirin 820", "HiSilicon", "Kirin820", "kirin820", "", 8, A64_V82,
+            listOf(c(4, 0x41, 1, 0xd05, 0, 1840, 500), c(3, 0x48, 1, 0xd40, 0, 2220, 800), c(1, 0x48, 1, 0xd40, 0, 2360, 1000)), "Mali-G57 MP6", ARM_GPU, "7 nm", CpuinfoStyle.A64_K49, bogo = "3.84",
+            props = mapOf("ro.hardware" to "kirin820", "ro.boot.hardware" to "kirin820", "ro.opengles.version" to "196610"),
+            kernel = ArmKernel(cpuidleDriver = "hisi_middle_cluster_idle", cpufreqDriver = "cpufreq-dt", governors = "interactive conservative ondemand userspace powersave performance schedutil", transitionLatencyNs = 2000000, packageIdPerCluster = true)),
         ot("kirin9000", "HiSilicon Kirin 9000", "HiSilicon", "Kirin9000", "kirin9000", "", 8, A64_V82,
             listOf(c(4, 0x41, 1, 0xd05, 0, 2050, 500), c(3, 0x48, 1, 0xd41, 0, 2540, 800), c(1, 0x48, 1, 0xd41, 0, 3130, 1000)), "Mali-G78 MP24", ARM_GPU, "5 nm", CpuinfoStyle.A64_K49, bogo = "3.84",
             props = mapOf("ro.hardware" to "kirin9000", "ro.boot.hardware" to "kirin9000", "ro.opengles.version" to "196610"),
@@ -799,6 +936,12 @@ object SocPresetTable {
         ot("omap4430", "Texas Instruments OMAP4430", "Texas Instruments", "OMAP4430", "omap4", "OMAP4 Panda board", 7, "swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls",
             listOf(c(2, 0x41, 1, 0xc09, 2, 1000, 300)), "PowerVR SGX 540", IMG, "45 nm", CpuinfoStyle.ARM_K30, bogo = "599.22", hwRev = "0020", serial = "0000000000000000",
             props = mapOf("ro.opengles.version" to "131072"), legacy = true),
+        // OMAP4460: Galaxy Nexus "Tuna" dump (VERIFIED, pytorch/cpuinfo galaxy-nexus, kernel 3.0): 2 x A9 variant 2 revision 10 (part 0xc09), BogoMIPS 597.12, Features "swp half thumb fastmult vfp edsp thumbee neon vfpv3 " (NO tls, unlike the 4430),
+        // Hardware "Tuna", Revision 0009. Its first line reads "Processor  :" with two spaces instead of the tab every other line (and every other dump) has: treated as a capture artefact. Serial there is the device's own, replaced by zeros.
+        // UNVERIFIED: 1200 MHz maximum / 350 MHz minimum (TI's OPPs, no cpufreq in the capture), PowerVR SGX 540 and the 45 nm node (TI).
+        ot("omap4460", "Texas Instruments OMAP4460", "Texas Instruments", "OMAP4460", "omap4", "Tuna", 7, "swp half thumb fastmult vfp edsp thumbee neon vfpv3",
+            listOf(c(2, 0x41, 2, 0xc09, 10, 1200, 350)), "PowerVR SGX 540", IMG, "45 nm", CpuinfoStyle.ARM_K30, bogo = "597.12", hwRev = "0009", serial = "0000000000000000",
+            props = mapOf("ro.opengles.version" to "131072"), legacy = true),
         // OMAP3630: UNVERIFIED (no dump); A8 r1p3 per TI
         ot("omap3630", "Texas Instruments OMAP3630", "Texas Instruments", "OMAP3630", "omap3", "OMAP3 Beagle Board", 7, "swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls",
             listOf(c(1, 0x41, 1, 0xc08, 3, 1000, 300)), "PowerVR SGX 530", IMG, "45 nm", CpuinfoStyle.ARM_K30, bogo = "994.65", hwRev = "0020", serial = "0000000000000000",
@@ -807,24 +950,26 @@ object SocPresetTable {
 
     // ---- per-chip data that is not a row column ---------------------------------------------------------------------
     /** soc0/foundry_id (1 TSMC, 3 Samsung) from the "Fab" column of the Wikipedia list; absent = several or other foundries */
-    private val FAB = mapOf("msm8225q" to 1, "msm8210" to 1, "msm8909" to 1, "msm8226" to 1, "msm8974" to 1, "msm8916" to 1, "msm8917" to 1, "msm8940" to 1, "sdm439" to 1, "sdm450" to 3, "msm8952" to 1, "msm8953" to 3, "sdm636" to 3, "sm6115" to 3, "sm4250" to 3, "sm6225" to 1, "sm6375" to 1, "sm4350_480" to 3, "sm4350" to 3, "sm4635" to 3, "sm6475" to 3, "sm7125" to 3, "sm7150" to 3, "sm7325" to 1, "sm7325p" to 1, "sm7475" to 1, "sm7635_gen3" to 1, "sm7635" to 1, "msm8992" to 1, "msm8994" to 1, "msm8996" to 3, "msm8996l" to 3, "msm8998" to 3, "sdm845" to 3, "sm8150" to 1, "sm8250" to 1, "sm8350" to 3, "sm8350ac" to 3, "sm8450" to 3, "sm8450_2" to 3, "sm8450_3" to 3, "sm8475" to 1, "sm8475_2" to 1, "sm8550" to 1, "sm8550p" to 1, "sm8650" to 1, "sm8650p" to 1, "sm8735" to 1, "sm8750" to 1, "msm8625q" to 1, "msm8610" to 1, "msm8212" to 1, "msm8612" to 1, "msm8208" to 1, "msm8905" to 1, "apq8026" to 1, "msm8926" to 1, "msm8626" to 1, "apq8028" to 1, "msm8228" to 1, "msm8628" to 1, "msm8928" to 1, "msm8930aa" to 1, "msm8930ab" to 1, "apq8064" to 1, "apq8064t" to 1, "sm8250ac" to 1, "apq8064ab" to 1, "apq8084" to 1, "qm215" to 1, "apq8016" to 1, "msm8936" to 1, "msm8939" to 1, "msm8929" to 1, "msm8920" to 1, "msm8937" to 1, "sdm429" to 1, "msm8956" to 1, "msm8976" to 1, "sdm630" to 3, "sdm632" to 3, "sdm660" to 3, "sm6125" to 3, "sdm670" to 3, "sdm710" to 3, "sdm712" to 3, "sm6150" to 3, "sdm850" to 3, "sm7250" to 3, "sm6350" to 3, "sm7225" to 3, "sm4375" to 1, "sm7450" to 3, "sm4450" to 3, "sm6450" to 3, "sm7550" to 1, "sm7675" to 1, "sm8635" to 1, "sm6650" to 1, "sm7750" to 1, "sm8850" to 1, "sm8950" to 1, "sm8975" to 1)
+    private val FAB = mapOf("msm8996pro" to 3, "msm8976_653" to 1, "sm7150ab" to 3, "sm8150ac" to 1, "sm8250ab" to 1, "msm8225q" to 1, "msm8210" to 1, "msm8909" to 1, "msm8226" to 1, "msm8974" to 1, "msm8916" to 1, "msm8917" to 1, "msm8940" to 1, "sdm439" to 1, "sdm450" to 3, "msm8952" to 1, "msm8953" to 3, "sdm636" to 3, "sm6115" to 3, "sm4250" to 3, "sm6225" to 1, "sm6375" to 1, "sm4350_480" to 3, "sm4350" to 3, "sm4635" to 3, "sm6475" to 3, "sm7125" to 3, "sm7150" to 3, "sm7325" to 1, "sm7325p" to 1, "sm7475" to 1, "sm7635_gen3" to 1, "sm7635" to 1, "msm8992" to 1, "msm8994" to 1, "msm8996" to 3, "msm8996l" to 3, "msm8998" to 3, "sdm845" to 3, "sm8150" to 1, "sm8250" to 1, "sm8350" to 3, "sm8350ac" to 3, "sm8450" to 3, "sm8450_2" to 3, "sm8450_3" to 3, "sm8475" to 1, "sm8475_2" to 1, "sm8550" to 1, "sm8550p" to 1, "sm8650" to 1, "sm8650p" to 1, "sm8735" to 1, "sm8750" to 1, "msm8625q" to 1, "msm8610" to 1, "msm8212" to 1, "msm8612" to 1, "msm8208" to 1, "msm8905" to 1, "apq8026" to 1, "msm8926" to 1, "msm8626" to 1, "apq8028" to 1, "msm8228" to 1, "msm8628" to 1, "msm8928" to 1, "msm8930aa" to 1, "msm8930ab" to 1, "apq8064" to 1, "apq8064t" to 1, "sm8250ac" to 1, "apq8064ab" to 1, "apq8084" to 1, "qm215" to 1, "apq8016" to 1, "msm8936" to 1, "msm8939" to 1, "msm8929" to 1, "msm8920" to 1, "msm8937" to 1, "sdm429" to 1, "msm8956" to 1, "msm8976" to 1, "sdm630" to 3, "sdm632" to 3, "sdm660" to 3, "sm6125" to 3, "sdm670" to 3, "sdm710" to 3, "sdm712" to 3, "sm6150" to 3, "sdm850" to 3, "sm7250" to 3, "sm6350" to 3, "sm7225" to 3, "sm4375" to 1, "sm7450" to 3, "sm4450" to 3, "sm6450" to 3, "sm7550" to 1, "sm7675" to 1, "sm8635" to 1, "sm6650" to 1, "sm7750" to 1, "sm8850" to 1, "sm8950" to 1, "sm8975" to 1)
     /** top GPU clock in MHz from the same list, for /sys/class/kgsl */
-    private val GPU_MHZ = mapOf("qsd8250" to 226, "msm8255" to 266, "msm8260" to 266, "msm8225" to 320, "msm8225q" to 400, "msm8960" to 400, "msm8210" to 400, "msm8909" to 400, "msm8226" to 400, "msm8974" to 450, "msm8916" to 400, "msm8917" to 598, "msm8940" to 450, "sdm439" to 650, "sdm450" to 600, "msm8952" to 550, "msm8953" to 650, "sdm636" to 430, "sm6115" to 950, "sm4250" to 600, "sm6225" to 1114, "sm6375" to 840, "sm4350_480" to 650, "sm4350" to 650, "sm6475" to 940, "sm7125" to 750, "sm7150" to 800, "sm7325" to 550, "sm7325p" to 608, "sm7475" to 580, "sm7635_gen3" to 1050, "sm7635" to 1150, "msm8992" to 600, "msm8994" to 600, "msm8996" to 624, "msm8996l" to 510, "msm8998" to 670, "sdm845" to 710, "sm8150" to 585, "sm8250" to 587, "sm8350" to 840, "sm8450" to 818, "sm8450_2" to 818, "sm8450_3" to 818, "sm8475" to 900, "sm8475_2" to 900, "sm8550" to 680, "sm8550p" to 719, "sm8650" to 903, "sm8650p" to 1000, "sm8735" to 1150, "sm8750" to 1100, "msm8660" to 266, "msm8625" to 320, "msm8625q" to 400, "msm8610" to 400, "msm8212" to 400, "msm8612" to 400, "msm8208" to 400, "msm8905" to 400, "apq8026" to 400, "msm8926" to 400, "msm8626" to 400, "apq8028" to 450, "msm8228" to 450, "msm8628" to 450, "msm8928" to 450, "msm8930" to 400, "msm8930aa" to 400, "msm8930ab" to 450, "apq8064" to 400, "apq8064t" to 400, "sm8250ac" to 587, "sm8350ac" to 840, "apq8064ab" to 450, "apq8084" to 600, "qm215" to 485, "apq8016" to 400, "msm8936" to 550, "msm8939" to 550, "msm8929" to 465, "msm8920" to 598, "msm8937" to 450, "sdm429" to 320, "msm8956" to 600, "msm8976" to 600, "sdm630" to 650, "sdm632" to 725, "sdm660" to 647, "sm6125" to 950, "sdm670" to 430, "sdm710" to 504, "sdm712" to 610, "sm6150" to 845, "sdm850" to 710, "sm7250" to 625, "sm6350" to 565, "sm7225" to 800, "sm4375" to 700, "sm7450" to 443, "sm4450" to 955, "sm6450" to 676, "sm7550" to 975, "sm7675" to 950, "sm8635" to 1100, "sm6650" to 895, "sm7750" to 1150, "sm8850" to 1200, "sm8950" to 1250, "sm8975" to 1450, "msm7227" to 226, "msm7627" to 226, "qsd8650" to 226, "msm7230" to 266, "msm7630" to 266, "apq8055" to 266, "msm8655" to 266, "msm8255t" to 266, "msm8655t" to 266, "apq8060" to 266, "msm7225a" to 245, "msm7625a" to 245, "msm7227a" to 245, "msm7627a" to 245, "msm7225ab" to 245, "msm8227" to 320, "msm8627" to 320)
+    private val GPU_MHZ = mapOf("msm8996pro" to 653, "msm8976_653" to 600, "sm7150ab" to 750, "sm8150ac" to 700, "sm8250ab" to 670, "qsd8250" to 226, "msm8255" to 266, "msm8260" to 266, "msm8225" to 320, "msm8225q" to 400, "msm8960" to 400, "msm8210" to 400, "msm8909" to 400, "msm8226" to 400, "msm8974" to 450, "msm8916" to 400, "msm8917" to 598, "msm8940" to 450, "sdm439" to 650, "sdm450" to 600, "msm8952" to 550, "msm8953" to 650, "sdm636" to 430, "sm6115" to 950, "sm4250" to 600, "sm6225" to 1114, "sm6375" to 840, "sm4350_480" to 650, "sm4350" to 650, "sm6475" to 940, "sm7125" to 750, "sm7150" to 800, "sm7325" to 550, "sm7325p" to 608, "sm7475" to 580, "sm7635_gen3" to 1050, "sm7635" to 1150, "msm8992" to 600, "msm8994" to 600, "msm8996" to 624, "msm8996l" to 510, "msm8998" to 670, "sdm845" to 710, "sm8150" to 585, "sm8250" to 587, "sm8350" to 840, "sm8450" to 818, "sm8450_2" to 818, "sm8450_3" to 818, "sm8475" to 900, "sm8475_2" to 900, "sm8550" to 680, "sm8550p" to 719, "sm8650" to 903, "sm8650p" to 1000, "sm8735" to 1150, "sm8750" to 1100, "msm8660" to 266, "msm8625" to 320, "msm8625q" to 400, "msm8610" to 400, "msm8212" to 400, "msm8612" to 400, "msm8208" to 400, "msm8905" to 400, "apq8026" to 400, "msm8926" to 400, "msm8626" to 400, "apq8028" to 450, "msm8228" to 450, "msm8628" to 450, "msm8928" to 450, "msm8930" to 400, "msm8930aa" to 400, "msm8930ab" to 450, "apq8064" to 400, "apq8064t" to 400, "sm8250ac" to 587, "sm8350ac" to 840, "apq8064ab" to 450, "apq8084" to 600, "qm215" to 485, "apq8016" to 400, "msm8936" to 550, "msm8939" to 550, "msm8929" to 465, "msm8920" to 598, "msm8937" to 450, "sdm429" to 320, "msm8956" to 600, "msm8976" to 600, "sdm630" to 650, "sdm632" to 725, "sdm660" to 647, "sm6125" to 950, "sdm670" to 430, "sdm710" to 504, "sdm712" to 610, "sm6150" to 845, "sdm850" to 710, "sm7250" to 625, "sm6350" to 565, "sm7225" to 800, "sm4375" to 700, "sm7450" to 443, "sm4450" to 955, "sm6450" to 676, "sm7550" to 975, "sm7675" to 950, "sm8635" to 1100, "sm6650" to 895, "sm7750" to 1150, "sm8850" to 1200, "sm8950" to 1250, "sm8975" to 1450, "msm7227" to 226, "msm7627" to 226, "qsd8650" to 226, "msm7230" to 266, "msm7630" to 266, "apq8055" to 266, "msm8655" to 266, "msm8255t" to 266, "msm8655t" to 266, "apq8060" to 266, "msm7225a" to 245, "msm7625a" to 245, "msm7227a" to 245, "msm7627a" to 245, "msm7225ab" to 245, "msm8227" to 320, "msm8627" to 320)
     /** platforms whose reference kernel is 4.9 or older: they print the "Processor" line and soc0/chip_name */
     private val LEGACY = setOf("msm7x27a", "msm8660", "msm8960", "msm8974", "msm8226", "msm8610", "apq8084", "msm8909", "msm8916", "msm8937", "msm8953",
         "msm8952", "msm8976", "msm8992", "msm8994", "msm8996", "msm8998", "sdm660", "sdm845", "sdm710", "qm215", "msm7x30", "qsd8k", "msm7x27")
     /** MediaTek chips whose reference kernel is 4.9 or older (3.18 / 4.4 / 4.9); Helio P65 / G85 and everything newer launched on 4.14+ */
     private val MTK_LEGACY = setOf("mt6580", "mt6582", "mt6592", "mt6735", "mt6755", "mt6797", "mt6757", "mt6763", "mt6758", "mt6799",
         "mt6739", "mt6761", "mt6762", "mt6765", "mt6771", "mt6771_p70", "mt6757_p25", "mt6765_g35", "mt6797_x25", "mt6762_g25",
-        "mt6595", "mt6752", "mt6750", "mt8167b", "mt6753", "mt6732")
+        "mt6595", "mt6752", "mt6750", "mt8167b", "mt6753", "mt6732", "mt6735p", "mt6795")
     /** Samsung chips whose reference kernel is 4.9 or older (2.6.35 / 3.0 / 3.4 / 3.10 / 3.18 / 4.9) */
-    private val EXY_LEGACY = setOf("exynos3110", "exynos3470", "exynos4212", "exynos4412", "exynos5260", "exynos5420", "exynos7420", "exynos7570", "exynos7870", "exynos8890", "exynos9810", "exynos5250", "exynos7580", "exynos7885", "exynos8895", "exynos7578", "exynos7880")
+    private val EXY_LEGACY = setOf("exynos3110", "exynos3470", "exynos4212", "exynos4412", "exynos5260", "exynos5420", "exynos7420", "exynos7570", "exynos7870", "exynos8890", "exynos9810", "exynos5250", "exynos7580", "exynos7885", "exynos8895", "exynos7578", "exynos7880", "exynos9610", "exynos7904")
     /** platforms whose Qualcomm reference board is a QRD rather than an MTP */
+    /** Added 2026-11-29. Rows whose platform name is a QRD one but whose real soc0 says hw_platform MTP (Snapdragon 653 on msm8952: Galaxy C9 Pro dump) */
+    private val MTP_BOARD = setOf("msm8976_653")
     private val QRD = setOf("msm7x27a", "msm8610", "msm8226", "msm8909", "msm8916", "msm8937", "msm8953", "msm8952", "qm215", "bengal", "holi", "pitti")
 
     private fun finish(s: SocSpec): SocSpec = when (s.manufacturer) {
         QTI -> s.copy(
-            legacyKernel = s.platform in LEGACY, hwPlatform = if (s.platform in QRD) "QRD" else "MTP",
+            legacyKernel = s.platform in LEGACY, hwPlatform = if (s.platform in QRD && s.id !in MTP_BOARD) "QRD" else "MTP",
             foundryId = FAB[s.id] ?: -1, gpuMaxMhz = GPU_MHZ[s.id] ?: 0,
         )
         "MediaTek" -> s.copy(legacyKernel = s.id in MTK_LEGACY)
@@ -908,6 +1053,8 @@ object SocPresetTable {
     private const val EXY_A64_K414 = "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm dcpop asimddp"
     /** Real printouts of ARMv9 phones (pytorch/cpuinfo Pixel 8, kernel 5.15; newandroidbook.com Pixel 10, kernel 6.x with ecv / afp / wfxt) */
     private const val V9_PIXEL8 = "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bti"
+    /** Added 2026-11-29. The Features line of a real Pixel 11 (Tensor G6, kernel 6.12.69): the Pixel 10's set plus ssbs and the SME / SME2 words, rprfm, hbc, lrcpc3 (no mte). */
+    private const val V9_PIXEL11 = "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp sme smei8i32 smef16f32 smeb16f32 smef32f32 wfxt rprfm sme2 smei16i32 smebi32i32 hbc lrcpc3"
     private const val V9_PIXEL10 = "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt"
 
     private const val X86_BASE = "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe"

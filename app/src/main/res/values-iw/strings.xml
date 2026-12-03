@@ -588,4 +588,265 @@
     <string name="vs_gl_trace_sub">שומר בזיכרון את 16,000 הקריאות האחרונות לגשר ה-GPU עם שגיאת ה-GL ומצב כל ציור, ומוסיף אותן לייצוא היומנים כקובץ gl-trace.txt. מאט מעט את הציור, לכן בדרך כלל השאר אותו כבוי. פתח את המסך שמצויר לא נכון ואז ייצא את היומנים. נכנס לתוקף בהפעלה הבאה.</string>
     <string name="vs_folder_share">שיתוף תיקייה</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">מאפייני אתחול נוספים</string>
+    <string name="vs_boot_props_sub">key=value אחד בכל שורה, מועבר למערכת בעת האתחול כמו ב-bootloader של טלפון (MIUI בוחרת לפיהם שם, אזור, טפטים ואפליקציות מותקנות מראש). העתיקו אותם מהטלפון האמיתי עם getprop, למשל ro.boot.hwc, ro.boot.hwversion ו-ro.boot.product.hardware.sku. מוחל באתחול הבא.</string>
+    <string name="vs_wifi_network_n">רשת %1$d</string>
+    <string name="vs_wifi_extra_dup">השם הזה כבר בשימוש ברשת אחרת</string>
+    <string name="vs_wifi_extra_remove">הסרה</string>
+    <string name="vs_wifi_count">מספר הרשתות</string>
+    <string name="vs_wifi_count_sub">+ מוסיף רשת בסוף, − מסיר את האחרונה</string>
+    <string name="vs_wifi_security">אבטחה</string>
+    <string name="vs_wifi_sec_none">ללא (פתוחה)</string>
+    <string name="vs_wifi_secure_sub">8–63 תווים</string>
+    <string name="vs_wifi_password_need">השתמשו ב-8–63 תווים</string>
+    <string name="vs_wifi_auto">התחברות אוטומטית</string>
+    <string name="vs_wifi_auto_sub">מתחבר לרשת הראשונה בעת האתחול. כבוי: ה-VM מתחיל בלי Wi-Fi (בלי אינטרנט) עד שתתחברו לאחת בהגדרות שלו. שינויים ברשתות חלים בזמן שה-VM פועל.</string>
+    <string name="vs_wifi_speed">הגבלת מהירות</string>
+    <string name="vs_wifi_speed_hint">למשל 50</string>
+    <string name="vs_wifi_speed_none">ללא הגבלה</string>
+    <string name="vs_wifi_speed_set">מהירות קישור %1$s</string>
+    <string name="vs_wifi_speed_error">הזינו מספר (עד 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">זהו עדכון A/B (payload.bin). כדי לבנות מחדש את תמונת %1$s הישנה האפליקציה צריכה את הקושחה המלאה שממנה יובא ה-VM הזה (ה-OTA zip או payload.bin שלו). הוא רק נקרא ודורש מקום פנוי בזמן העדכון.</string>
+    <string name="vs_ota_pick_base">בחירת הקושחה הבסיסית…</string>
+    <string name="vs_ota_base_chosen">הקושחה הבסיסית נבחרה (הקישו לשינוי)</string>
+    <string name="vs_wifi_band">פס תדרים</string>
+    <string name="vs_wifi_standard">תקן Wi-Fi</string>
+    <string name="ota_auto_title">עדכון מערכת</string>
+    <string name="ota_auto_preparing">בודק את חבילת העדכון…</string>
+    <string name="ota_auto_working">מתקין את העדכון… %1$s</string>
+    <string name="ota_auto_failed_title">לא ניתן היה להתקין את העדכון</string>
+    <string name="ota_auto_failed">%1$s\n\nהמערכת נשארה כפי שהייתה.</string>
+    <string name="ota_auto_boot">הפעלת המערכת</string>
+    <string name="ota_auto_recovery">פתיחת recovery</string>
+    <string name="th_brand_other">מותגים אחרים</string>
+    <string name="sk_dpi">צפיפות (dpi)</string>
+    <string name="sk_dpi_sub">ריק = אוטומטי: הטלפון האמיתי שעל שמו ה-skin, אחרת הערכה לפי הגודל.</string>
+    <string name="sk_dpi_auto">ריק = אוטומטי (%1$d dpi לגודל הזה).</string>
+    <string name="sk_cutout">חיתוך המצלמה</string>
+    <string name="sk_cutout_none">ללא</string>
+    <string name="sk_cutout_notch">מגרעת (iPhone X)</string>
+    <string name="sk_cutout_punch_center">חור במרכז (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">חור בצד שמאל (Galaxy S10)</string>
+    <string name="sk_cutout_drop">מגרעת טיפה</string>
+    <string name="sk_overlay_pick">תמונת שכבת-על…</string>
+    <string name="sk_overlay_remove">הסרת שכבת-העל</string>
+    <string name="sk_overlay_note">PNG עם אזורים שקופים, נמתח על מסך המערכת של ה-skin הזה ומצויר אחרי החיתוך. רק ציור: המערכת עדיין רואה את כל המסך.</string>
+    <string name="nav_dock">עגינת סרגל הכפתורים הצף</string>
+    <string name="vs_sec_emulation">אמולציה</string>
+    <string name="vs_sec_memory">זיכרון</string>
+    <string name="vs_sec_os_behavior">התנהגות מערכת ההפעלה</string>
+    <string name="vs_sec_hardware">חומרה</string>
+    <string name="vs_sec_os_image">תמונת מערכת ההפעלה</string>
+    <string name="vs_sec_input">קלט</string>
+    <string name="vs_sec_debug">אבחון</string>
+    <string name="vs_vpn">אפליקציות VPN</string>
+    <string name="vs_vpn_sub">מאפשר לאפליקציית VPN בתוך המערכת ליצור את המנהרה שלה. כל עוד המנהרה פעילה, TCP, UDP ו-DNS (IPv4 ו-IPv6) עוברים דרכה. כבוי כל עוד מאבחן ה-HTTP פעיל. חל באתחול מלא הבא.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">אוטומטי</string>
+
+    <string name="setting_btn_export">ייצוא…</string>
+
+    <string name="setting_btn_import">ייבוא…</string>
+
+    <string name="setting_btn_browse">עיון…</string>
+
+    <string name="setting_btn_reset">איפוס…</string>
+
+    <string name="vm_export_sub">שמור VM זה כקובץ ‎.aessvm‎ שתוכל לגבות או להעביר להתקן אחר. אתה בוחר אם לכלול את המערכת, הגדרות ה-VM ונתוני המשתמש.</string>
+
+    <string name="vm_import_settings_sub">טען הגדרות VM מקובץ ‎.aessvm‎ אל VM זה. הקושחה והנתונים של VM זה אינם משתנים.</string>
+
+    <string name="vmf_browse_sub">עיין בקבצים שבתוך VM זה. העתק אותם למכשיר שלך, הוסף קבצים ממנו, וצור, שנה שם או מחק קבצים ותיקיות.</string>
+
+    <string name="vm_reset_sub">מוחק לצמיתות אפליקציות אורח, חשבונות, הגדרות ונתונים פנימיים (‎/data‎ ו-‎/cache‎). הקושחה, הגדרות ה-VM ותיקיית כרטיס ה-SD המשותפת נשמרות. כבה את ה-VM קודם.</string>
+
+    <string name="vmf_import_host">ייבוא קבצים מהמכשיר</string>
+
+    <string name="vmf_importing">מייבא קבצים…</string>
+
+    <string name="vmf_import_destination">הקבצים מועתקים אל ה-VM בנתיב ‎/data/local/tmp‎. עצור תחילה את כל ה-VM-ים הפועלים.</string>
+
+    <string name="vmf_import_done">יובאו %1$d קבצים.</string>
+
+    <string name="vs_skin">ערכת מסך</string>
+
+    <string name="vs_skin_default">ערכת ברירת מחדל: %1$s</string>
+
+    <string name="vs_skin_size">מסך אורח ברירת מחדל: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">רזולוציית הערכה (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">רזולוציית הערכה (הערכה הזו לא מציינת)</string>
+
+    <string name="th_vm_title">ערכה ל-VM זה</string>
+
+    <string name="th_vm_sub">בחר ערכת מכשיר רק ל-VM הזה, או השאר את ברירת המחדל. הערכה מגדירה את מסך האורח לרזולוציית הטלפון או הטאבלט שהוא מציג.</string>
+
+    <string name="th_vm_default">ערכת ברירת מחדל</string>
+
+    <string name="th_vm_default_sub">כעת: %1$s (נבחר בהגדרות האפליקציה)</string>
+
+    <string name="th_default_hint">זוהי ערכת ברירת המחדל של כל VM; VM יכול ללבוש ערכה משלו בהגדרותיו. כל ערכה מציינת את גודל מסך האורח של ההתקן האמיתי שהיא מציגה.</string>
+
+    <string name="vi_mouse">עכבר</string>
+
+    <string name="vi_mouse_sub">משטח מגע מדומה מחליף את מסך המגע: המסך הופך למשטח העכבר. חל באתחול מלא הבא.</string>
+
+    <string name="vi_keyboard_sub">מקלדת חומרה מדומה וכפתור מקלדת (או המקשים שערכה מציירת). המגע והעכבר נשארים כפי שהם. חל באתחול מלא הבא.</string>
+
+    <string name="sk_key_mode">החלף מצב תצוגה</string>
+
+    <string name="sk_key_mode_short">מצב</string>
+
+    <string name="sk_key_spen">מתג S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">לחצן צד של S-Pen</string>
+
+    <string name="sk_key_spen_button_short">לחצן עט</string>
+
+    <string name="sk_keys_keyboard">מקשי מקלדת</string>
+
+    <string name="sk_keys_keypad">מקשי לוח מספרים</string>
+
+    <string name="sk_keys_gamepad">מקשי שלט משחק (Xperia Play)</string>
+
+    <string name="sk_keys_back">חזרה</string>
+
+    <string name="sk_mode_n">מצב %1$d</string>
+
+    <string name="sk_mode_add">הוסף מצב תצוגה שני</string>
+
+    <string name="sk_mode_remove">הסר מצב תצוגה שני</string>
+
+    <string name="sk_pad_sub">בחר מקש, ואז גרור את המלבן הצהוב מעליו בתמונה. הוא פועל כל עוד שיטת הקלט הזו מופעלת בהגדרות המכונה; החלון הצף שלו לא נפתח.</string>
+
+    <string name="sk_help">עזרה</string>
+
+    <string name="sk_help_next">הבא</string>
+
+    <string name="sk_help_done">סיום</string>
+
+    <string name="sk_help_skip">דלג</string>
+
+    <string name="sk_help_page">%1$d מתוך %2$d</string>
+
+    <string name="sk_help_1_t">1. הוסף את תמונת הטלפון</string>
+
+    <string name="sk_help_2_t">2. התאם את המסך</string>
+
+    <string name="sk_help_3_t">3. רזולוציה וצפיפות</string>
+
+    <string name="sk_help_4_t">4. מקשים בתמונה</string>
+
+    <string name="sk_help_5_t">5. LED, חיתוך וסגנון</string>
+
+    <string name="sk_help_6_t">6. מצב תצוגה שני (אופציונלי)</string>
+
+    <string name="sk_help_1">הקש על "הוסף PNG חדש" (בפינה הימנית התחתונה) ובחר תמונה של טלפון. PNG עם מסך שקוף עובד הכי טוב. האפליקציה מנסה למצוא את המסך בעצמה.</string>
+
+    <string name="sk_help_2">האזור הכחול הוא המקום שבו מוצג מסך האורח. גרור אותו כדי להזיז, גרור נקודה לבנה בפינה כדי לשנות גודל. "מצא מסך אוטומטית" בתפריט ⋮ מנסה שוב.</string>
+
+    <string name="sk_help_3">הקש על "בחר רזולוציה" (בפינה השמאלית התחתונה) וקבע גודל מסך וה-dpi שהיו לטלפון בתמונה. האזור הכחול שומר על הצורה הזו בשינוי הגודל. השאר את dpi ריק לערך אוטומטי.</string>
+
+    <string name="fb_title_save">שמור בתיקייה</string>
+
+    <string name="fb_file_name">שם קובץ</string>
+
+    <string name="fb_replace_title">להחליף קובץ?</string>
+
+    <string name="fb_replace_text">%1$s כבר קיים בתיקייה זו. להחליף?</string>
+
+    <string name="fb_replace">החלף</string>
+
+    <string name="fb_not_writable">לא ניתן לכתוב בתיקייה זו. בחר תיקייה אחרת.</string>
+
+    <string name="fb_search_truncated">מוצגות %1$d ההתאמות הראשונות. הקלד יותר מהשם כדי לצמצם את החיפוש.</string>
+
+    <string name="m_install_app">התקן אפליקציה מהטלפון…</string>
+
+    <string name="m_install_app_sub">העתק את ה-APK של אפליקציה שכבר מותקנת בטלפון הזה אל המערכת והתקן אותה.</string>
+
+    <string name="m_install_app_title">בחר אפליקציה מהטלפון הזה</string>
+
+    <string name="m_install_app_search">חפש אפליקציות</string>
+
+    <string name="m_install_app_empty">לא נמצאו אפליקציות</string>
+
+    <string name="m_install_app_done">%1$s הותקן</string>
+
+    <string name="m_install_app_start">מתקין את %1$s…</string>
+
+    <string name="m_install_app_no_apk">לא ניתן לקרוא את ה-APK של האפליקציה הזו</string>
+
+    <string name="m_install_obb">מעתיק נתוני משחק…</string>
+
+    <string name="m_install_bundle_empty">לא נמצא APK הניתן להתקנה בקובץ הזה</string>
+
+    <string name="m_install_bundle_needs_api21">הקובץ הזה מחולק למספר APK ודורש Android 5.0 ואילך</string>
+
+    <string name="m_install_abi_hint">הספריות המקוריות של האפליקציה (%1$s) לא תואמות למערכת הזו, לכן ייתכן שהיא לא תפעל.</string>
+
+    <string name="catalog_search">חפש ROM-ים</string>
+
+    <string name="catalog_search_hint">שם, גרסה, יוצר, תיאור</string>
+
+    <string name="catalog_search_close">סגור חיפוש</string>
+
+    <string name="catalog_search_clear">נקה חיפוש</string>
+
+    <string name="catalog_search_empty">לא נמצא ROM שמתאים לחיפוש.</string>
+
+    <string name="vmf_add_from_device">הוסף קובץ מהמכשיר</string>
+
+    <string name="vmf_replace_from_device">החלף מהמכשיר</string>
+
+    <string name="vmf_replace_confirm_title">להחליף קובץ?</string>
+
+    <string name="vmf_replace_confirm">להחליף את «%1$s» ב-VM ב-«%2$s» מהמכשיר? התוכן הישן יאבד.</string>
+
+    <string name="vmf_result_added">נוספו: %1$d. שם תפוס קיבל מספר.</string>
+
+    <string name="vmf_result_replaced">הוחלף: «%1$s».</string>
+
+    <string name="vmf_working_add">מוסיף…</string>
+
+    <string name="vmf_working_replace">מחליף…</string>
+
+    <string name="sk_help_6">מתפריט ⋮ האפשרות "הוסף מצב תצוגה שני" נותנת לערכה מראה אחר, למשל מקלדת שלופה או מכשיר מתקפל פתוח. החלף בין מצב 1 למצב 2 בעזרת הצ\'יפים כדי לערוך כל אחד, והוסף לכל אחד מקש "החלף מצב תצוגה" כדי שה-VM יוכל להחליף. הקש שמור בסיום. העזרה הזו תמיד מאחורי ה-? למעלה.</string>
+
+    <string name="vmf_replace_not_file">ניתן להחליף רק קובץ רגיל.</string>
+
+    <string name="vi_xperia_play_sub">רושם את מתג המחוון של Xperia Play באורח ומוסיף כפתור בסרגל הניווט שמוציא ומכניס את לוח המספרים. כשהמחוון בחוץ, שלט משחק צף שולח את מקשיו לאורח, והקושחה רואה את המחוון פתוח (נעקף מסך הנעילה). משטחי המגע האנלוגיים אינם מדומים. רק ל-R800; דורש אתחול מלא של ה-VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d תוצאה</item>
+        <item quantity="other">%d תוצאות</item>
+    </plurals>
+
+    <string name="sk_help_4">בתפריט ⋮ בחר "הוסף מקש חומרה": Back, Home, מקלדת, לוח מספרים, שלט משחק או מתג S-Pen. מתחת למסך מופיע מלבן צהוב: גרור אותו אל הכפתור בתמונה ושנה גודל. נגיעה בנקודה הזו ב-VM לוחצת על המקש, והחלון הצף שלו לא מוצג. הקש על מלבן כדי לבחור, ואז "הסר את המקש הנבחר".</string>
+
+    <string name="sk_help_5">גרור את נקודת ה-LED האדומה למקום שבו נורית ההתראות של הטלפון. סמל המחוונים (בפינה הימנית התחתונה) פותח צבעים, פינות מסך, חיתוך המצלמה ותמונת כיסוי.</string>
+
+    <string name="vi_xperia_play">מחוון ושלט משחק של Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">הוצא את שלט המשחק של Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">רנדרר Vulkan</string>
+    <string name="vs_vulkan_sub">נותן לאורחי Android 7.0+ בני 64 סיביות מנהל התקן Vulkan 1.0 שרץ על ה-GPU של הטלפון. ניסיוני: עדיין לא נבדק בטלפון אמיתי. ייכנס לתוקף בהפעלה הבאה.</string>
+    <string name="vs_wifi_emulated_ssid_sub">עד 32 יחידות UTF-16, או 96 בתים של UTF-8 עבור חלק משמות ה-Unicode</string>
+    <string name="m_sms_sender_hint">הזינו מספר טלפון או שם שולח. שמות החורגים ממגבלות המודם עוברים ישירות לתיבת הדואר הנכנס של האורח.</string>
+    <string name="m_sms_inbox_saved">ה-SMS נוסף לתיבת הדואר הנכנס של האורח</string>
 </resources>

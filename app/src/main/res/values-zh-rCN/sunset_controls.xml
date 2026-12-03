@@ -17,6 +17,8 @@
     <string name="nav_left">方向键左</string>
     <string name="nav_right">方向键右</string>
     <string name="nav_center">方向键中心</string>
+    <string name="nav_call">通话</string>
+    <string name="nav_end_call">结束通话</string>
     <string name="nav_trackball">轨迹球</string>
     <string name="nav_trackball_sub">在导航栏上方的圆圈上滑动即可滚动；点按即可选择。</string>
     <string name="nav_dpad_mode">方向键模式</string>

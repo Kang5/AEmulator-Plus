@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Oblik ekrana</string>
+    <string name="sk_round">Okrugli ekran</string>
+    <string name="sk_round_sub">Gost se prikazuje kroz krug (sat). Uglovi područja ekrana ostaju slika skina, a dodiri tamo ne dolaze do gosta. Ekran gosta postaje kvadratan.</string>
+    <string name="sk_rotation">Rotiraj ekran</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Crta ekran gosta okrenut u smjeru kazaljke na satu unutar područja ekrana, kao ekran postavljen bočno u telefonu. Dodir ga prati. Okreće se samo slika: ROM, njegova orijentacija i rezolucija ostaju kakvi jesu, a snimci ekrana zadržavaju vlastitu orijentaciju gosta. Strelica u uređivaču pokazuje kamo je okrenut vrh ekrana gosta.</string>
+    <string name="sk_soft">Softverska dugmad</string>
+    <string name="sk_soft_sub">Uklanja vlastite tipke Nazad, Početna i Meni aplikacije iz ovog skina i ne dodaje ništa na sliku. Navigaciona traka na ekranu automatski se uključuje kad god se ovaj skin prikaže, bez obzira na postavku navigacione trake VM-a.</string>
+</resources>

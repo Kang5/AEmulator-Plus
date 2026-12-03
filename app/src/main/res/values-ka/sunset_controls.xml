@@ -19,6 +19,8 @@
     <string name="nav_left">D-pad მარცხნივ</string>
     <string name="nav_right">D-pad მარჯვნივ</string>
     <string name="nav_center">D-pad ცენტრი</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">ტრეკბოლი</string>
     <string name="nav_trackball_sub">გადაატარეთ თითი სანავიგაციო პანელის ზემოთ მდებარე წრეზე გადასაგორებლად; შეხებით აირჩევთ.</string>
     <string name="nav_dpad_mode">ისრების ღილაკების რეჟიმი</string>

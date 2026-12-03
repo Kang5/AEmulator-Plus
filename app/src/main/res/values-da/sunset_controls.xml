@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad venstre</string>
     <string name="nav_right">D-pad højre</string>
     <string name="nav_center">D-pad midte</string>
+    <string name="nav_call">Ring op</string>
+    <string name="nav_end_call">Læg på</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Stryg i cirkler over navigationslinjen for at rulle; tryk for at vælge.</string>
     <string name="nav_dpad_mode">Piletastfunktion</string>

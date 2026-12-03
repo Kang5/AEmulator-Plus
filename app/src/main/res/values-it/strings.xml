@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">Tiene in memoria le ultime 16 000 chiamate al ponte GPU con l’errore GL e lo stato di ogni disegno e le aggiunge all’esportazione dei log come gl-trace.txt. Rallenta un po’ il disegno, quindi di solito lascialo disattivato. Apri la schermata disegnata male, poi esporta i log. Ha effetto al prossimo avvio.</string>
     <string name="vs_folder_share">Condivisione cartella</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Proprietà di avvio aggiuntive</string>
+    <string name="vs_boot_props_sub">Un key=value per riga, passato al sistema all\'avvio come fa il bootloader di un telefono (MIUI sceglie nome, regione, sfondi e app preinstallate in base a essi). Copiali dal telefono reale con getprop, ad es. ro.boot.hwc, ro.boot.hwversion e ro.boot.product.hardware.sku. Applicato al prossimo avvio.</string>
+    <string name="vs_wifi_network_n">Rete %1$d</string>
+    <string name="vs_wifi_extra_dup">Questo nome è già usato da un\'altra rete</string>
+    <string name="vs_wifi_extra_remove">Rimuovi</string>
+    <string name="vs_wifi_count">Numero di reti</string>
+    <string name="vs_wifi_count_sub">+ aggiunge una rete in fondo, − rimuove l\'ultima</string>
+    <string name="vs_wifi_security">Sicurezza</string>
+    <string name="vs_wifi_sec_none">Nessuna (aperta)</string>
+    <string name="vs_wifi_secure_sub">8–63 caratteri</string>
+    <string name="vs_wifi_password_need">Usa 8–63 caratteri</string>
+    <string name="vs_wifi_auto">Connetti automaticamente</string>
+    <string name="vs_wifi_auto_sub">Si collega alla prima rete all\'avvio. Disattivato: la VM parte senza Wi-Fi (senza internet) finché non ti colleghi a una nelle sue impostazioni. Le modifiche alle reti valgono mentre la VM è in esecuzione.</string>
+    <string name="vs_wifi_speed">Limite di velocità</string>
+    <string name="vs_wifi_speed_hint">ad es. 50</string>
+    <string name="vs_wifi_speed_none">Nessun limite</string>
+    <string name="vs_wifi_speed_set">Velocità del collegamento %1$s</string>
+    <string name="vs_wifi_speed_error">Inserisci un numero (fino a 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">È un aggiornamento A/B (payload.bin). Per ricostruire la vecchia immagine %1$s l\'app ha bisogno del firmware completo da cui è stata importata questa VM (il suo zip OTA o payload.bin). Viene solo letto e richiede spazio libero durante l\'aggiornamento.</string>
+    <string name="vs_ota_pick_base">Scegli il firmware di base…</string>
+    <string name="vs_ota_base_chosen">Firmware di base scelto (tocca per cambiare)</string>
+    <string name="vs_wifi_band">Banda di frequenza</string>
+    <string name="vs_wifi_standard">Standard Wi-Fi</string>
+    <string name="ota_auto_title">Aggiornamento di sistema</string>
+    <string name="ota_auto_preparing">Verifica del pacchetto di aggiornamento…</string>
+    <string name="ota_auto_working">Installazione dell\'aggiornamento… %1$s</string>
+    <string name="ota_auto_failed_title">Impossibile installare l\'aggiornamento</string>
+    <string name="ota_auto_failed">%1$s\n\nIl sistema è rimasto com\'era.</string>
+    <string name="ota_auto_boot">Avvia il sistema</string>
+    <string name="ota_auto_recovery">Apri il recovery</string>
+    <string name="th_brand_other">Altri marchi</string>
+    <string name="sk_dpi">Densità (dpi)</string>
+    <string name="sk_dpi_sub">Vuoto = automatico: il telefono reale da cui prende il nome questa skin, altrimenti una stima dalla dimensione.</string>
+    <string name="sk_dpi_auto">Vuoto = automatico (%1$d dpi per questa dimensione).</string>
+    <string name="sk_cutout">Ritaglio della fotocamera</string>
+    <string name="sk_cutout_none">Nessuna</string>
+    <string name="sk_cutout_notch">Notch (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Foro centrale (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Foro a sinistra (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Notch a goccia</string>
+    <string name="sk_overlay_pick">Immagine di sovrapposizione…</string>
+    <string name="sk_overlay_remove">Rimuovi sovrapposizione</string>
+    <string name="sk_overlay_note">Un PNG con aree trasparenti, steso sullo schermo di sistema di questa skin e disegnato dopo il ritaglio. Solo un disegno: il sistema vede ancora tutto lo schermo.</string>
+    <string name="nav_dock">Ancoraggio della barra pulsanti flottante</string>
+    <string name="vs_sec_emulation">Emulazione</string>
+    <string name="vs_sec_memory">Memoria</string>
+    <string name="vs_sec_os_behavior">Comportamento del sistema</string>
+    <string name="vs_sec_hardware">Hardware</string>
+    <string name="vs_sec_os_image">Immagine di sistema</string>
+    <string name="vs_sec_input">Input</string>
+    <string name="vs_sec_debug">Debug</string>
+    <string name="vs_vpn">App VPN</string>
+    <string name="vs_vpn_sub">Consente a un\'app VPN dentro il sistema di creare il proprio tunnel. Mentre il tunnel è attivo, TCP, UDP e DNS (IPv4 e IPv6) passano da lì. Disattivato mentre il debugger HTTP è attivo. Si applica al prossimo avvio completo.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automatica</string>
+
+    <string name="setting_btn_export">Esporta…</string>
+
+    <string name="setting_btn_import">Importa…</string>
+
+    <string name="setting_btn_browse">Sfoglia…</string>
+
+    <string name="setting_btn_reset">Ripristina…</string>
+
+    <string name="vm_export_sub">Salva questa VM come file ‎.aessvm‎ che puoi conservare come backup o spostare su un altro dispositivo. Scegli tu se includere il sistema, le impostazioni della VM e i dati utente.</string>
+
+    <string name="vm_import_settings_sub">Carica le impostazioni della VM da un file ‎.aessvm‎ in questa VM. Il firmware e i dati di questa VM non cambiano.</string>
+
+    <string name="vmf_browse_sub">Esamina i file dentro questa VM. Copiali sul tuo dispositivo, aggiungi file dal dispositivo e crea, rinomina o elimina file e cartelle.</string>
+
+    <string name="vm_reset_sub">Elimina definitivamente le app del guest, gli account, le impostazioni e i dati interni (‎/data‎ e ‎/cache‎). Il firmware, le impostazioni della VM e la cartella condivisa della scheda SD restano. Spegni prima la VM.</string>
+
+    <string name="vmf_import_host">Importa file dal dispositivo</string>
+
+    <string name="vmf_importing">Importazione dei file…</string>
+
+    <string name="vmf_import_destination">I file vengono copiati nella VM in ‎/data/local/tmp‎. Prima ferma tutte le VM in esecuzione.</string>
+
+    <string name="vmf_import_done">Importati %1$d file.</string>
+
+    <string name="vs_skin">Tema dello schermo</string>
+
+    <string name="vs_skin_default">Tema predefinito: %1$s</string>
+
+    <string name="vs_skin_size">Schermo guest predefinito: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Risoluzione del tema (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Risoluzione del tema (questo tema non ne indica una)</string>
+
+    <string name="th_vm_title">Tema per questa VM</string>
+
+    <string name="th_vm_sub">Scegli un tema del dispositivo solo per questa VM, o lascia quello predefinito. Il tema imposta lo schermo guest alla risoluzione del telefono o tablet che rappresenta.</string>
+
+    <string name="th_vm_default">Tema predefinito</string>
+
+    <string name="th_vm_default_sub">Ora: %1$s (scelto nelle impostazioni dell\'app)</string>
+
+    <string name="th_default_hint">Questo è il tema predefinito di ogni VM; una VM può indossare il proprio tema nelle sue impostazioni. Ogni tema indica la dimensione dello schermo guest del dispositivo reale che rappresenta.</string>
+
+    <string name="vi_mouse">Mouse</string>
+
+    <string name="vi_mouse_sub">Un touchpad emulato sostituisce il touchscreen: lo schermo diventa il tappetino del mouse. Si applica al prossimo avvio completo.</string>
+
+    <string name="vi_keyboard_sub">Una tastiera hardware emulata e un pulsante tastiera (o i tasti disegnati da un tema). Tocco e mouse restano come sono. Si applica al prossimo avvio completo.</string>
+
+    <string name="sk_key_mode">Cambia modalità di visualizzazione</string>
+
+    <string name="sk_key_mode_short">Modalità</string>
+
+    <string name="sk_key_spen">Interruttore S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Pulsante laterale S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Pulsante penna</string>
+
+    <string name="sk_keys_keyboard">Tasti della tastiera</string>
+
+    <string name="sk_keys_keypad">Tasti del tastierino</string>
+
+    <string name="sk_keys_gamepad">Tasti del gamepad (Xperia Play)</string>
+
+    <string name="sk_keys_back">Indietro</string>
+
+    <string name="sk_mode_n">Modalità %1$d</string>
+
+    <string name="sk_mode_add">Aggiungi una seconda modalità di visualizzazione</string>
+
+    <string name="sk_mode_remove">Rimuovi la seconda modalità di visualizzazione</string>
+
+    <string name="sk_pad_sub">Scegli un tasto, poi trascina il riquadro giallo su di esso nell\'immagine. Funziona mentre quel metodo di input è attivo nelle impostazioni della macchina; la sua finestra flottante non si apre.</string>
+
+    <string name="sk_help">Aiuto</string>
+
+    <string name="sk_help_next">Avanti</string>
+
+    <string name="sk_help_done">Fatto</string>
+
+    <string name="sk_help_skip">Salta</string>
+
+    <string name="sk_help_page">%1$d di %2$d</string>
+
+    <string name="sk_help_1_t">1. Aggiungi la foto del telefono</string>
+
+    <string name="sk_help_2_t">2. Adatta lo schermo</string>
+
+    <string name="sk_help_3_t">3. Risoluzione e densità</string>
+
+    <string name="sk_help_4_t">4. Tasti sull\'immagine</string>
+
+    <string name="sk_help_5_t">5. LED, intaglio e stile</string>
+
+    <string name="sk_help_6_t">6. Seconda modalità di visualizzazione (facoltativa)</string>
+
+    <string name="sk_help_1">Tocca "Aggiungi nuovo PNG" (in basso a destra) e scegli una foto di un telefono. Un PNG con schermo trasparente funziona meglio. L\'app prova a trovare lo schermo da sola.</string>
+
+    <string name="sk_help_2">L\'area blu è dove viene mostrato lo schermo guest. Trascinala per spostarla, trascina un punto bianco d\'angolo per ridimensionarla. "Trova schermo automaticamente" nel menu ⋮ riprova.</string>
+
+    <string name="sk_help_3">Tocca "Scegli risoluzione" (in basso a sinistra) e imposta dimensione e dpi che aveva il telefono nell\'immagine. L\'area blu mantiene quella forma durante il ridimensionamento. Lascia dpi vuoto per un valore automatico.</string>
+
+    <string name="fb_title_save">Salva in una cartella</string>
+
+    <string name="fb_file_name">Nome file</string>
+
+    <string name="fb_replace_title">Sostituire il file?</string>
+
+    <string name="fb_replace_text">%1$s esiste già in questa cartella. Sostituire?</string>
+
+    <string name="fb_replace">Sostituisci</string>
+
+    <string name="fb_not_writable">Impossibile scrivere in questa cartella. Scegline un\'altra.</string>
+
+    <string name="fb_search_truncated">Mostrati i primi %1$d risultati. Digita di più del nome per affinare la ricerca.</string>
+
+    <string name="m_install_app">Installa un\'app dal telefono…</string>
+
+    <string name="m_install_app_sub">Copia l\'APK di un\'app già installata su questo telefono nel sistema e installala.</string>
+
+    <string name="m_install_app_title">Scegli un\'app da questo telefono</string>
+
+    <string name="m_install_app_search">Cerca app</string>
+
+    <string name="m_install_app_empty">Nessuna app trovata</string>
+
+    <string name="m_install_app_done">%1$s installata</string>
+
+    <string name="m_install_app_start">Installazione di %1$s…</string>
+
+    <string name="m_install_app_no_apk">Impossibile leggere l\'APK di questa app</string>
+
+    <string name="m_install_obb">Copia dei dati del gioco…</string>
+
+    <string name="m_install_bundle_empty">Nessun APK installabile in questo file</string>
+
+    <string name="m_install_bundle_needs_api21">Questo file è diviso in più APK e richiede Android 5.0 o successivo</string>
+
+    <string name="m_install_abi_hint">Le librerie native dell\'app (%1$s) non corrispondono a questo sistema, quindi potrebbe non avviarsi.</string>
+
+    <string name="catalog_search">Cerca ROM</string>
+
+    <string name="catalog_search_hint">Nome, versione, autore, descrizione</string>
+
+    <string name="catalog_search_close">Chiudi ricerca</string>
+
+    <string name="catalog_search_clear">Cancella ricerca</string>
+
+    <string name="catalog_search_empty">Nessun ROM corrisponde alla ricerca.</string>
+
+    <string name="vmf_add_from_device">Aggiungi file dal dispositivo</string>
+
+    <string name="vmf_replace_from_device">Sostituisci dal dispositivo</string>
+
+    <string name="vmf_replace_confirm_title">Sostituire il file?</string>
+
+    <string name="vmf_replace_confirm">Sostituire «%1$s» nella VM con «%2$s» dal dispositivo? Il contenuto vecchio va perso.</string>
+
+    <string name="vmf_result_added">Aggiunti: %1$d. Un nome già usato ha ricevuto un numero.</string>
+
+    <string name="vmf_result_replaced">Sostituito «%1$s».</string>
+
+    <string name="vmf_working_add">Aggiunta…</string>
+
+    <string name="vmf_working_replace">Sostituzione…</string>
+
+    <string name="sk_help_6">Dal menu ⋮ scegli "Aggiungi una seconda modalità di visualizzazione": dà al tema un altro aspetto, per esempio una tastiera estratta o un pieghevole aperto. Passa tra Modalità 1 e Modalità 2 con i chip per modificare ciascuna, e aggiungi a ciascuna un tasto "Cambia modalità di visualizzazione" così la VM può alternarle. Tocca Salva quando hai finito. Questa guida è sempre dietro il ? in alto.</string>
+
+    <string name="vmf_replace_not_file">Si può sostituire solo un file normale.</string>
+
+    <string name="vi_xperia_play_sub">Registra l\'interruttore del cursore di Xperia Play nel guest e aggiunge un pulsante nella barra di navigazione che estrae e rientra il tastierino numerico. Mentre è estratto, un gamepad flottante invia i suoi tasti al guest e il firmware vede il cursore aperto (il blocco schermo è aggirato). I touchpad analogici non sono emulati. Solo per R800; richiede un riavvio completo della VM.</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d risultato</item>
+        <item quantity="other">%d risultati</item>
+    </plurals>
+
+    <string name="sk_help_4">Dal menu ⋮ scegli "Aggiungi un tasto hardware": Back, Home, tastiera, tastierino numerico, gamepad o interruttore S-Pen. Sotto lo schermo appare un riquadro giallo: trascinalo sul pulsante nell\'immagine e ridimensionalo. Toccando quel punto nella VM si preme il tasto e la sua finestra flottante non appare. Tocca un riquadro per selezionarlo, poi "Rimuovi il tasto selezionato".</string>
+
+    <string name="sk_help_5">Trascina il punto LED rosso dove si trova la spia delle notifiche del telefono. L\'icona dei cursori (in basso a destra) apre colori, angoli dello schermo, l\'intaglio della fotocamera e un\'immagine sovrapposta.</string>
+
+    <string name="vi_xperia_play">Cursore e gamepad di Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Estrai il gamepad Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Renderer Vulkan</string>
+    <string name="vs_vulkan_sub">Fornisce agli ospiti Android 7.0+ a 64 bit un driver Vulkan 1.0 che gira sulla GPU del telefono. Sperimentale: non ancora testato su un telefono reale. Ha effetto al prossimo avvio.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Fino a 32 unità UTF-16, o 96 byte UTF-8 per alcuni nomi Unicode</string>
+    <string name="m_sms_sender_hint">Inserisci un numero di telefono o un nome mittente. I nomi oltre i limiti del modem vanno direttamente nella posta in arrivo dell\'ospite.</string>
+    <string name="m_sms_inbox_saved">SMS aggiunto alla posta in arrivo dell\'ospite</string>
 </resources>

@@ -205,6 +205,8 @@ data class VmSettings(
     val disableWatchdog: Boolean = false,
     /** Off by default. On: the GPU bridge keeps its last 16k GL calls (with the GL error and state of every draw) in memory; the log export writes them as gl-trace.txt. Takes effect at the next start. */
     val glTrace: Boolean = false,
+    /** Off by default, needs [gpu]. On: 64-bit guests of Android 7.0+ on the 64-bit engine get a Vulkan 1.0 driver that plays on the phone's own Vulkan (see [VulkanBridge]). Applies at the next start. */
+    val vulkan: Boolean = false,
     /**
      * Android 10-13 only, off by default. system_server waits up to 60 s for the permission controller app to grant the
      * default runtime permissions; translated x86 code on an ARM phone cannot answer in time and system_server dies
@@ -224,6 +226,20 @@ data class VmSettings(
      * Optional and risky (crashes, glitches, firmware that needs a boot image cannot start). Applies at the next full VM boot.
      */
     val disableDex2oat: Boolean = false,
+    /** Added for AEmulator Plus (2026-12-03): spoofed battery ([BatteryTech.id], blank = the firmware's own). */
+    val batteryTech: String = "",
+    /** Battery temperature in tenths of a degree C; [BatterySpoof.AUTO_TEMP] = not spoofed. */
+    val batteryTempC10: Int = BatterySpoof.AUTO_TEMP,
+    /** Battery voltage in mV; 0 = not spoofed. */
+    val batteryMv: Int = 0,
+    /** Battery design capacity in mAh (the "size" and power profile); 0 = not spoofed. */
+    val batteryMah: Int = 0,
+    /** Battery charge cycle count; -1 = not spoofed. */
+    val batteryCycles: Int = -1,
+    /** Screen diagonal in tenths of an inch (turns the resolution into the reported pixels per inch); 0 = not spoofed. */
+    val screenDiagonal10: Int = 0,
+    /** HDR types the display claims ([HdrSupport.id]); blank = none. */
+    val hdr: String = "",
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("width", width).put("height", height).put("density", density)
@@ -248,7 +264,7 @@ data class VmSettings(
         .apply { if (skinId != null) put("skinId", skinId) }
         .put("skipSetupWizard", skipSetupWizard)
         .put("disableGoogleApps", disableGoogleApps)
-        .put("ramMb", ramMb).put("storageGb", storageGb).put("storageType", storageType).put("ramType", ramType).put("radio", radio).put("imei", imei).put("serial", serial).put("bootProps", bootProps).put("kernel", kernel).put("kernelBranch", kernelBranch).put("kernelCommit", kernelCommit).put("kernelUser", kernelUser).put("kernelHost", kernelHost).put("kernelCompiler", kernelCompiler).put("kernelBuild", kernelBuild).put("kernelFlags", kernelFlags).put("kernelDate", kernelDate).put("baseband", baseband).put("networkType", networkType).apply { if (cdma != null) put("cdma", cdma) }.put("qemuArgs", qemuArgs).put("straceServices", straceServices)
+        .put("ramMb", ramMb).put("storageGb", storageGb).put("storageType", storageType).put("ramType", ramType).put("batteryTech", batteryTech).put("batteryTempC10", batteryTempC10).put("batteryMv", batteryMv).put("batteryMah", batteryMah).put("batteryCycles", batteryCycles).put("screenDiagonal10", screenDiagonal10).put("hdr", hdr).put("radio", radio).put("imei", imei).put("serial", serial).put("bootProps", bootProps).put("kernel", kernel).put("kernelBranch", kernelBranch).put("kernelCommit", kernelCommit).put("kernelUser", kernelUser).put("kernelHost", kernelHost).put("kernelCompiler", kernelCompiler).put("kernelBuild", kernelBuild).put("kernelFlags", kernelFlags).put("kernelDate", kernelDate).put("baseband", baseband).put("networkType", networkType).apply { if (cdma != null) put("cdma", cdma) }.put("qemuArgs", qemuArgs).put("straceServices", straceServices)
         .put("hardware", hardware)
         .put("soc", soc).apply { if (socCustom != null) put("socCustom", socCustom.toJson()) }
         .put("wifi", wifi).put("wifiSsid", wifiSsid).put("wifiPassword", wifiPassword).put("wifiSecurity", wifiSecurity.id).put("wifiAutoConnect", wifiAutoConnect).put("wifiSpeed", wifiSpeed).put("wifiBand", wifiBand.id).put("wifiStandard", wifiStandard.id)
@@ -258,6 +274,7 @@ data class VmSettings(
         .put("thermalPassthrough", thermalPassthrough).put("thermalTemp", thermalTemp ?: JSONObject.NULL)
         .put("disableWatchdog", disableWatchdog)
         .put("glTrace", glTrace)
+        .put("vulkan", vulkan)
         .put("skipPermissionWait", skipPermissionWait)
         .put("useArtBootImage", useArtBootImage)
         .put("disableDex2oat", disableDex2oat)
@@ -449,6 +466,13 @@ data class VmSettings(
                 storageGb = StorageSpoof.sanitizeGb(o.optInt("storageGb", 0)),
                 storageType = StorageType.parse(o.optString("storageType", ""))?.id ?: "",
                 ramType = RamType.parse(o.optString("ramType", ""))?.id ?: "",
+                batteryTech = BatteryTech.parse(o.optString("batteryTech", ""))?.id ?: "",
+                batteryTempC10 = BatterySpoof.sanitizeTemp(o.optInt("batteryTempC10", BatterySpoof.AUTO_TEMP)),
+                batteryMv = BatterySpoof.sanitizeMv(o.optInt("batteryMv", 0)),
+                batteryMah = o.optInt("batteryMah", 0).takeIf { it in 1..BatterySpoof.MAH_MAX } ?: 0,
+                batteryCycles = BatterySpoof.sanitizeCycles(o.optInt("batteryCycles", -1)),
+                screenDiagonal10 = DisplaySpoof.sanitizeDiagonal10(o.optInt("screenDiagonal10", 0)),
+                hdr = HdrSupport.parse(o.optString("hdr", ""))?.id ?: "",
                 radio = o.optBoolean("radio", true),
                 native32 = o.optBoolean("native32", false),
                 translate32 = o.optBoolean("translate32", true),
@@ -473,7 +497,7 @@ data class VmSettings(
                 soc = SocProfiles.clean(o.optString("soc", "")),
                 socCustom = SocSpec.fromJson(o.optJSONObject("socCustom")),
                 wifi = o.optBoolean("wifi", d.wifi),
-                wifiSsid = WifiEmu.cleanSsid(o.optString("wifiSsid", d.wifiSsid)).ifEmpty { WifiEmu.DEFAULT_SSID },
+                wifiSsid = WifiEmu.cleanSsid(o.optString("wifiSsid", d.wifiSsid), WifiEmu.LONG_SSID_MIN_API).ifEmpty { WifiEmu.DEFAULT_SSID },
                 wifiPassword = WifiEmu.cleanPassword(o.optString("wifiPassword", "")),
                 wifiAutoConnect = o.optBoolean("wifiAutoConnect", true),
                 wifiSpeed = WifiEmu.cleanSpeed(o.optString("wifiSpeed", "")),
@@ -489,6 +513,7 @@ data class VmSettings(
                 thermalTemp = if (o.has("thermalTemp") && !o.isNull("thermalTemp")) o.optInt("thermalTemp").coerceIn(ThermalSysfs.MIN_MILLI_C, ThermalSysfs.MAX_MILLI_C) else null,
                 disableWatchdog = o.optBoolean("disableWatchdog", d.disableWatchdog),
                 glTrace = o.optBoolean("glTrace", d.glTrace),
+                vulkan = o.optBoolean("vulkan", d.vulkan),
                 skipPermissionWait = o.optBoolean("skipPermissionWait", d.skipPermissionWait),
                 useArtBootImage = o.optBoolean("useArtBootImage", d.useArtBootImage),
                 disableDex2oat = o.optBoolean("disableDex2oat", d.disableDex2oat),
@@ -525,7 +550,7 @@ data class WifiNetworkDef(val ssid: String = "", val password: String = "", val 
     fun toJson(): JSONObject = JSONObject().put("ssid", ssid).put("password", password).put("signal", signal).put("security", security.id).put("speed", speed).put("band", band.id).put("standard", standard.id)
     companion object {
         fun fromJson(o: JSONObject) = WifiNetworkDef(
-            WifiEmu.cleanSsid(o.optString("ssid", "")), WifiEmu.cleanPassword(o.optString("password", "")),
+            WifiEmu.cleanSsid(o.optString("ssid", ""), WifiEmu.LONG_SSID_MIN_API), WifiEmu.cleanPassword(o.optString("password", "")),
             o.optInt("signal", WifiEmu.MAX_BARS).coerceIn(1, WifiEmu.MAX_BARS),
             WifiSecurity.fromId(o.optString("security", ""), if (o.optString("password", "").isEmpty()) WifiSecurity.NONE else WifiSecurity.WPA2),
             WifiEmu.cleanSpeed(o.optString("speed", "")),

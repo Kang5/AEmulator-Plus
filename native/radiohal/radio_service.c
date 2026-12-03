@@ -2,31 +2,52 @@
 #include "radio_emit.h"
 
 #define D_RADIO "android.hardware.radio@1.0::IRadio"
+#define D_RADIO_14 "android.hardware.radio@1.4::IRadio"
+#define D_CONFIG_10 "android.hardware.radio.config@1.0::IRadioConfig"
+#define D_CONFIG_11 "android.hardware.radio.config@1.1::IRadioConfig"
 #define D_SEC "vendor.samsung.hardware.radio.secbridge@1.0::ISecBridge"
 #define D_BASE "android.hidl.base@1.0::IBase"
 #define TOK_RESP "android.hardware.radio@1.0::IRadioResponse"
+#define TOK_RESP_11 "android.hardware.radio@1.1::IRadioResponse"
+#define TOK_RESP_12 "android.hardware.radio@1.2::IRadioResponse"
+#define TOK_RESP_13 "android.hardware.radio@1.3::IRadioResponse"
+#define TOK_RESP_14 "android.hardware.radio@1.4::IRadioResponse"
 #define TOK_IND "android.hardware.radio@1.0::IRadioIndication"
+#define TOK_IND_14 "android.hardware.radio@1.4::IRadioIndication"
+#define TOK_CONFIG_RESP_10 "android.hardware.radio.config@1.0::IRadioConfigResponse"
+#define TOK_CONFIG_RESP_11 "android.hardware.radio.config@1.1::IRadioConfigResponse"
+#define IND_PHYSICAL_CHANNELS_14 57
+#define IND_DATA_CALL_LIST_14 58
+#define DATA_FAIL_MISSING_APN 27
 
 #define NODE_RADIO 0
 #define NODE_SEC1 1
 #define NODE_SEC2 2
-static u8 g_nodes[3];
+#define NODE_CONFIG 3
+static u8 g_nodes[4];
 
 struct peer { u32 handle; int valid; u64 cookie; };
 static struct peer g_resp = { 0, 0, 1 };
 static struct peer g_ind = { 0, 0, 2 };
+static struct peer g_config_resp = { 0, 0, 3 };
 
 static i32 g_state;
 static i32 g_pref = -1;
 static i32 g_i0, g_i1;
 static const char *g_s[5];
 static int g_present, g_up, g_rat;
+static int g_hidl14, g_data_active;
+static int g_reported_rat = -1;
+static int g_sim_power = 1;
+static i32 g_preferred_bitmap = -1;
 static i32 g_call = -1;
 static char g_num[48];
 static int g_cs = -1;
 static char g_lb[1100];
 static u32 g_ll;
 struct pfd { int fd; short events, revents; };
+
+static i32 supported_raf(void);
 
 static void peer_drop(struct peer *x) {
     if (!x->valid) return;
@@ -46,28 +67,36 @@ static void peer_set(struct peer *x, u32 handle) {
 }
 
 static void peer_died(u64 cookie) {
-    struct peer *x = cookie == g_resp.cookie ? &g_resp : cookie == g_ind.cookie ? &g_ind : NULL;
+    struct peer *x = cookie == g_resp.cookie ? &g_resp : cookie == g_ind.cookie ? &g_ind :
+        cookie == g_config_resp.cookie ? &g_config_resp : NULL;
     w_cmd(BC_DEAD_BINDER_DONE, &cookie, 8);
     if (!x || !x->valid) return;
-    LOG(L_INFO, "%s died", x == &g_resp ? "IRadioResponse" : "IRadioIndication");
+    LOG(L_INFO, "%s died", x == &g_resp ? "IRadioResponse" :
+        x == &g_ind ? "IRadioIndication" : "IRadioConfigResponse");
     peer_drop(x);
-    if (x == &g_resp) g_state = 0;
+    if (x == &g_resp) {
+        g_state = 0;
+        g_data_active = 0;
+        g_call = -1;
+    }
 }
 
-static void pb_calls(struct pb *p) {
+static void pb_calls(struct pb *p, int modern) {
     struct hstr *vec = aalloc(16);
     u8 *arr = aalloc(96);
-    vec->ptr = (u64)(uptr)arr; vec->size = 1;
     i32 *w = (i32 *)arr;
+    char *c1, *c2;
+    void *uus = aalloc(16);
+    int pv, pa;
+
+    vec->ptr = (u64)(uptr)arr; vec->size = 1;
     w[0] = g_call; w[1] = 1; w[2] = g_num[0] == '+' ? 145 : 129;
     arr[13] = 1; arr[15] = 1;
-    char *c1, *c2;
     hs_set(arr, 24, g_num, &c1);
     hs_set(arr, 48, "", &c2);
-    void *uus = aalloc(16);
     ((struct hstr *)(arr + 72))->ptr = (u64)(uptr)uus;
-    int pv = pb_ptr(p, vec, 16, -1, 0);
-    int pa = pb_ptr(p, arr, 88, pv, 0);
+    pv = pb_ptr(p, vec, 16, -1, 0);
+    pa = pb_ptr(p, arr, modern ? 96 : 88, pv, 0);
     pb_ptr(p, c1, strlen(g_num) + 1, pa, 24);
     pb_ptr(p, c2, 1, pa, 48);
     pb_ptr(p, uus, 0, pa, 72);
@@ -86,7 +115,7 @@ static void respond(u32 rc, i32 serial, i32 err) {
         pb_i32(&p, g_i0); break;
     case 31: case 35: case 102:
         pb_i32(&p, g_i0); pb_i32(&p, g_i1); break;
-    case 9: if (g_call >= 0) pb_calls(&p); else pb_empty_vec(&p); break;
+    case 9: if (g_call >= 0) pb_calls(&p, 0); else pb_empty_vec(&p); break;
     case 33: case 46: case 59: case 66: case 79: case 82: case 99: case 114:
         pb_empty_vec(&p); break;
     case 11: case 49: case 60: case 90: case 95: case 108:
@@ -133,8 +162,11 @@ static void respond(u32 rc, i32 serial, i32 err) {
     case 105: pb_i32(&p, g_i0); pb_empty_vec(&p); break;
     case 118: case 119: {
         static const u32 offs[1] = { 16 };
-        const char *vals[1] = { "" };
-        pb_strstruct(&p, aalloc(48), 40, offs, vals, 1);
+        const char *vals[1] = { g_hidl14 ? "aemu-slot1" : "" };
+        i32 *capability = aalloc(40);
+
+        if (g_hidl14) capability[2] = supported_raf();
+        pb_strstruct(&p, (u8 *)capability, 40, offs, vals, 1);
         break;
     }
     case 120: case 121: case 122: pb_empty_struct(&p, 8); break;
@@ -176,14 +208,38 @@ static void ind_bytes(u32 code, const u8 *d, u32 n) {
 }
 
 static void ind_ring(void) {
-    if (!g_ind.valid) return;
     struct pb p;
+
+    if (!g_ind.valid) return;
     pb_init(&p, 512, 8);
     pb_cstr(&p, TOK_IND);
     pb_i32(&p, 0);
     pb_i32(&p, 1);
     pb_ptr(&p, aalloc(16), 4, -1, 0);
     send_txn(BC_TRANSACTION, g_ind.handle, 18, TF_ONE_WAY, &p);
+}
+
+static int is_lte_family(int rat) {
+    return rat == RAT_LTE || rat == RAT_LTE_CA || rat == RAT_NR;
+}
+
+static void ind_mobile_link(int data_changed) {
+    struct pb p;
+    int active = g_state == 10 && g_data_active;
+
+    if (!g_hidl14 || !g_ind.valid) return;
+    if (data_changed) {
+        pb_init(&p, 2048, 24);
+        pb_cstr(&p, TOK_IND_14);
+        pb_i32(&p, 0);
+        pb_setup_14(&p, 1, active, 0);
+        send_txn(BC_TRANSACTION, g_ind.handle, IND_DATA_CALL_LIST_14, TF_ONE_WAY, &p);
+    }
+    pb_init(&p, 1024, 12);
+    pb_cstr(&p, TOK_IND_14);
+    pb_i32(&p, 0);
+    pb_channels_14(&p, active && is_lte_family(g_rat), g_rat);
+    send_txn(BC_TRANSACTION, g_ind.handle, IND_PHYSICAL_CHANNELS_14, TF_ONE_WAY, &p);
 }
 
 static u32 skip_token(const u8 *d, u32 n) {
@@ -201,22 +257,152 @@ static i32 rd32(const u8 *d, u32 n, u32 pos) {
 
 static void load_state(void) {
     cfg_load();
-    g_present = cfg_int("sim") != 0;
-    g_up = cfg_int("up") != 0;
-    g_rat = cfg_int("rat");
-    if (g_pref < 0) g_pref = g_rat == 14 ? 9 : 0;
+    g_present = cfg_int("sim") != 0 && (!g_hidl14 || g_sim_power);
+    g_up = cfg_int("up") != 0 && (!g_hidl14 || (g_state == 10 && g_sim_power));
+    g_rat = g_reported_rat >= 0 ? g_reported_rat : cfg_int("rat");
+    if (g_pref < 0) g_pref = is_lte_family(g_rat) ? 9 : 0;
+}
+
+static i32 supported_raf(void) {
+    return (1 << 1) | (1 << 2) | (1 << 3) | (1 << 9) | (1 << 10) | (1 << 11) |
+        (1 << RAT_LTE) | (1 << 15) | (1 << RAT_GSM) | (1 << RAT_TD_SCDMA) | (1 << RAT_LTE_CA) | (1 << RAT_NR);
+}
+
+static i32 preferred_raf(int rat) {
+    i32 gsm = (1 << 1) | (1 << 2) | (1 << RAT_GSM);
+    i32 wcdma = (1 << 3) | (1 << 9) | (1 << 10) | (1 << 11) | (1 << 15);
+    i32 lte = (1 << RAT_LTE) | (1 << RAT_LTE_CA);
+
+    if (rat <= 2 || rat == RAT_GSM) return gsm;
+    if (rat == RAT_TD_SCDMA) return gsm | wcdma | (1 << RAT_TD_SCDMA);
+    if (rat == RAT_NR) return gsm | wcdma | lte | (1 << RAT_NR);
+    if (is_lte_family(rat)) return gsm | wcdma | lte;
+    return gsm | wcdma;
+}
+
+static void respond_new(u32 code, const char *descriptor, i32 serial, i32 error) {
+    struct pb response;
+    i32 *restrictions;
+    int parent;
+
+    if (!g_resp.valid) return;
+    pb_init(&response, 3072, 64);
+    pb_cstr(&response, descriptor);
+    pb_info(&response, serial, error);
+    switch (code) {
+    case 134: pb_empty_struct(&response, 8); break;
+    case 140: if (g_call >= 0) pb_calls(&response, 1); else pb_empty_vec(&response); break;
+    case 142: pb_reg_new(&response, 1, g_up, is_lte_family(g_rat) ? 3 : g_rat); break;
+    case 146: pb_i32(&response, 1); break;
+    case 149: pb_empty_vec(&response); break;
+    case 150: pb_reg_new(&response, 0, g_up, g_rat); break;
+    case 151: pb_card_14(&response, g_present); break;
+    case 152: pb_i32(&response, g_preferred_bitmap); break;
+    case 154: pb_setup_14(&response, 1, g_up && g_data_active, 0); break;
+    case 157:
+        restrictions = aalloc(40);
+        parent = pb_ptr(&response, restrictions, 40, -1, 0);
+        pb_empty_children(&response, parent, 0, 2);
+        pb_i32(&response, 0);
+        break;
+    case 158: pb_signal_14(&response, g_up, g_rat); break;
+    default: break;
+    }
+    send_txn(BC_TRANSACTION, g_resp.handle, code, TF_ONE_WAY, &response);
+}
+
+static void setup_mobile_link(const struct req *request, i32 serial) {
+    const struct bbo *profile = request->n ? request->o[0].b : NULL;
+    i32 types = profile && profile->length == 112 ? rd32((const u8 *)(uptr)profile->buffer, 112, 92) : 0;
+    int cause = (types && !(types & 1)) ? DATA_FAIL_MISSING_APN : 0;
+    int active = g_up && cause == 0;
+    struct pb response;
+
+    if (!g_resp.valid) return;
+    if (active) g_data_active = 1;
+    pb_init(&response, 3072, 64);
+    pb_cstr(&response, TOK_RESP_14);
+    pb_info(&response, serial, g_up ? 0 : 1);
+    pb_setup_14(&response, 0, active, cause);
+    send_txn(BC_TRANSACTION, g_resp.handle, 155, TF_ONE_WAY, &response);
+    LOG(L_INFO, "setupDataCall_1_4: %s", active ? "eth0" : cause ? "APN type unavailable" : "radio unavailable");
+    if (active) ind_mobile_link(1);
+}
+
+static int on_request_new(u32 code, const u8 *data, u32 length, u32 pos, i32 serial, const struct req *request) {
+
+    switch (code) {
+    case 2: respond_new(151, TOK_RESP_14, serial, 0); break;
+    case 10: respond_new(140, TOK_RESP_12, serial, 0); break;
+    case 20: case 155: respond_new(158, TOK_RESP_14, serial, 0); break;
+    case 21: respond_new(142, TOK_RESP_12, serial, 0); break;
+    case 22: respond_new(150, TOK_RESP_14, serial, 0); break;
+    case 55: respond_new(154, TOK_RESP_14, serial, 0); break;
+    case 100: respond_new(149, TOK_RESP_14, serial, 0); break;
+    case 131: respond_new(130, TOK_RESP_11, serial, 6); break;
+    case 132:
+        g_sim_power = rd32(data, length, pos) != 0;
+        if (!g_sim_power) g_data_active = 0;
+        respond_new(131, TOK_RESP_11, serial, 0);
+        ind(19, 0, 0);
+        ind(3, 0, 0);
+        if (!g_sim_power) ind_mobile_link(1);
+        break;
+    case 133: case 137: respond_new(132, TOK_RESP_11, serial, 6); break;
+    case 134: respond_new(133, TOK_RESP_11, serial, 6); break;
+    case 135: respond_new(134, TOK_RESP_11, serial, 6); break;
+    case 136: respond_new(135, TOK_RESP_11, serial, 6); break;
+    case 138:
+        respond(127, serial, 0);
+        if (g_data_active) ind_mobile_link(0);
+        break;
+    case 139: respond_new(138, TOK_RESP_12, serial, 0); break;
+    case 140: respond_new(139, TOK_RESP_12, serial, 0); break;
+    case 28: case 141:
+        g_data_active = g_up;
+        respond(27, serial, g_up ? 0 : 1);
+        break;
+    case 40: case 142:
+        g_data_active = 0;
+        respond(39, serial, 0);
+        ind_mobile_link(1);
+        break;
+    case 143: respond_new(144, TOK_RESP_13, serial, 6); break;
+    case 144: respond_new(145, TOK_RESP_13, serial, 6); break;
+    case 145: respond_new(146, TOK_RESP_13, serial, 0); break;
+    case 146: setup_mobile_link(request, serial); break;
+    case 147: respond(101, serial, 0); break;
+    case 148: respond(116, serial, 0); break;
+    case 149: respond_new(147, TOK_RESP_14, serial, 6); break;
+    case 150: respond_new(148, TOK_RESP_14, serial, 6); break;
+    case 151:
+        if (g_preferred_bitmap < 0) g_preferred_bitmap = preferred_raf(g_rat);
+        respond_new(152, TOK_RESP_14, serial, 0);
+        break;
+    case 152:
+        g_preferred_bitmap = rd32(data, length, pos);
+        respond_new(153, TOK_RESP_14, serial, 0);
+        break;
+    case 153: respond_new(156, TOK_RESP_14, serial, 6); break;
+    case 154: respond_new(157, TOK_RESP_14, serial, 0); break;
+    default: return 0;
+    }
+    return 1;
 }
 
 static void on_request(u32 code, const u8 *d, u32 n, const struct req *r) {
     u32 pos = skip_token(d, n);
-    if (pos + 4 > n) return;
-    i32 serial = rd32(d, n, pos);
-    pos += 4;
     u32 rc = code - 1;
-    i32 err = 0;
+    i32 serial, err = 0;
+    int i;
+
+    if (pos + 4 > n) return;
+    serial = rd32(d, n, pos);
+    pos += 4;
     g_i0 = 0; g_i1 = 0;
-    for (int i = 0; i < 5; i++) g_s[i] = "";
+    for (i = 0; i < 5; i++) g_s[i] = "";
     load_state();
+    if (g_hidl14 && on_request_new(code, d, n, pos, serial, r)) return;
     switch (code) {
     case 3: case 4: case 5: case 6: case 7: case 8: case 9:
         err = 6; g_i0 = -1; break;
@@ -233,7 +419,12 @@ static void on_request(u32 code, const u8 *d, u32 n, const struct req *r) {
         i32 on = rd32(d, n, pos) != 0;
         respond(rc, serial, 0);
         g_state = on ? 10 : 0;
+        if (!on) {
+            g_data_active = 0;
+            g_call = -1;
+        }
         ind(1, 1, g_state);
+        if (!on) ind_mobile_link(1);
         if (on) {
             if (g_present) ind(19, 0, 0);
             ind(3, 0, 0);
@@ -287,7 +478,8 @@ static void on_request(u32 code, const u8 *d, u32 n, const struct req *r) {
     case 105: case 106: case 107: case 108: err = 6; g_i0 = 0; break;
     case 109: case 110: case 111: case 112: err = 6; break;
     case 116: err = 6; break;
-    case 119: case 120: case 121: case 122: case 123: case 124: err = 6; break;
+    case 119: err = g_hidl14 ? 0 : 6; break;
+    case 120: case 121: case 122: case 123: case 124: err = 6; break;
     case 126: g_i0 = 0; break;
     case 130: return;
     default: break;
@@ -296,20 +488,29 @@ static void on_request(u32 code, const u8 *d, u32 n, const struct req *r) {
 }
 
 static int node_kind(const struct btd *tr) {
-    for (int i = 0; i < 3; i++) if (tr->cookie == (u64)(uptr)&g_nodes[i]) return i;
+    int i;
+
+    for (i = 0; i < (int)sizeof g_nodes; i++) if (tr->cookie == (u64)(uptr)&g_nodes[i]) return i;
     return -1;
 }
 
 static void ibase(int kind, u32 code, int oneway) {
-    const char *desc = kind == NODE_RADIO ? D_RADIO : D_SEC;
-    const char *chain[2] = { desc, D_BASE };
+    static const char *const chain_14[] = {
+        D_RADIO_14, "android.hardware.radio@1.3::IRadio", "android.hardware.radio@1.2::IRadio",
+        "android.hardware.radio@1.1::IRadio", D_RADIO, D_BASE
+    };
+    static const char *const chain_config[] = { D_CONFIG_11, D_CONFIG_10, D_BASE };
+    int modern = g_hidl14 && kind == NODE_RADIO;
+    int config = kind == NODE_CONFIG;
+    const char *desc = config ? D_CONFIG_11 : kind == NODE_RADIO ? (modern ? D_RADIO_14 : D_RADIO) : D_SEC;
+    const char *const chain[] = { desc, D_BASE };
     struct pb p;
     switch (code) {
     case IB_PING: case IB_DEBUG: reply_ok_empty(); break;
     case IB_CHAIN:
         pb_init(&p, 512, 8);
         pb_i32(&p, 0);
-        pb_string_vec(&p, chain, 2);
+        pb_string_vec(&p, config ? chain_config : modern ? chain_14 : chain, config ? 3 : modern ? 6 : 2);
         send_txn(BC_REPLY, 0, 0, 0, &p);
         break;
     case IB_DESCRIPTOR:
@@ -346,23 +547,100 @@ static void set_response_functions(const struct req *r) {
     ind(1, 1, g_state);
 }
 
+static void pb_sim_slot_status(struct pb *p) {
+    struct hstr *slots = aalloc(16);
+    u8 *slot = aalloc(48);
+    int present = cfg_int("sim") != 0;
+    const char *iccid = present ? cfg("iccid") : "";
+    const char *atr = present ? "3B00" : "";
+    char *atr_bytes, *iccid_bytes;
+    int vector_parent, slot_parent;
+
+    slots->ptr = (u64)(uptr)slot;
+    slots->size = 1;
+    ((i32 *)slot)[0] = present;
+    ((i32 *)slot)[1] = 1;
+    hs_set(slot, 8, atr, &atr_bytes);
+    hs_set(slot, 32, iccid, &iccid_bytes);
+    vector_parent = pb_ptr(p, slots, 16, -1, 0);
+    slot_parent = pb_ptr(p, slot, 48, vector_parent, 0);
+    pb_ptr(p, atr_bytes, strlen(atr) + 1, slot_parent, 8);
+    pb_ptr(p, iccid_bytes, strlen(iccid) + 1, slot_parent, 32);
+}
+
+static void pb_phone_capability(struct pb *p) {
+    u8 *capability = aalloc(24);
+    u8 *modems = aalloc(1);
+    struct hstr *modem_list = (struct hstr *)(capability + 8);
+    int parent;
+
+    capability[0] = 1;
+    capability[1] = 1;
+    modem_list->ptr = (u64)(uptr)modems;
+    modem_list->size = 1;
+    parent = pb_ptr(p, capability, 24, -1, 0);
+    pb_ptr(p, modems, 1, parent, 8);
+}
+
+static void on_config_request(u32 code, const u8 *data, u32 length, const struct req *request) {
+    u32 pos = skip_token(data, length);
+    const struct bbo *arg = request->n ? request->o[0].b : NULL;
+    const struct bbo *mapping = request->n > 1 ? request->o[1].b : NULL;
+    struct pb response;
+    i32 serial, error = 0;
+    u8 *modems;
+
+    if (code == 1) {
+        if (request->n >= 2 && request->o[0].type == T_HANDLE && request->o[1].type == T_HANDLE) {
+            peer_set(&g_config_resp, (u32)request->o[0].f->binder);
+        }
+        reply_ok_empty();
+        return;
+    }
+    if (!g_config_resp.valid || pos > length || length - pos < 4) return;
+    serial = rd32(data, length, pos);
+    pos += 4;
+    if (code == 3 && (!arg || arg->length != 16 || !mapping || mapping->length != 4 ||
+        rd32((const u8 *)(uptr)mapping->buffer, 4, 0) != 0)) error = 44;
+    if (code == 5 && (pos >= length || data[pos] != 0)) error = 44;
+    if (code == 6 && (!arg || arg->length != 1 || *(const u8 *)(uptr)arg->buffer != 1)) error = 44;
+
+    pb_init(&response, 1024, 16);
+    pb_cstr(&response, code <= 3 ? TOK_CONFIG_RESP_10 : TOK_CONFIG_RESP_11);
+    pb_info(&response, serial, error);
+    if (code == 2) {
+        cfg_load();
+        pb_sim_slot_status(&response);
+    }
+    if (code == 4) pb_phone_capability(&response);
+    if (code == 7) {
+        modems = aalloc(1);
+        modems[0] = 1;
+        pb_ptr(&response, modems, 1, -1, 0);
+    }
+    send_txn(BC_TRANSACTION, g_config_resp.handle, code - 1, TF_ONE_WAY, &response);
+}
+
 static void handle_txn(const struct btd *tr) {
     int oneway = (tr->flags & TF_ONE_WAY) != 0;
     int kind = node_kind(tr);
     struct req r;
     int bad = req_parse(tr, &r) < 0;
+    u64 buf = tr->buffer;
+
     if (bad || kind < 0) {
         if (!oneway) reply_status(UNKNOWN_TRANSACTION);
     } else if (tr->code >= 0x0f000000u) {
         ibase(kind, tr->code, oneway);
+    } else if (kind == NODE_CONFIG && tr->code >= 1 && tr->code <= 7) {
+        on_config_request(tr->code, (const u8 *)(uptr)tr->buffer, (u32)tr->data_size, &r);
     } else if (kind == NODE_RADIO && tr->code == 1) {
         set_response_functions(&r);
-    } else if (kind == NODE_RADIO && tr->code >= 2 && tr->code <= 130) {
+    } else if (kind == NODE_RADIO && tr->code >= 2 && tr->code <= (g_hidl14 ? 155 : 130)) {
         on_request(tr->code, (const u8 *)(uptr)tr->buffer, (u32)tr->data_size, &r);
     } else if (!oneway) {
         reply_status(UNKNOWN_TRANSACTION);
     }
-    u64 buf = tr->buffer;
     w_cmd(BC_FREE_BUFFER, &buf, 8);
 }
 
@@ -480,10 +758,23 @@ static void cs_connect(void) {
 
 static void cs_line(char *l) {
     u8 d[512];
+    int rat;
+    size_t i = 0;
+    const char *q;
+
     LOG(L_INFO, "command: %.12s", l);
-    if (strncmp(l, "ring ", 5) == 0) {
-        size_t i = 0;
-        for (const char *q = l + 5; *q && i < sizeof g_num - 1; q++) g_num[i++] = *q;
+    if (g_hidl14 && strncmp(l, "rat ", 4) == 0) {
+        rat = parse_int(l + 4);
+        if (rat < 1 || rat > RAT_NR || rat == 18 || rat == g_reported_rat) return;
+        g_reported_rat = rat;
+        g_preferred_bitmap = preferred_raf(rat);
+        load_state();
+        ind(3, 0, 0);
+        ind_mobile_link(0);
+    } else if (strncmp(l, "ring ", 5) == 0) {
+        load_state();
+        if (!g_up) return;
+        for (q = l + 5; *q && i < sizeof g_num - 1; q++) g_num[i++] = *q;
         g_num[i] = 0;
         g_call = 4;
         ind(2, 0, 0);
@@ -513,19 +804,28 @@ static void cs_read(void) {
 }
 
 int main(int argc, char **argv, char **envp) {
+    i32 version[2] = { 0, 0 };
+    u32 zero = 0;
+
     (void)argc; (void)argv; (void)envp;
     g_fd = open("/dev/hwbinder", O_RDWR | O_CLOEXEC | 04000);
     if (g_fd < 0) { LOG(L_ERR, "cannot open /dev/hwbinder"); return 1; }
-    i32 version[2] = { 0, 0 };
     if (ioctl(g_fd, (int)BINDER_VERSION, version) < 0 || version[0] != 8) LOG(L_WARN, "binder protocol version %d (expected 8)", version[0]);
     if (mmap(NULL, 1024 * 1024 - 8192, PROT_READ, MAP_PRIVATE | MAP_NORESERVE, g_fd, 0) == (void *)-1) { LOG(L_ERR, "cannot map the transaction buffer"); return 1; }
-    u32 zero = 0;
     ioctl(g_fd, (int)BINDER_SET_MAX_THREADS, &zero);
     w_cmd(BC_ENTER_LOOPER, NULL, 0);
     rw(NULL, 0, NULL);
     cfg_load();
-    if (!register_retry(NODE_RADIO, "slot1", 240)) { LOG(L_ERR, "android.hardware.radio@1.0::IRadio/slot1 was not accepted by hwservicemanager"); return 1; }
-    LOG(L_INFO, "registered %s/slot1", D_RADIO);
+    g_hidl14 = cfg_int("hidl14") != 0;
+    if (!register_retry(NODE_RADIO, "slot1", 240)) {
+        LOG(L_ERR, "%s/slot1 was not accepted by hwservicemanager", g_hidl14 ? D_RADIO_14 : D_RADIO);
+        return 1;
+    }
+    LOG(L_INFO, "registered %s/slot1", g_hidl14 ? D_RADIO_14 : D_RADIO);
+    if (g_hidl14 && cfg_int("radio_config")) {
+        if (register_retry(NODE_CONFIG, "default", 3)) LOG(L_INFO, "registered %s/default", D_CONFIG_11);
+        else LOG(L_WARN, "%s/default was not accepted by hwservicemanager", D_CONFIG_11);
+    }
     if (cfg_int("secbridge")) {
         if (register_retry(NODE_SEC1, "slot1", 10)) LOG(L_INFO, "registered %s/slot1", D_SEC);
         if (register_retry(NODE_SEC2, "slot2", 10)) LOG(L_INFO, "registered %s/slot2", D_SEC);

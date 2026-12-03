@@ -2031,31 +2031,83 @@ static unsigned nz_pct(const uint8_t *p, size_t n) {
     for (size_t i = 0; i < n; i += 4, seen++) if (p[i] | p[i + 1 < n ? i + 1 : i]) hit++;
     return (unsigned)(hit * 100 / (seen ? seen : 1));
 }
+
+static int present_framebuffer(struct ts *T, const struct ANativeWindowBuffer *b) {
+    static __thread int enabled = -1;
+    static __thread int reported;
+    char property[96];
+    const char *program;
+    int presented;
+
+    if (!(T->caps & AEMU_CAP_PRESENT_FRAMEBUFFER) || !(b->usage_deprecated & 0x1000)) return 0;
+    if (enabled < 0) {
+        program = prog_name();
+        enabled = (!strcmp(program, "/system/bin/surfaceflinger") || !strcmp(program, "surfaceflinger")) &&
+            __system_property_get("ro.aemu.gl_fb_direct", property) > 0 && property[0] == '1';
+    }
+    if (!enabled) return 0;
+    begin(T, OP_PRESENT_FRAMEBUFFER, 8, 8);
+    put32(T, (uint32_t)b->width);
+    put32(T, (uint32_t)b->height);
+    rsync(T);
+    presented = get32v(T) != 0;
+    if (presented && !reported) {
+        LOG("SurfaceFlinger: framebuffer presented directly on the phone's GPU (%dx%d)", b->width, b->height);
+        reported = 1;
+    }
+    return presented;
+}
+
+static EGLBoolean queue_bridge_frame(struct ts *T, struct esurf *s, struct ANativeWindowBuffer *b) {
+    int width = b->width;
+    int height = b->height;
+
+    s->buf = 0;
+    w_queue(s->win, b);
+    win_dequeue(s);
+    if (s->buf && (s->w != width || s->h != height)) {
+        begin(T, OP_SURF_SIZE, 8, 8);
+        put32(T, (uint32_t)s->w);
+        put32(T, (uint32_t)s->h);
+    }
+    return 1;
+}
+
 static EGLBoolean bridge_swap(struct ts *T, struct esurf *s) {
+    struct ANativeWindowBuffer *b;
+    struct meta_note *note;
+    struct fbfmt own;
+    const struct fbfmt *lay;
+    uint32_t w, h, need;
+    uint64_t frame;
+    int hw_fb = 0;
+
     if (s->kind != S_WINDOW) return 1;
     if (s->ewin) return bridge_swap_egl(T, s);
     win_dequeue(s);
     if (!s->buf) { t_err = EGL_BAD_SURFACE; return 0; }
-    struct ANativeWindowBuffer *b = s->buf;
-    uint32_t w = (uint32_t)b->width, h = (uint32_t)b->height, need = w * h * 4;
+    b = s->buf;
+    w = (uint32_t)b->width;
+    h = (uint32_t)b->height;
+    need = w * h * 4;
+    if (present_framebuffer(T, b)) return queue_bridge_frame(T, s, b);
     /* A buffer of the engine's gralloc stays on the host: the frame is copied into the host's buffer of the same
      * number, and the note tells gralloc to fetch it if a program opens the memory (grallocwrap). */
-    struct meta_note *note = meta_note_at(b->handle);
+    note = meta_note_at(b->handle);
     /* (a framebuffer buffer - 6.0's compositor posting to fb0 - is read back: the screen shows fb0's memory) */
     if (note && note->magic == META_NOTE && note->id && !(note->usage & 0x1000 /* GRALLOC_USAGE_HW_FB */) &&
         (b->format == 1 || b->format == 2 || b->format == 4)) {
-        uint64_t frame = ++note->pad[1];
-        begin(T, OP_SWAP_BUF, 32, 32); put32(T, w); put32(T, h); put64(T, note->id); put64(T, note->pad[0]); put64(T, frame);
+        frame = ++note->pad[1];
+        begin(T, OP_SWAP_BUF, 32, 32);
+        put32(T, w);
+        put32(T, h);
+        put64(T, note->id);
+        put64(T, note->pad[0]);
+        put64(T, frame);
         flush(T);
-        s->buf = 0;
-        w_queue(s->win, b);
-        win_dequeue(s);
-        if (s->buf && ((uint32_t)s->w != w || (uint32_t)s->h != h)) { begin(T, OP_SURF_SIZE, 8, 8); put32(T, (uint32_t)s->w); put32(T, (uint32_t)s->h); }
-        return 1;
+        return queue_bridge_frame(T, s, b);
     }
-    struct fbfmt own;
-    int hw_fb = 0;
-    const struct fbfmt *lay = buf_layout(b, &own, &hw_fb);
+    lay = buf_layout(b, &own, &hw_fb);
     {   static int said;
         if (said < 3) { said++; LOG("window buffer %dx%d stride %d format %d usage 0x%x -> %d bpp%s%s", b->width, b->height, b->stride, b->format, b->usage_deprecated, lay ? lay->bpp : 0, hw_fb ? " (framebuffer)" : "", (T->caps & AEMU_CAP_SWAP_FMT) ? ", converted by the host" : ""); }
     }
@@ -2091,11 +2143,7 @@ static EGLBoolean bridge_swap(struct ts *T, struct esurf *s) {
             buf_unlock(b);
         }
     }
-    s->buf = 0;
-    w_queue(s->win, b);
-    win_dequeue(s);
-    if (s->buf && ((uint32_t)s->w != w || (uint32_t)s->h != h)) { begin(T, OP_SURF_SIZE, 8, 8); put32(T, (uint32_t)s->w); put32(T, (uint32_t)s->h); }
-    return 1;
+    return queue_bridge_frame(T, s, b);
 }
 /* A bridged context's window is queued by this driver: the interval goes to the window itself (0: the program does
  * not wait for the display) */
@@ -2437,11 +2485,7 @@ EXPORT EGLBoolean eglDestroySyncKHR(EGLDisplay d, EGLSyncKHR s) {
     return DestroySyncKHR ? DestroySyncKHR(d, s) : 0;
 }
 EXPORT EGLint eglClientWaitSyncKHR(EGLDisplay d, EGLSyncKHR s, EGLint flags, uint64_t timeout) {
-    if (s == BRIDGE_SYNC) {
-        struct ts *T = t_ts;
-        if (T && T->ctx) { begin(T, OP_PING, 0, 0); rsync(T); get32v(T); }
-        return 0x30F6;      /* EGL_CONDITION_SATISFIED_KHR */
-    }
+    if (s == BRIDGE_SYNC) return 0x30F6;
     SSF(EGLint, ClientWaitSyncKHR, (EGLDisplay, EGLSyncKHR, EGLint, uint64_t));
     return ClientWaitSyncKHR ? ClientWaitSyncKHR(d, s, flags, timeout) : 0;
 }

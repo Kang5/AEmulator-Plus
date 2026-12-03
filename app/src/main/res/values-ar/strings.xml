@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">يحتفظ في الذاكرة بآخر 16,000 نداء لجسر GPU مع خطأ GL وحالة كل رسم، ويضيفها إلى تصدير السجلات باسم gl-trace.txt. يبطئ الرسم قليلاً، لذا اتركه مغلقاً عادة. افتح الشاشة التي تُرسم بشكل خاطئ ثم صدّر السجلات. يسري عند التشغيل التالي.</string>
     <string name="vs_folder_share">مشاركة المجلد</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">خصائص إقلاع إضافية</string>
+    <string name="vs_boot_props_sub">سطر واحد لكل key=value، يُمرَّر إلى النظام عند الإقلاع كما يفعل محمّل إقلاع الهاتف (تعتمد عليه MIUI في الاسم والمنطقة والخلفيات والتطبيقات المثبّتة مسبقًا). انسخها من الهاتف الحقيقي بـ getprop، مثل ro.boot.hwc و ro.boot.hwversion و ro.boot.product.hardware.sku. تُطبَّق عند الإقلاع التالي.</string>
+    <string name="vs_wifi_network_n">الشبكة %1$d</string>
+    <string name="vs_wifi_extra_dup">هذا الاسم مستخدم بالفعل في شبكة أخرى</string>
+    <string name="vs_wifi_extra_remove">إزالة</string>
+    <string name="vs_wifi_count">عدد الشبكات</string>
+    <string name="vs_wifi_count_sub">+ يضيف شبكة في النهاية، − يحذف الأخيرة</string>
+    <string name="vs_wifi_security">الأمان</string>
+    <string name="vs_wifi_sec_none">بدون (مفتوحة)</string>
+    <string name="vs_wifi_secure_sub">8–63 حرفًا</string>
+    <string name="vs_wifi_password_need">استخدم 8–63 حرفًا</string>
+    <string name="vs_wifi_auto">الاتصال تلقائيًا</string>
+    <string name="vs_wifi_auto_sub">ينضم إلى الشبكة الأولى عند الإقلاع. عند الإيقاف: تبدأ الآلة الافتراضية بلا Wi-Fi (بلا إنترنت) حتى تنضم إلى شبكة من إعداداتها. تُطبَّق تغييرات الشبكات أثناء تشغيل الآلة.</string>
+    <string name="vs_wifi_speed">حد السرعة</string>
+    <string name="vs_wifi_speed_hint">مثل 50</string>
+    <string name="vs_wifi_speed_none">بلا حد</string>
+    <string name="vs_wifi_speed_set">سرعة الارتباط %1$s</string>
+    <string name="vs_wifi_speed_error">أدخل رقمًا (حتى 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">هذا تحديث A/B (payload.bin). لإعادة بناء صورة %1$s القديمة يحتاج التطبيق إلى البرنامج الثابت الكامل الذي استُوردت منه هذه الآلة (ملف OTA أو payload.bin). يُقرأ فقط، ويحتاج مساحة خالية أثناء التحديث.</string>
+    <string name="vs_ota_pick_base">اختيار البرنامج الثابت الأساسي…</string>
+    <string name="vs_ota_base_chosen">تم اختيار البرنامج الثابت الأساسي (اضغط للتغيير)</string>
+    <string name="vs_wifi_band">نطاق التردد</string>
+    <string name="vs_wifi_standard">معيار Wi-Fi</string>
+    <string name="ota_auto_title">تحديث النظام</string>
+    <string name="ota_auto_preparing">فحص حزمة التحديث…</string>
+    <string name="ota_auto_working">تثبيت التحديث… %1$s</string>
+    <string name="ota_auto_failed_title">تعذّر تثبيت التحديث</string>
+    <string name="ota_auto_failed">%1$s\n\nلم يتغيّر النظام.</string>
+    <string name="ota_auto_boot">تشغيل النظام</string>
+    <string name="ota_auto_recovery">فتح وضع الاسترداد</string>
+    <string name="th_brand_other">علامات تجارية أخرى</string>
+    <string name="sk_dpi">الكثافة (dpi)</string>
+    <string name="sk_dpi_sub">فارغ = تلقائي: الهاتف الحقيقي الذي يحمل هذا الاسم، وإلا تقدير من الحجم.</string>
+    <string name="sk_dpi_auto">فارغ = تلقائي (%1$d dpi لهذا الحجم).</string>
+    <string name="sk_cutout">فتحة الكاميرا</string>
+    <string name="sk_cutout_none">بدون</string>
+    <string name="sk_cutout_notch">نوتش (iPhone X)</string>
+    <string name="sk_cutout_punch_center">ثقب مركزي (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">ثقب يسار (Galaxy S10)</string>
+    <string name="sk_cutout_drop">نوتش قطري</string>
+    <string name="sk_overlay_pick">صورة تراكب…</string>
+    <string name="sk_overlay_remove">إزالة التراكب</string>
+    <string name="sk_overlay_note">صورة PNG بمناطق شفافة، تُمدَّد فوق شاشة النظام لهذا الشكل وتُرسم بعد الفتحة. مجرد رسم: النظام ما زال يرى الشاشة كاملة.</string>
+    <string name="nav_dock">تثبيت شريط الأزرار العائم</string>
+    <string name="vs_sec_emulation">المحاكاة</string>
+    <string name="vs_sec_memory">الذاكرة</string>
+    <string name="vs_sec_os_behavior">سلوك النظام</string>
+    <string name="vs_sec_hardware">العتاد</string>
+    <string name="vs_sec_os_image">صورة النظام</string>
+    <string name="vs_sec_input">الإدخال</string>
+    <string name="vs_sec_debug">التصحيح</string>
+    <string name="vs_vpn">تطبيقات VPN</string>
+    <string name="vs_vpn_sub">يسمح لتطبيق VPN داخل النظام بإنشاء نفقها. أثناء عمل النفق يمر TCP و UDP و DNS (IPv4 و IPv6) عبره. يُعطَّل أثناء تشغيل مصحح HTTP. يُطبَّق عند التشغيل الكامل التالي.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">تلقائي</string>
+
+    <string name="setting_btn_export">تصدير…</string>
+
+    <string name="setting_btn_import">استيراد…</string>
+
+    <string name="setting_btn_browse">استعراض…</string>
+
+    <string name="setting_btn_reset">إعادة تعيين…</string>
+
+    <string name="vm_export_sub">احفظ هذه الآلة الافتراضية في ملف ‎.aessvm‎ يمكنك نسخه احتياطيًا أو نقله إلى جهاز آخر. أنت تختار ما إذا كنت تريد تضمين النظام وإعدادات الآلة وبيانات المستخدم.</string>
+
+    <string name="vm_import_settings_sub">حمّل إعدادات الآلة الافتراضية من ملف ‎.aessvm‎ إلى هذه الآلة. لا يتغير النظام الثابت ولا بيانات هذه الآلة.</string>
+
+    <string name="vmf_browse_sub">تصفح الملفات داخل هذه الآلة الافتراضية. انسخها إلى جهازك، وأضف ملفات منه، وأنشئ أو أعد تسمية أو احذف ملفات ومجلدات.</string>
+
+    <string name="vm_reset_sub">يحذف نهائيًا تطبيقات الضيف والحسابات والإعدادات والبيانات الداخلية (‎/data‎ و‎/cache‎). يبقى النظام الثابت وإعدادات الآلة ومجلد بطاقة SD المشترك. أوقف الآلة أولًا.</string>
+
+    <string name="vmf_import_host">استيراد ملفات من الجهاز</string>
+
+    <string name="vmf_importing">جارٍ استيراد الملفات…</string>
+
+    <string name="vmf_import_destination">تُنسخ الملفات إلى الآلة في ‎/data/local/tmp‎. أوقف كل الآلات العاملة أولًا.</string>
+
+    <string name="vmf_import_done">تم استيراد %1$d ملفًا.</string>
+
+    <string name="vs_skin">شكل الشاشة</string>
+
+    <string name="vs_skin_default">الشكل الافتراضي: %1$s</string>
+
+    <string name="vs_skin_size">شاشة الضيف الافتراضية: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">دقة الشكل (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">دقة الشكل (لا يحدد هذا الشكل أي دقة)</string>
+
+    <string name="th_vm_title">شكل لهذه الآلة</string>
+
+    <string name="th_vm_sub">اختر شكل جهاز لهذه الآلة فقط، أو اترك الشكل الافتراضي. الشكل يضبط شاشة الضيف على دقة الهاتف أو الجهاز اللوحي الذي يمثله.</string>
+
+    <string name="th_vm_default">الشكل الافتراضي</string>
+
+    <string name="th_vm_default_sub">الآن: %1$s (مختار في إعدادات التطبيق)</string>
+
+    <string name="th_default_hint">هذا هو الشكل الافتراضي لكل الآلات؛ يمكن لكل آلة أن تلبس شكلها الخاص في إعداداتها. كل شكل يذكر حجم شاشة الضيف للجهاز الحقيقي الذي يمثله.</string>
+
+    <string name="vi_mouse">الفأرة</string>
+
+    <string name="vi_mouse_sub">لوحة لمس محاكاة تحل محل شاشة اللمس: تصبح الشاشة لوحة الفأرة. يسري عند الإقلاع الكامل التالي.</string>
+
+    <string name="vi_keyboard_sub">لوحة مفاتيح عتادية محاكاة وزر لوحة مفاتيح (أو المفاتيح التي يرسمها الشكل). يبقى اللمس والفأرة كما هما. يسري عند الإقلاع الكامل التالي.</string>
+
+    <string name="sk_key_mode">تبديل وضع العرض</string>
+
+    <string name="sk_key_mode_short">الوضع</string>
+
+    <string name="sk_key_spen">مفتاح S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">زر S-Pen الجانبي</string>
+
+    <string name="sk_key_spen_button_short">زر القلم</string>
+
+    <string name="sk_keys_keyboard">مفاتيح لوحة المفاتيح</string>
+
+    <string name="sk_keys_keypad">مفاتيح لوحة الأرقام</string>
+
+    <string name="sk_keys_gamepad">مفاتيح ذراع التحكم (Xperia Play)</string>
+
+    <string name="sk_keys_back">رجوع</string>
+
+    <string name="sk_mode_n">الوضع %1$d</string>
+
+    <string name="sk_mode_add">إضافة وضع عرض ثانٍ</string>
+
+    <string name="sk_mode_remove">إزالة وضع العرض الثاني</string>
+
+    <string name="sk_pad_sub">اختر مفتاحًا، ثم اسحب المربع الأصفر إليه في الصورة. يعمل أثناء تشغيل طريقة الإدخال تلك في إعدادات الآلة؛ ولا تُفتح نافذته العائمة.</string>
+
+    <string name="sk_help">مساعدة</string>
+
+    <string name="sk_help_next">التالي</string>
+
+    <string name="sk_help_done">تم</string>
+
+    <string name="sk_help_skip">تخطٍّ</string>
+
+    <string name="sk_help_page">%1$d من %2$d</string>
+
+    <string name="sk_help_1_t">١. أضف صورة الهاتف</string>
+
+    <string name="sk_help_2_t">٢. اضبط الشاشة</string>
+
+    <string name="sk_help_3_t">٣. الدقة والكثافة</string>
+
+    <string name="sk_help_4_t">٤. مفاتيح على الصورة</string>
+
+    <string name="sk_help_5_t">٥. LED والقطع والنمط</string>
+
+    <string name="sk_help_6_t">٦. وضع العرض الثاني (اختياري)</string>
+
+    <string name="sk_help_1">اضغط "إضافة PNG جديد" (أسفل يمين) واختر صورة هاتف. صورة PNG بشاشة شفافة هي الأفضل. يحاول التطبيق إيجاد الشاشة بنفسه.</string>
+
+    <string name="sk_help_2">المنطقة الزرقاء هي مكان عرض شاشة الضيف. اسحبها لتحريكها، واسحب نقطة بيضاء في زاوية لتغيير حجمها. "إيجاد الشاشة تلقائيًا" في قائمة ⋮ يحاول مرة أخرى.</string>
+
+    <string name="sk_help_3">اضغط "اختيار الدقة" (أسفل يسار) لضبط حجم الشاشة وdpi التي كان عليها الهاتف في الصورة. تحتفظ المنطقة الزرقاء بهذا الشكل أثناء تغيير الحجم. اترك dpi فارغًا لقيمة تلقائية.</string>
+
+    <string name="fb_title_save">الحفظ في مجلد</string>
+
+    <string name="fb_file_name">اسم الملف</string>
+
+    <string name="fb_replace_title">استبدال الملف؟</string>
+
+    <string name="fb_replace_text">%1$s موجود بالفعل في هذا المجلد. هل تريد استبداله؟</string>
+
+    <string name="fb_replace">استبدال</string>
+
+    <string name="fb_not_writable">لا يمكن الكتابة في هذا المجلد. اختر مجلدًا آخر.</string>
+
+    <string name="fb_search_truncated">تُعرض أول %1$d نتائج. اكتب جزءًا أكبر من الاسم لتضييق البحث.</string>
+
+    <string name="m_install_app">تثبيت تطبيق من الهاتف…</string>
+
+    <string name="m_install_app_sub">انسخ APK لتطبيق مثبت بالفعل على هذا الهاتف إلى النظام وقم بتثبيته.</string>
+
+    <string name="m_install_app_title">اختر تطبيقًا من هذا الهاتف</string>
+
+    <string name="m_install_app_search">البحث في التطبيقات</string>
+
+    <string name="m_install_app_empty">لم يتم العثور على تطبيقات</string>
+
+    <string name="m_install_app_done">تم تثبيت %1$s</string>
+
+    <string name="m_install_app_start">جارٍ تثبيت %1$s…</string>
+
+    <string name="m_install_app_no_apk">لا يمكن قراءة APK هذا التطبيق</string>
+
+    <string name="m_install_obb">جارٍ نسخ بيانات اللعبة…</string>
+
+    <string name="m_install_bundle_empty">لم يتم العثور على APK قابل للتثبيت في هذا الملف</string>
+
+    <string name="m_install_bundle_needs_api21">هذا الملف مقسم إلى عدة APK، وتتطلب Android 5.0 أو أحدث</string>
+
+    <string name="m_install_abi_hint">مكتبات التطبيق الأصلية (%1$s) لا تطابق هذا النظام، لذا قد لا يعمل.</string>
+
+    <string name="catalog_search">ابحث عن ROM</string>
+
+    <string name="catalog_search_hint">الاسم، الإصدار، المؤلف، الوصف</string>
+
+    <string name="catalog_search_close">إغلاق البحث</string>
+
+    <string name="catalog_search_clear">مسح البحث</string>
+
+    <string name="catalog_search_empty">لا توجد ROM تطابق بحثك.</string>
+
+    <string name="vmf_add_from_device">إضافة ملف من الجهاز</string>
+
+    <string name="vmf_replace_from_device">استبدال من الجهاز</string>
+
+    <string name="vmf_replace_confirm_title">استبدال الملف؟</string>
+
+    <string name="vmf_replace_confirm">استبدال «%1$s» في الآلة بـ «%2$s» من الجهاز؟ سيضيع المحتوى القديم.</string>
+
+    <string name="vmf_result_added">تمت الإضافة: %1$d. الاسم المشغول أخذ رقمًا.</string>
+
+    <string name="vmf_result_replaced">تم استبدال «%1$s».</string>
+
+    <string name="vmf_working_add">جارٍ الإضافة…</string>
+
+    <string name="vmf_working_replace">جارٍ الاستبدال…</string>
+
+    <string name="sk_help_6">من قائمة ⋮ يمنح «إضافة وضع عرض ثانٍ» الشكل مظهرًا آخر، مثل لوحة مفاتيح مسحوبة أو جهاز قابل للطي مفتوح. بدّل بين الوضع 1 والوضع 2 بالشرائح لتحرير كل منهما، وأضف مفتاح «تبديل وضع العرض» لكل منهما ليتمكن الجهاز من التبديل. اضغط حفظ عند الانتهاء. هذه المساعدة دائمًا خلف ? في الأعلى.</string>
+
+    <string name="vmf_replace_not_file">يمكن استبدال ملف عادي فقط.</string>
+
+    <string name="vi_xperia_play_sub">يسجل مفتاح المنزلق في Xperia Play داخل الضيف ويضيف زرًا في شريط التنقل يخرج لوحة المفاتيح ويُدخلها. أثناء خروجها ترسل ذراع تحكم عائمة مفاتيحها إلى الضيف ويرى النظام المنزلق مفتوحًا (فيُتجاوَز قفل الشاشة). لا تُحاكى لوحات اللمس التناظرية. لآلة R800 فقط؛ تحتاج إعادة تشغيل كاملة.</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d نتيجة</item>
+        <item quantity="other">%d نتيجة</item>
+    </plurals>
+
+    <string name="sk_help_4">من قائمة ⋮ اختر "إضافة مفتاح عتادي": Back أو Home أو مفتاح لوحة مفاتيح أو لوحة أرقام أو ذراع تحكم أو مفتاح S-Pen. يظهر مربع أصفر تحت الشاشة: اسحبه إلى الزر في الصورة وغيّر حجمه. لمس ذلك الموضع في الآلة يضغط المفتاح، ولا تظهر نافذته العائمة. اضغط مربعًا لتحديده، ثم "إزالة المفتاح المحدد" لحذفه.</string>
+
+    <string name="sk_help_5">اسحب نقطة LED الحمراء إلى مكان ضوء الإشعارات في الهاتف. أيقونة المنزلقات (أسفل يمين) تفتح الألوان وزوايا الشاشة وفتحة الكاميرا وصورة تراكب.</string>
+
+    <string name="vi_xperia_play">منزلق وذراع تحكم Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">اسحب ذراع تحكم Xperia Play للخارج</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">مُصيِّر Vulkan</string>
+    <string name="vs_vulkan_sub">يمنح أنظمة Android 7.0+ بنظام 64 بت (الضيف) برنامج تشغيل Vulkan 1.0 يعمل على وحدة معالجة الرسومات في الهاتف. تجريبي: لم يُختبر بعد على هاتف حقيقي. يسري عند التشغيل التالي.</string>
+    <string name="vs_wifi_emulated_ssid_sub">حتى 32 وحدة UTF-16، أو 96 بايت UTF-8 لبعض أسماء Unicode</string>
+    <string name="m_sms_sender_hint">أدخل رقم هاتف أو اسم مُرسِل. الأسماء التي تتجاوز حدود المودم تذهب مباشرة إلى صندوق وارد الضيف.</string>
+    <string name="m_sms_inbox_saved">أُضيفت الرسالة النصية إلى صندوق وارد الضيف</string>
 </resources>

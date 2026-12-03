@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad kiri</string>
     <string name="nav_right">D-pad kanan</string>
     <string name="nav_center">D-pad tengah</string>
+    <string name="nav_call">Panggil</string>
+    <string name="nav_end_call">Akhiri panggilan</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Geser pada lingkaran di atas bilah navigasi untuk menggulir; ketuk untuk memilih.</string>
     <string name="nav_dpad_mode">Mode tombol panah</string>

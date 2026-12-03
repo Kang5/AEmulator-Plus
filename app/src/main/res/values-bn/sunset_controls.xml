@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad বাঁ</string>
     <string name="nav_right">D-pad ডান</string>
     <string name="nav_center">D-pad মাঝ</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">ট্র্যাকবল</string>
     <string name="nav_trackball_sub">ঘোরাতে নেভিগেশন বারের ওপরের বৃত্তে সোয়াইপ করুন; নির্বাচন করতে ট্যাপ করুন।</string>
     <string name="nav_dpad_mode">অ্যারো-কী মোড</string>

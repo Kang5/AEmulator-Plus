@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad trái</string>
     <string name="nav_right">D-pad phải</string>
     <string name="nav_center">D-pad giữa</string>
+    <string name="nav_call">Gọi</string>
+    <string name="nav_end_call">Kết thúc cuộc gọi</string>
     <string name="nav_trackball">Bi xoay (trackball)</string>
     <string name="nav_trackball_sub">Vuốt trên vòng tròn phía trên thanh điều hướng để lăn; chạm để chọn.</string>
     <string name="nav_dpad_mode">Chế độ phím mũi tên</string>

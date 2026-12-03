@@ -589,4 +589,265 @@
     <string name="vs_gl_trace_sub">Эстутумда GPU-көпүрөсүнүн акыркы 16 000 чакыруусун GL катасы жана ар бир тартуу абалы менен кармайт жана аларды журнал экспортуна gl-trace.txt катары кошот. Тартууну бир аз жайлатат, ошондуктан адатта өчүк калтырыңыз. Туура эмес тартылган экранды ачыңыз, анан журналдарды экспорттоңуз. Кийинки иштетүүдө күчүнө кирет.</string>
     <string name="vs_folder_share">Папканы бөлүшүү</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Кошумча жүктөө касиеттери</string>
+    <string name="vs_boot_props_sub">Ар бир сапта бир key=value, телефондун bootloader\'ы сыяктуу жүктөөдө системага берилет (MIUI алар боюнча ат, аймак, обоилор жана алдын ала орнотулган колдонмолорду тандайт). Аларды чыныгы телефондон getprop менен көчүрүңүз, мис. ro.boot.hwc, ro.boot.hwversion жана ro.boot.product.hardware.sku. Кийинки жүктөөдө колдонулат.</string>
+    <string name="vs_wifi_network_n">Тармак %1$d</string>
+    <string name="vs_wifi_extra_dup">Бул ат башка тармак тарабынан мурунтан колдонулуп жатат</string>
+    <string name="vs_wifi_extra_remove">Алып салуу</string>
+    <string name="vs_wifi_count">Тармактардын саны</string>
+    <string name="vs_wifi_count_sub">+ аягына тармак кошот, − акыркысын алып салат</string>
+    <string name="vs_wifi_security">Коопсуздук</string>
+    <string name="vs_wifi_sec_none">Жок (ачык)</string>
+    <string name="vs_wifi_secure_sub">8–63 белги</string>
+    <string name="vs_wifi_password_need">8–63 белгини колдонуңуз</string>
+    <string name="vs_wifi_auto">Автоматтык туташуу</string>
+    <string name="vs_wifi_auto_sub">Жүктөөдө биринчи тармакка кошулат. Өчүк: VM өз жөндөөлөрүндө тармакка кошулганга чейин Wi-Fi жок (интернет жок) башталат. Тармактардын өзгөртүүлөрү VM иштеп турганда колдонулат.</string>
+    <string name="vs_wifi_speed">Ылдамдык чеги</string>
+    <string name="vs_wifi_speed_hint">мис. 50</string>
+    <string name="vs_wifi_speed_none">Чек жок</string>
+    <string name="vs_wifi_speed_set">Байланыш ылдамдыгы %1$s</string>
+    <string name="vs_wifi_speed_error">Сан жазыңыз (2000 Gbps чейин)</string>
+    <string name="vs_ota_needs_base">Бул A/B жаңыртуусу (payload.bin). Эски %1$s образын кайра куруу үчүн колдонмого ушул VM импортталган толук firmware керек (анын OTA zip же payload.bin). Ал тек окулат жана жаңыртуу учурунда бош орун талап кылат.</string>
+    <string name="vs_ota_pick_base">Негизги firmware танда…</string>
+    <string name="vs_ota_base_chosen">Негизги firmware тандалды (өзгөртүү үчүн басыңыз)</string>
+    <string name="vs_wifi_band">Жыштык диапазону</string>
+    <string name="vs_wifi_standard">Wi-Fi стандарты</string>
+    <string name="ota_auto_title">Системаны жаңыртуу</string>
+    <string name="ota_auto_preparing">Жаңыртуу пакети текшерилүүдө…</string>
+    <string name="ota_auto_working">Жаңыртуу орнотулууда… %1$s</string>
+    <string name="ota_auto_failed_title">Жаңыртууну орнотуу мүмкін болбоду</string>
+    <string name="ota_auto_failed">%1$s\n\nСистема өзгөрүүсүз калды.</string>
+    <string name="ota_auto_boot">Системаны баштоо</string>
+    <string name="ota_auto_recovery">Recovery ачуу</string>
+    <string name="th_brand_other">Башка бренддер</string>
+    <string name="sk_dpi">Тыгыздык (dpi)</string>
+    <string name="sk_dpi_sub">Бош = автоматтык: ушул skin аталган чыныгы телефон, болбосо өлчөмдөн болжолдоо.</string>
+    <string name="sk_dpi_auto">Бош = автоматтык (бул өлчөм үчүн %1$d dpi).</string>
+    <string name="sk_cutout">Камера кесүүсү</string>
+    <string name="sk_cutout_none">Жок</string>
+    <string name="sk_cutout_notch">Оюк (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Ортодо тешик (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Сол жакта тешик (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Тамчы оюгу</string>
+    <string name="sk_overlay_pick">Катмар сүрөтү…</string>
+    <string name="sk_overlay_remove">Катмарды алып салуу</string>
+    <string name="sk_overlay_note">Тунук бөлүктөрү бар PNG, ушул skinдин система экранына созулуп, кесүүдөн кийин тартылат. Жөн гана сүрөт: система дагы эле бүт экранды көрөт.</string>
+    <string name="nav_dock">Каалгыма батырмалар тилкесин бекитүү</string>
+    <string name="vs_sec_emulation">Эмуляция</string>
+    <string name="vs_sec_memory">Эстутум</string>
+    <string name="vs_sec_os_behavior">ОС жүрүм-туруму</string>
+    <string name="vs_sec_hardware">Аппараттык камсыздоо</string>
+    <string name="vs_sec_os_image">ОС образы</string>
+    <string name="vs_sec_input">Киргизүү</string>
+    <string name="vs_sec_debug">Дебаг</string>
+    <string name="vs_vpn">VPN колдонмолору</string>
+    <string name="vs_vpn_sub">Системанын ичиндеги VPN колдонмосуна өз туннелин түзүүгө уруксат берет. Туннел иштеп турганда TCP, UDP жана DNS (IPv4 жана IPv6) анын аркылуу өтөт. HTTP дебаггери күйүп турганда өчүк. Кийинки толук баштоодо колдонулат.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Автоматтык</string>
+
+    <string name="setting_btn_export">Экспорттоо…</string>
+
+    <string name="setting_btn_import">Импорттоо…</string>
+
+    <string name="setting_btn_browse">Көрүү…</string>
+
+    <string name="setting_btn_reset">Калыбына келтирүү…</string>
+
+    <string name="vm_export_sub">Бул VMди камдык көчүрмө катары сактоого же башка түзмөккө өткөрүүгө боло турган ‎.aessvm‎ файлы катары сактаңыз. Системаны, VM жөндөөлөрүн жана колдонуучу маалыматтарын кошууну өзүңүз чечесиз.</string>
+
+    <string name="vm_import_settings_sub">Бул VMдин жөндөөлөрүн ‎.aessvm‎ файлынан ушул VMге жүктөңүз. Бул VMдин прошивкасы жана маалыматтары өзгөрбөйт.</string>
+
+    <string name="vmf_browse_sub">Бул VMдин ичиндеги файлдарды караңыз. Аларды түзмөгүңүзгө көчүрүңүз, түзмөктөн файл кошуңуз жана файлдар менен папкаларды түзүңүз, атын өзгөртүңүз же өчүрүңүз.</string>
+
+    <string name="vm_reset_sub">Конок колдонмолорун, аккаунттарын, жөндөөлөрүн жана ички маалыматтарын (‎/data‎ жана ‎/cache‎) биротоло жок кылат. Прошивка, VM жөндөөлөрү жана жалпы SD карта папкасы калат. Адегенде VMди өчүрүңүз.</string>
+
+    <string name="vmf_import_host">Түзмөктөн файлдарды импорттоо</string>
+
+    <string name="vmf_importing">Файлдар импорттолууда…</string>
+
+    <string name="vmf_import_destination">Файлдар VM ичиндеги ‎/data/local/tmp‎ ге көчүрүлөт. Адегенде бардык иштеп жаткан VMдерди токтотуңуз.</string>
+
+    <string name="vmf_import_done">%1$d файл импорттолду.</string>
+
+    <string name="vs_skin">Экран скини</string>
+
+    <string name="vs_skin_default">Демейки скин: %1$s</string>
+
+    <string name="vs_skin_size">Конок экраны демейки: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Скиндин чечилиши (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Скиндин чечилиши (бул скин көрсөтпөйт)</string>
+
+    <string name="th_vm_title">Бул VM үчүн скин</string>
+
+    <string name="th_vm_sub">Ушул VM үчүн гана түзмөк скинин тандаңыз же демейки скинди калтырыңыз. Скин конок экранын көрсөтүлүп жаткан телефон же планшеттин чечилишине коёт.</string>
+
+    <string name="th_vm_default">Демейки скин</string>
+
+    <string name="th_vm_default_sub">Азыр: %1$s (колдонмо жөндөөлөрүндө тандалган)</string>
+
+    <string name="th_default_hint">Бул ар бир VMдин демейки скини; VM өз жөндөөлөрүндө өз скинин кийиши мүмкүн. Ар бир скин көрсөтүлүп жаткан чыныгы түзмөктүн конок экранынын өлчөмүн көрсөтөт.</string>
+
+    <string name="vi_mouse">Чычкан</string>
+
+    <string name="vi_mouse_sub">Эмуляцияланган тачпад сенсордук экранды алмаштырат: экран чычкан килемчесине айланат. Кийинки толук жүктөөдө колдонулат.</string>
+
+    <string name="vi_keyboard_sub">Эмуляцияланган аппараттык клавиатура жана клавиатура баскычы (же скин тарткан баскычтар). Сенсор жана чычкан ошондой эле калат. Кийинки толук жүктөөдө колдонулат.</string>
+
+    <string name="sk_key_mode">Дисплей режимин алмаштыруу</string>
+
+    <string name="sk_key_mode_short">Режим</string>
+
+    <string name="sk_key_spen">S-Pen которгуч</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen каптал баскычы</string>
+
+    <string name="sk_key_spen_button_short">Калем баскычы</string>
+
+    <string name="sk_keys_keyboard">Клавиатура баскычтары</string>
+
+    <string name="sk_keys_keypad">Сандык клавиатура баскычтары</string>
+
+    <string name="sk_keys_gamepad">Оюн пультунун баскычтары (Xperia Play)</string>
+
+    <string name="sk_keys_back">Артка</string>
+
+    <string name="sk_mode_n">Режим %1$d</string>
+
+    <string name="sk_mode_add">Экинчи дисплей режимин кошуу</string>
+
+    <string name="sk_mode_remove">Экинчи дисплей режимин өчүрүү</string>
+
+    <string name="sk_pad_sub">Баскычты тандап, сүрөттө сары кутуну ошого сүйрөңүз. Бул киргизүү ыкмасы түзмөктүн жөндөөлөрүндө күйгүзүлгөн учурда иштейт; анын калкыган терезеси ачылбайт.</string>
+
+    <string name="sk_help">Жардам</string>
+
+    <string name="sk_help_next">Кийинки</string>
+
+    <string name="sk_help_done">Бүттү</string>
+
+    <string name="sk_help_skip">Өткөрүп жиберүү</string>
+
+    <string name="sk_help_page">%1$d / %2$d</string>
+
+    <string name="sk_help_1_t">1. Телефон сүрөтүн кошуңуз</string>
+
+    <string name="sk_help_2_t">2. Экранды тууралаңыз</string>
+
+    <string name="sk_help_3_t">3. Чечилиш жана тыгыздык</string>
+
+    <string name="sk_help_4_t">4. Сүрөттөгү баскычтар</string>
+
+    <string name="sk_help_5_t">5. LED, кыркы жана стиль</string>
+
+    <string name="sk_help_6_t">6. Экинчи дисплей режими (милдеттүү эмес)</string>
+
+    <string name="sk_help_1">"Жаңы PNG кошуу" (төмөн оң жакта) басып, телефон сүрөтүн тандаңыз. Тунук экрандуу PNG эң жакшы. Колдонмо экранды өзү табууга аракет кылат.</string>
+
+    <string name="sk_help_2">Көк аймак конок экраны көрсөтүлүүчү жер. Жылдыруу үчүн сүйрөңүз, өлчөмүн өзгөртүү үчүн бурчтагы ак чекитти сүйрөңүз. ⋮ менюсундагы "Экранды автоматтык табуу" кайра аракет кылат.</string>
+
+    <string name="sk_help_3">"Чечилишти тандоо" (төмөн сол жакта) басып, сүрөттөгү телефондун экран өлчөмү менен dpi син коюңуз. Көк аймак өлчөмдү өзгөрткөндө бул форманы сактайт. Автоматтык маани үчүн dpi бош калтырыңыз.</string>
+
+    <string name="fb_title_save">Папкага сактоо</string>
+
+    <string name="fb_file_name">Файлдын аты</string>
+
+    <string name="fb_replace_title">Файл алмаштырылсынбы?</string>
+
+    <string name="fb_replace_text">%1$s бул папкада мурун эле бар. Алмаштырылсынбы?</string>
+
+    <string name="fb_replace">Алмаштыруу</string>
+
+    <string name="fb_not_writable">Бул папкага жазуу мүмкүн эмес. Башкасын тандаңыз.</string>
+
+    <string name="fb_search_truncated">Алгачкы %1$d дал келүү көрсөтүлүүдө. Издөөнү тарытуу үчүн аттын көбүрөөк бөлүгүн жазыңыз.</string>
+
+    <string name="m_install_app">Телефондон колдонмо орнотуу…</string>
+
+    <string name="m_install_app_sub">Бул телефонго мурун орнотулган колдонмонун APKсын системага көчүрүп, орнотуңуз.</string>
+
+    <string name="m_install_app_title">Бул телефондон колдонмо тандаңыз</string>
+
+    <string name="m_install_app_search">Колдонмолорду издөө</string>
+
+    <string name="m_install_app_empty">Колдонмолор табылган жок</string>
+
+    <string name="m_install_app_done">%1$s орнотулду</string>
+
+    <string name="m_install_app_start">%1$s орнотулууда…</string>
+
+    <string name="m_install_app_no_apk">Бул колдонмонун APKсы окулбайт</string>
+
+    <string name="m_install_obb">Оюн маалыматтары көчүрүлүүдө…</string>
+
+    <string name="m_install_bundle_empty">Бул файлда орнотууга боло турган APK жок</string>
+
+    <string name="m_install_bundle_needs_api21">Бул файл бир нече APKга бөлүнгөн жана Android 5.0 же андан жаңыраак керек</string>
+
+    <string name="m_install_abi_hint">Колдонмонун нативдик китепканалары (%1$s) бул системага туура келбейт, ошондуктан иштебеши мүмкүн.</string>
+
+    <string name="catalog_search">ROM издөө</string>
+
+    <string name="catalog_search_hint">Аты, версиясы, автору, сүрөттөмөсү</string>
+
+    <string name="catalog_search_close">Издөөнү жабуу</string>
+
+    <string name="catalog_search_clear">Издөөнү тазалоо</string>
+
+    <string name="catalog_search_empty">Издөөгө туура келген ROM жок.</string>
+
+    <string name="vmf_add_from_device">Түзмөктөн файл кошуу</string>
+
+    <string name="vmf_replace_from_device">Түзмөктөн алмаштыруу</string>
+
+    <string name="vmf_replace_confirm_title">Файл алмаштырылсынбы?</string>
+
+    <string name="vmf_replace_confirm">VMдеги «%1$s» түзмөктөгү «%2$s» менен алмаштырылсынбы? Эски мазмун жоголот.</string>
+
+    <string name="vmf_result_added">Кошулду: %1$d. Ээленген атка сан берилди.</string>
+
+    <string name="vmf_result_replaced">«%1$s» алмаштырылды.</string>
+
+    <string name="vmf_working_add">Кошулууда…</string>
+
+    <string name="vmf_working_replace">Алмаштырылууда…</string>
+
+    <string name="sk_help_6">⋮ менюсундагы "Экинчи дисплей режимин кошуу" скинге башка көрүнүш берет, мисалы, суурулуп чыккан клавиатура же ачылган бүктөлмө түзмөк. Чиптер менен 1 жана 2 режиминин ортосунда которулуп, ар бирин оңдоп, ар бирине "Дисплей режимин алмаштыруу" баскычын кошуңуз, ошондо VM алмаштыра алат. Бүткөндө Сактоо басыңыз. Бул жардам дайыма жогорку ? артында.</string>
+
+    <string name="vmf_replace_not_file">Жөнөкөй файлды гана алмаштырууга болот.</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play сыргыч которгучун конокко каттайт жана навигация тилкесине сандык клавиатураны чыгарып-киргизүүчү баскыч кошот. Чыгарылган абалда калкыган оюн пульту баскычтарын конокко жөнөтөт жана прошивка сыргычты ачык көрөт (экран кулпу скипиет). Аналогдук тачпаддар эмуляцияланбайт. R800 үчүн гана; VMди толук кайра иштетүү керек.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d натыйжа</item>
+        <item quantity="other">%d натыйжа</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ менюсунен "Аппараттык баскыч кошуу" тандаңыз: Back, Home, клавиатура, сандык клавиатура, оюн пульту же S-Pen которгуч. Экрандын астында сары куту чыгат: аны сүрөттөгү баскычка сүйрөп, өлчөмүн өзгөртүңүз. VMде ошол жерди тийүү баскычты басат жана анын калкыган терезеси көрүнбөйт. Тандоо үчүн кутуну таптаңыз, анан "Тандалган баскычты өчүрүү".</string>
+
+    <string name="sk_help_5">Кызыл LED чекитин телефондун эскертүү жарыгы турган жерге сүйрөңүз. Слайдер белгиси (төмөн оң жакта) түстөрдү, экран бурчтарын, камера кыркысын жана катмар сүрөтүн ачат.</string>
+
+    <string name="vi_xperia_play">Xperia Play сыргыч жана оюн пульту</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play оюн пультун сууруу</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan рендерери</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64-биттик конокторго телефондун GPU\'сунда иштеген Vulkan 1.0 драйверин берет. Эксперименталдык: чыныгы телефондо али текшерилген эмес. Кийинки жүргүзүүдө күчүнө кирет.</string>
+    <string name="vs_wifi_emulated_ssid_sub">32 UTF-16 бирдигине чейин же кээ бир Unicode аттары үчүн 96 UTF-8 байт</string>
+    <string name="m_sms_sender_hint">Телефон номерин же жөнөтүүчүнүн атын киргизиңиз. Модемдин чегинен ашкан аттар түз эле коноктун кирүүчү кутусуна түшөт.</string>
+    <string name="m_sms_inbox_saved">SMS коноктун кирүүчү кутусуна кошулду</string>
 </resources>

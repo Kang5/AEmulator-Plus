@@ -195,6 +195,7 @@ object AppPrefs {
         val d = VmSettings()
         return d.copy(
             gpu = p.getBoolean("def_gpu", d.gpu),
+            vulkan = p.getBoolean("def_vulkan", d.vulkan),
             jit = p.getBoolean("def_jit", d.jit),
             netProxy = p.getBoolean("def_proxy", d.netProxy),
             showNavBar = p.getBoolean("def_nav", d.showNavBar),
@@ -212,7 +213,7 @@ object AppPrefs {
     }
 
     fun setDefaults(ctx: Context, s: VmSettings) = sp(ctx).edit()
-        .putBoolean("def_gpu", s.gpu).putBoolean("def_jit", s.jit).putBoolean("def_proxy", s.netProxy)
+        .putBoolean("def_gpu", s.gpu).putBoolean("def_vulkan", s.vulkan).putBoolean("def_jit", s.jit).putBoolean("def_proxy", s.netProxy)
         .putBoolean("def_nav", s.showNavBar).putBoolean("def_awake", s.keepScreenOn).putBoolean("def_led", s.showLed)
         .putString("def_nav_buttons", s.navButtons).putBoolean("def_trackball", s.trackball)
         .putBoolean("def_trackball_dpad", s.trackballDpad).putInt("def_trackball_step", s.trackballStepDp)

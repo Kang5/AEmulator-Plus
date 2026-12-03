@@ -589,4 +589,265 @@
     <string name="vs_gl_trace_sub">Дар ҳофиза 16 000 даъвати охирини пули GPU-ро бо хатои GL ва ҳолати ҳар кашидан нигоҳ медорад ва онҳоро ба содироти журнал ҳамчун gl-trace.txt илова мекунад. Кашиданро каме суст мекунад, бинобар ин одатан хомӯш монед. Экрани бад кашидашударо кушоед, баъд журналҳоро содир кунед. Дар оғозкунии навбатӣ мавриди амал қарор мегирад.</string>
     <string name="vs_folder_share">Мубодилаи ҷузвдон</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Хосиятҳои иловагии боркунӣ</string>
+    <string name="vs_boot_props_sub">Як key=value дар як сатр, ҳангоми боркунӣ ба система дода мешавад, мисли bootloader-и телефон (MIUI ном, минтақа, тасвирҳои замина ва барномаҳои пешакӣ насбшударо аз рӯи онҳо интихоб мекунад). Онҳоро аз телефони воқеӣ бо getprop нусхабардорӣ кунед, мас. ro.boot.hwc, ro.boot.hwversion ва ro.boot.product.hardware.sku. Дар боркунии навбатӣ татбиқ мешавад.</string>
+    <string name="vs_wifi_network_n">Шабака %1$d</string>
+    <string name="vs_wifi_extra_dup">Ин номро шабакаи дигар аллакай истифода мебарад</string>
+    <string name="vs_wifi_extra_remove">Нест кардан</string>
+    <string name="vs_wifi_count">Шумораи шабакаҳо</string>
+    <string name="vs_wifi_count_sub">+ шабакаро дар охир илова мекунад, − охириро нест мекунад</string>
+    <string name="vs_wifi_security">Амният</string>
+    <string name="vs_wifi_sec_none">Не (кушода)</string>
+    <string name="vs_wifi_secure_sub">8–63 аломат</string>
+    <string name="vs_wifi_password_need">8–63 аломат истифода баред</string>
+    <string name="vs_wifi_auto">Пайвастшавии худкор</string>
+    <string name="vs_wifi_auto_sub">Ҳангоми боркунӣ ба шабакаи якум пайваст мешавад. Хомӯш: VM бе Wi-Fi (бе интернет) оғоз меёбад, то даме ки дар танзимоти худаш ба шабака пайваст шавед. Тағйироти шабакаҳо ҳангоми кор кардани VM эътибор доранд.</string>
+    <string name="vs_wifi_speed">Маҳдудияти суръат</string>
+    <string name="vs_wifi_speed_hint">мас. 50</string>
+    <string name="vs_wifi_speed_none">Бе маҳдудият</string>
+    <string name="vs_wifi_speed_set">Суръати пайваст %1$s</string>
+    <string name="vs_wifi_speed_error">Адад ворид кунед (то 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Ин навсозии A/B (payload.bin) аст. Барои аз нав сохтани тасвири кӯҳнаи %1$s барнома ба firmware-и пуррае, ки ин VM аз он ворид шудааст (OTA zip ё payload.bin), ниёз дорад. Он танҳо хонда мешавад ва ҳангоми навсозӣ фазои холӣ талаб мекунад.</string>
+    <string name="vs_ota_pick_base">Интихоби firmware-и асосӣ…</string>
+    <string name="vs_ota_base_chosen">Firmware-и асосӣ интихоб шуд (барои тағйир зер кунед)</string>
+    <string name="vs_wifi_band">Диапазони басомад</string>
+    <string name="vs_wifi_standard">Стандарти Wi-Fi</string>
+    <string name="ota_auto_title">Навсозии система</string>
+    <string name="ota_auto_preparing">Санҷиши бастаи навсозӣ…</string>
+    <string name="ota_auto_working">Насби навсозӣ… %1$s</string>
+    <string name="ota_auto_failed_title">Навсозиро насб карда нашуд</string>
+    <string name="ota_auto_failed">%1$s\n\nСистема ҳамон тавре монд.</string>
+    <string name="ota_auto_boot">Оғоз кардани система</string>
+    <string name="ota_auto_recovery">Кушодани recovery</string>
+    <string name="th_brand_other">Брендҳои дигар</string>
+    <string name="sk_dpi">Зичӣ (dpi)</string>
+    <string name="sk_dpi_sub">Холӣ = худкор: телефони воқеие, ки ин skin ба номи он аст, вагарна тахмин аз андоза.</string>
+    <string name="sk_dpi_auto">Холӣ = худкор (%1$d dpi барои ин андоза).</string>
+    <string name="sk_cutout">Буриши камера</string>
+    <string name="sk_cutout_none">Не</string>
+    <string name="sk_cutout_notch">Буриш (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Сӯрох дар марказ (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Сӯрох дар тарафи чап (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Буриши қатрашакл</string>
+    <string name="sk_overlay_pick">Тасвири болопӯш…</string>
+    <string name="sk_overlay_remove">Нест кардани болопӯш</string>
+    <string name="sk_overlay_note">PNG бо минтақаҳои шаффоф, дар болои экрани системаи ин skin дароз карда шуда, баъди буриш кашида мешавад. Танҳо расм: система ҳоло ҳам тамоми экранро мебинад.</string>
+    <string name="nav_dock">Банди тугмаҳои шинокунандаро пайваст кардан</string>
+    <string name="vs_sec_emulation">Эмулятсия</string>
+    <string name="vs_sec_memory">Ҳофиза</string>
+    <string name="vs_sec_os_behavior">Рафтори система</string>
+    <string name="vs_sec_hardware">Таҷҳизот</string>
+    <string name="vs_sec_os_image">Тасвири система</string>
+    <string name="vs_sec_input">Вуруд</string>
+    <string name="vs_sec_debug">Ислоҳ</string>
+    <string name="vs_vpn">Барномаҳои VPN</string>
+    <string name="vs_vpn_sub">Ба барномаи VPN дар дохили система иҷозат медиҳад, ки тунели худро созад. То даме ки тунел фаъол аст, TCP, UDP ва DNS (IPv4 ва IPv6) аз он мегузаранд. Ҳангоми фаъол будани дебаггери HTTP хомӯш аст. Дар оғози пурраи навбатӣ татбиқ мешавад.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Автоматӣ</string>
+
+    <string name="setting_btn_export">Содирот…</string>
+
+    <string name="setting_btn_import">Воридот…</string>
+
+    <string name="setting_btn_browse">Дидан…</string>
+
+    <string name="setting_btn_reset">Барқарор кардан…</string>
+
+    <string name="vm_export_sub">Ин VM-ро ҳамчун файли ‎.aessvm‎ нигоҳ доред, ки метавонед нусхаи эҳтиётӣ гиред ё ба дастгоҳи дигар интиқол диҳед. Худи шумо муайян мекунед, ки система, танзимоти VM ва маълумоти корбар дохил шаванд ё не.</string>
+
+    <string name="vm_import_settings_sub">Танзимоти VM-ро аз файли ‎.aessvm‎ ба ин VM бор кунед. Прошивка ва маълумоти ин VM тағйир намеёбад.</string>
+
+    <string name="vmf_browse_sub">Файлҳои дохили ин VM-ро дидан кунед. Онҳоро ба дастгоҳи худ нусхабардорӣ кунед, аз дастгоҳ файл илова кунед ва файлу папкаҳоро созед, ном диҳед ё нест кунед.</string>
+
+    <string name="vm_reset_sub">Аппҳои меҳмон, ҳисобҳо, танзимот ва маълумоти дохилӣ (‎/data‎ ва ‎/cache‎)-ро ба таври доимӣ нест мекунад. Прошивка, танзимоти VM ва папкаи умумии корти SD боқӣ мемонанд. Аввал VM-ро хомӯш кунед.</string>
+
+    <string name="vmf_import_host">Ворид кардани файлҳо аз дастгоҳ</string>
+
+    <string name="vmf_importing">Файлҳо ворид карда мешаванд…</string>
+
+    <string name="vmf_import_destination">Файлҳо ба VM дар ‎/data/local/tmp‎ нусхабардорӣ мешаванд. Аввал ҳамаи VM-ҳои фаъолро боздоред.</string>
+
+    <string name="vmf_import_done">%1$d файл ворид карда шуд.</string>
+
+    <string name="vs_skin">Пӯсти экран</string>
+
+    <string name="vs_skin_default">Пӯсти пешфарз: %1$s</string>
+
+    <string name="vs_skin_size">Экрани меҳмон ба таври пешфарз: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Қувваи аниқи пӯст (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Қувваи аниқи пӯст (ин пӯст нишон намедиҳад)</string>
+
+    <string name="th_vm_title">Пӯст барои ин VM</string>
+
+    <string name="th_vm_sub">Барои ин VM пӯсти дастгоҳро интихоб кунед ё пӯсти пешфарзро гузоред. Пӯст экрани меҳмонро ба қувваи аниқи телефони ё планшети намоишдодашуда танзим мекунад.</string>
+
+    <string name="th_vm_default">Пӯсти пешфарз</string>
+
+    <string name="th_vm_default_sub">Ҳозир: %1$s (дар танзимоти барнома интихоб шуда)</string>
+
+    <string name="th_default_hint">Ин пӯсти пешфарзи ҳар VM аст; VM метавонад дар танзимоти худ пӯсти худро дошта бошад. Ҳар пӯст андозаи экрани меҳмони дастгоҳи воқеии намоишдодашударо нишон медиҳад.</string>
+
+    <string name="vi_mouse">Мушак</string>
+
+    <string name="vi_mouse_sub">Touchpadi эмулятсияшуда экрани сенсориро иваз мекунад: экран ба пади мушак табдил меёбад. Дар бутҳои пурраи навбатӣ амал мекунад.</string>
+
+    <string name="vi_keyboard_sub">Клавиатураи аппаратии эмулятсияшуда ва тугмаи клавиатура (ё калидҳое, ки пӯст мекашад). Ламс ва мушак ҳамон тавре мемонанд. Дар бутҳои пурраи навбатӣ амал мекунад.</string>
+
+    <string name="sk_key_mode">Иваз кардани реҷаи намоиш</string>
+
+    <string name="sk_key_mode_short">Реҷа</string>
+
+    <string name="sk_key_spen">Калиди S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Тугмаи паҳлуии S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Тугмаи қалам</string>
+
+    <string name="sk_keys_keyboard">Калидҳои клавиатура</string>
+
+    <string name="sk_keys_keypad">Калидҳои клавиатураи рақамӣ</string>
+
+    <string name="sk_keys_gamepad">Калидҳои геймпад (Xperia Play)</string>
+
+    <string name="sk_keys_back">Бозгашт</string>
+
+    <string name="sk_mode_n">Реҷа %1$d</string>
+
+    <string name="sk_mode_add">Илова кардани реҷаи дуюми намоиш</string>
+
+    <string name="sk_mode_remove">Нест кардани реҷаи дуюми намоиш</string>
+
+    <string name="sk_pad_sub">Калидеро интихоб кунед, баъд дар тасвир қуттии зардро ба рӯи он кашед. То вақте кор мекунад, ки ин усули воридот дар танзимоти дастгоҳ фаъол аст; тирезаи шинокунандаи он кушода намешавад.</string>
+
+    <string name="sk_help">Кӯмак</string>
+
+    <string name="sk_help_next">Баъдӣ</string>
+
+    <string name="sk_help_done">Тамом</string>
+
+    <string name="sk_help_skip">Гузаштан</string>
+
+    <string name="sk_help_page">%1$d аз %2$d</string>
+
+    <string name="sk_help_1_t">1. Акси телеффонро илова кунед</string>
+
+    <string name="sk_help_2_t">2. Экранаро мувофиқ кунед</string>
+
+    <string name="sk_help_3_t">3. Қувваи аниқ ва зичӣ</string>
+
+    <string name="sk_help_4_t">4. Калидҳо дар тасвир</string>
+
+    <string name="sk_help_5_t">5. LED, буриш ва услуб</string>
+
+    <string name="sk_help_6_t">6. Реҷаи дуюми намоиш (ихтиёрӣ)</string>
+
+    <string name="sk_help_1">«Илова кардани PNG-и нав» (поён рост)-ро пахш кунед ва тасвири телефонро интихоб кунед. PNG бо экрани шаффоф беҳтарин аст. Барнома худаш кӯшиш мекунад экранро ёбад.</string>
+
+    <string name="sk_help_2">Минтақаи кабуд ҷоест, ки экрани меҳмон намоиш дода мешавад. Барои ҷойивазкунӣ онро кашед, барои тағйири андоза нуқтаи сафеди кунҷро кашед. «Ёфтани худкори экран» дар менюи ⋮ боз кӯшиш мекунад.</string>
+
+    <string name="sk_help_3">«Интихоби қувваи аниқ» (поён чап)-ро пахш кунед ва андозаи экран ва dpi-и телефони тасвирро танзим кунед. Минтақаи кабуд ҳангоми тағйири андоза ин шаклро нигоҳ медорад. Барои арзиши худкор dpi-ро холӣ гузоред.</string>
+
+    <string name="fb_title_save">Захира дар папка</string>
+
+    <string name="fb_file_name">Номи файл</string>
+
+    <string name="fb_replace_title">Файл иваз карда шавад?</string>
+
+    <string name="fb_replace_text">%1$s аллакай дар ин папка ҳаст. Иваз карда шавад?</string>
+
+    <string name="fb_replace">Иваз кардан</string>
+
+    <string name="fb_not_writable">Дар ин папка навиштан мумкин нест. Папкаи дигарро интихоб кунед.</string>
+
+    <string name="fb_search_truncated">Аввалин %1$d мувофиқат нишон дода мешавад. Барои маҳдуд кардани ҷустуҷӯ номи бештареро нависед.</string>
+
+    <string name="m_install_app">Насб кардани барнома аз телефон…</string>
+
+    <string name="m_install_app_sub">APK-и барномаи аллакай дар ин телефон насбшударо ба система нусхабардорӣ кунед ва насб кунед.</string>
+
+    <string name="m_install_app_title">Барномаеро аз ин телефон интихоб кунед</string>
+
+    <string name="m_install_app_search">Ҷустуҷӯи барномаҳо</string>
+
+    <string name="m_install_app_empty">Барнома ёфт нашуд</string>
+
+    <string name="m_install_app_done">%1$s насб шуд</string>
+
+    <string name="m_install_app_start">Насб кардани %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK-и ин барнома хонда намешавад</string>
+
+    <string name="m_install_obb">Нусхабардории маълумоти бозӣ…</string>
+
+    <string name="m_install_bundle_empty">Дар ин файл APK-и насбшаванда нест</string>
+
+    <string name="m_install_bundle_needs_api21">Ин файл ба чанд APK ҷудо шудааст ва Android 5.0 ё навтарашро талаб мекунад</string>
+
+    <string name="m_install_abi_hint">Китобхонаҳои нативии барнома (%1$s) бо ин система мувофиқ нестанд, бинобар ин метавонад кор накунад.</string>
+
+    <string name="catalog_search">Ҷустуҷӯи ROM</string>
+
+    <string name="catalog_search_hint">Ном, нусха, муаллиф, тавсиф</string>
+
+    <string name="catalog_search_close">Пӯшидани ҷустуҷӯ</string>
+
+    <string name="catalog_search_clear">Тоза кардани ҷустуҷӯ</string>
+
+    <string name="catalog_search_empty">Ягон ROM ба ҷустуҷӯи шумо мувофиқ нест.</string>
+
+    <string name="vmf_add_from_device">Илова кардани файл аз дастгоҳ</string>
+
+    <string name="vmf_replace_from_device">Иваз кардан аз дастгоҳ</string>
+
+    <string name="vmf_replace_confirm_title">Файл иваз карда шавад?</string>
+
+    <string name="vmf_replace_confirm">«%1$s» дар VM бо «%2$s» аз дастгоҳ иваз карда шавад? Мазмуни кӯҳна гум мешавад.</string>
+
+    <string name="vmf_result_added">Илова шуд: %1$d. Номи бандшуда рақам гирифт.</string>
+
+    <string name="vmf_result_replaced">«%1$s» иваз шуд.</string>
+
+    <string name="vmf_working_add">Илова карда мешавад…</string>
+
+    <string name="vmf_working_replace">Иваз карда мешавад…</string>
+
+    <string name="sk_help_6">«Илова кардани реҷаи дуюми намоиш» дар менюи ⋮ ба пӯст намуди дигар медиҳад, масалан клавиатураи кашидашуда ё дастгоҳи варақшавандаи кушода. Бо чипҳо байни Реҷаи 1 ва Реҷаи 2 гузаред, то ҳар яке таҳрир кунед, ва ба ҳар яке калиди «Иваз кардани реҷаи намоиш» илова кунед, то VM тавонад иваз кунад. Дар анҷом Захираро пахш кунед. Ин кӯмак ҳамеша паси ? дар боло аст.</string>
+
+    <string name="vmf_replace_not_file">Танҳо файли оддӣ иваз карда мешавад.</string>
+
+    <string name="vi_xperia_play_sub">Калиди слайдери Xperia Play-ро дар меҳмон ба қайд мегирад ва ба навори навигатсионӣ тугмае илова мекунад, ки клавиатураи рақамиро берун ва дарун мекашад. То давраш берун аст, геймпади шинокунанда калидҳояшро ба меҳмон мефиристад ва прошивка слайдерро кушода мебинад (қулфи экран гузаронида мешавад). Touchpad-ҳои аналогӣ эмулятсия намешаванд. Танҳо барои R800; бозоғози пурраи VM лозим аст.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d натиҷа</item>
+        <item quantity="other">%d натиҷа</item>
+    </plurals>
+
+    <string name="sk_help_4">Аз менюи ⋮ «Илова кардани калиди аппаратӣ»-ро интихоб кунед: Back, Home, клавиатура, клавиатураи рақамӣ, геймпад ё калиди S-Pen. Дар зери экран қуттии зард пайдо мешавад: онро ба тугмаи тасвир кашед ва андозаашро иваз кунед. Ламси он ҷо дар VM калидро пахш мекунад ва тирезаи шинокунандаи он намоиш дода намешавад. Барои интихоб ба қуттӣ пахш кунед, баъд «Нест кардани калиди интихобшуда».</string>
+
+    <string name="sk_help_5">Нуқтаи сурхи LED-ро ба ҷое, ки чароғи огоҳиномаи телефон аст, кашед. Нишонаи слайдерҳо (поён рост) рангҳо, кунҷҳои экран, буриши камера ва тасвири болояшро мекушояд.</string>
+
+    <string name="vi_xperia_play">Слайдер ва геймпади Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Слайдери Xperia Play-ро берун кашед</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Рендерери Vulkan</string>
+    <string name="vs_vulkan_sub">Ба меҳмонони 64-битаи Android 7.0+ драйвери Vulkan 1.0-ро медиҳад, ки дар GPU-и телефон кор мекунад. Таҷрибавӣ: ҳанӯз дар телефони воқеӣ санҷида нашудааст. Дар оғози навбатӣ эътибор пайдо мекунад.</string>
+    <string name="vs_wifi_emulated_ssid_sub">То 32 воҳиди UTF-16 ё 96 байти UTF-8 барои баъзе номҳои Unicode</string>
+    <string name="m_sms_sender_hint">Рақами телефон ё номи фиристандаро ворид кунед. Номҳое, ки аз маҳдудиятҳои модем мегузаранд, мустақиман ба қуттии воридотии меҳмон меафтанд.</string>
+    <string name="m_sms_inbox_saved">SMS ба қуттии воридотии меҳмон илова шуд</string>
 </resources>

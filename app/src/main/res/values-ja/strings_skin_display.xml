@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">画面の形状</string>
+    <string name="sk_round">円形ディスプレイ</string>
+    <string name="sk_round_sub">ゲストが円(腕時計)越しに表示されます。画面領域の四隅はスキンの画像のままで、そこへのタッチはゲストには届きません。ゲストの画面は正方形になります。</string>
+    <string name="sk_rotation">ディスプレイを回転</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">画面領域の内側で、ゲストのディスプレイを時計回りに回転して描画します。端末に横向きに取り付けられた画面のようなものです。タッチもそれに追従します。回転するのは映像だけです。ROM、その向き、解像度は変わらず、スクリーンショットはゲスト本来の向きを保ちます。エディターの矢印は、ゲスト画面の上端が向いている方向を示します。</string>
+    <string name="sk_soft">ソフトウェアボタン</string>
+    <string name="sk_soft_sub">このスキンからアプリ独自の「戻る」「ホーム」「メニュー」キーを取り除き、画像には何も追加しません。このスキンが表示されている間は、VM のナビゲーションバー設定にかかわらず、画面上のナビゲーションバーが自動的にオンになります。</string>
+</resources>

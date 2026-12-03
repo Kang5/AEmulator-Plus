@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Oblik zaslona</string>
+    <string name="sk_round">Okrugli zaslon</string>
+    <string name="sk_round_sub">Gost se prikazuje kroz krug (sat). Kutovi područja zaslona ostaju slika skina, a dodiri tamo ne dopiru do gosta. Zaslon gosta postaje četvrtast.</string>
+    <string name="sk_rotation">Zakreni zaslon</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Crta zaslon gosta zakrenut u smjeru kazaljki na satu unutar područja zaslona, poput zaslona postavljenog bočno u telefonu. Dodir ga prati. Zakreće se samo slika: ROM, njegova orijentacija i razlučivost ostaju kakvi jesu, a snimke zaslona zadržavaju gostovu vlastitu orijentaciju. Strelica u uređivaču pokazuje kamo je okrenut vrh zaslona gosta.</string>
+    <string name="sk_soft">Softverske tipke</string>
+    <string name="sk_soft_sub">Uklanja s ovog skina aplikacijine vlastite tipke Natrag, Početna i Izbornik i ne dodaje ništa slici. Navigacijska traka na zaslonu automatski se uključuje kad god se ovaj skin prikaže, bez obzira na postavku navigacijske trake VM-a.</string>
+</resources>

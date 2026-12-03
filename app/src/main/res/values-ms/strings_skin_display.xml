@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Bentuk skrin</string>
+    <string name="sk_round">Paparan bulat</string>
+    <string name="sk_round_sub">Tetamu dipaparkan melalui bulatan (jam tangan). Sudut kawasan skrin kekal sebagai gambar skin, dan sentuhan di situ tidak sampai kepada tetamu. Skrin tetamu dijadikan segi empat sama.</string>
+    <string name="sk_rotation">Putar paparan</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Melukis paparan tetamu yang diputar ikut arah jam di dalam kawasan skrin, seperti skrin yang dipasang secara mengiring pada telefon. Sentuhan mengikutinya. Hanya gambar yang diputar: ROM, orientasi dan resolusinya kekal seperti sedia ada, dan tangkapan skrin mengekalkan orientasi tetamu sendiri. Anak panah dalam editor menunjukkan ke mana bahagian atas skrin tetamu menghala.</string>
+    <string name="sk_soft">Butang perisian</string>
+    <string name="sk_soft_sub">Mengalih keluar kekunci Kembali, Laman Utama dan Menu milik apl sendiri daripada skin ini dan tidak menambah apa-apa pada gambar. Bar navigasi pada skrin dihidupkan secara automatik setiap kali skin ini dipaparkan, tidak kira tetapan bar navigasi VM.</string>
+</resources>

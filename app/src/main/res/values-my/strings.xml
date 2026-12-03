@@ -585,4 +585,265 @@
     <string name="vs_gl_trace_sub">GPU တံတား၏ နောက်ဆုံး ခေါ်ဆိုမှု 16,000 ကို GL အမှားနှင့် ရေးဆွဲမှုတစ်ခုစီ၏ အခြေအနေနှင့်အတူ မမ်မိုရီတွင် သိမ်းထားပြီး ၎င်းတို့ကို မှတ်တမ်း ထုတ်ယူမှုထဲသို့ gl-trace.txt အဖြစ် ထည့်သည်။ ရေးဆွဲမှုကို အနည်းငယ် နှေးစေသဖြင့် ပုံမှန်အားဖြင့် ပိတ်ထားပါ။ မှားရေးဆွဲသော မျက်နှာပြင်ကို ဖွင့်ပြီး မှတ်တမ်းများ ထုတ်ယူပါ။ နောက်စတင်ချိန်တွင် သက်ရောက်မည်။</string>
     <string name="vs_folder_share">ဖိုလ်ဒါ မျှဝေခြင်း</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">ထပ်ဆောင်း boot ဂုဏ်သတ္တိများ</string>
+    <string name="vs_boot_props_sub">တစ်ကြောင်းလျှင် key=value တစ်ခု၊ ဖုန်း၏ bootloader ကဲ့သို့ boot တွင် စနစ်သို့ ပေးပို့သည် (MIUI သည် ယင်းတို့ဖြင့် အမည်၊ ဒေသ၊ နောက်ခံပုံများနှင့် ကြိုတင်ထည့်သွင်းထားသော အက်ပ်များကို ရွေးသည်)။ getprop ဖြင့် ဖုန်းအစစ်မှ ကူးယူပါ၊ ဥပမာ ro.boot.hwc၊ ro.boot.hwversion၊ ro.boot.product.hardware.sku။ နောက် boot တွင် သက်ရောက်မည်။</string>
+    <string name="vs_wifi_network_n">ကွန်ရက် %1$d</string>
+    <string name="vs_wifi_extra_dup">ဤအမည်ကို အခြားကွန်ရက်က အသုံးပြုထားပြီးဖြစ်သည်</string>
+    <string name="vs_wifi_extra_remove">ဖယ်ရှားရန်</string>
+    <string name="vs_wifi_count">ကွန်ရက်အရေအတွက်</string>
+    <string name="vs_wifi_count_sub">+ အဆုံးတွင် ကွန်ရက်တစ်ခု ထည့်သည်၊ − နောက်ဆုံးတစ်ခုကို ဖယ်ရှားသည်</string>
+    <string name="vs_wifi_security">လုံခြုံရေး</string>
+    <string name="vs_wifi_sec_none">မရှိ (ပွင့်)</string>
+    <string name="vs_wifi_secure_sub">8–63 လုံး</string>
+    <string name="vs_wifi_password_need">8–63 လုံး အသုံးပြုပါ</string>
+    <string name="vs_wifi_auto">အလိုအလျောက် ချိတ်ဆက်ရန်</string>
+    <string name="vs_wifi_auto_sub">boot တွင် ပထမကွန်ရက်သို့ ဝင်သည်။ ပိတ်: VM သည် ၎င်း၏ Settings တွင် ကွန်ရက်တစ်ခုသို့ မဝင်မချင်း Wi-Fi မပါဘဲ (အင်တာနက်မပါဘဲ) စတင်သည်။ ကွန်ရက်ပြောင်းလဲမှုများသည် VM လည်ပတ်နေစဉ် သက်ရောက်သည်။</string>
+    <string name="vs_wifi_speed">အမြန်နှုန်း ကန့်သတ်</string>
+    <string name="vs_wifi_speed_hint">ဥပမာ 50</string>
+    <string name="vs_wifi_speed_none">ကန့်သတ်မရှိ</string>
+    <string name="vs_wifi_speed_set">လင့်ခ် အမြန်နှုန်း %1$s</string>
+    <string name="vs_wifi_speed_error">ဂဏန်း ထည့်ပါ (အများဆုံး 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">ဤသည် A/B အပ်ဒိတ် (payload.bin) ဖြစ်သည်။ %1$s ပုံဟာင်းကို ပြန်တည်ဆောက်ရန် ဤ VM ကို တင်သွင်းခဲ့သော firmware အပြည့်အစုံ (၎င်း၏ OTA zip သို့မဟုတ် payload.bin) လိုအပ်သည်။ ဖတ်ရှုရုံသာဖြစ်ပြီး အပ်ဒိတ်လုပ်နေစဉ် နေရာလွတ်လိုအပ်သည်။</string>
+    <string name="vs_ota_pick_base">အခြေခံ firmware ရွေးပါ…</string>
+    <string name="vs_ota_base_chosen">အခြေခံ firmware ရွေးပြီးပါပြီ (ပြောင်းရန် နှိပ်ပါ)</string>
+    <string name="vs_wifi_band">ကြိမ်နှုန်း အပိုင်းအခြား</string>
+    <string name="vs_wifi_standard">Wi-Fi စံ</string>
+    <string name="ota_auto_title">စနစ် အပ်ဒိတ်</string>
+    <string name="ota_auto_preparing">အပ်ဒိတ် ပက်ကေ့ချ်ကို စစ်ဆေးနေသည်…</string>
+    <string name="ota_auto_working">အပ်ဒိတ်ကို ထည့်သွင်းနေသည်… %1$s</string>
+    <string name="ota_auto_failed_title">အပ်ဒိတ်ကို မထည့်သွင်းနိုင်ပါ</string>
+    <string name="ota_auto_failed">%1$s\n\nစနစ်ကို မူလအတိုင်း ထားခဲ့သည်။</string>
+    <string name="ota_auto_boot">စနစ်ကို စတင်ရန်</string>
+    <string name="ota_auto_recovery">recovery ဖွင့်ရန်</string>
+    <string name="th_brand_other">အခြား အမှတ်တံဆိပ်များ</string>
+    <string name="sk_dpi">သိပ်သည်းဆ (dpi)</string>
+    <string name="sk_dpi_sub">အလွတ် = အလိုအလျောက်: ဤ skin အမည်ပေးထားသော ဖုန်းအစစ်၊ မဟုတ်ပါက အရွယ်အစားမှ ခန့်မှန်းချက်။</string>
+    <string name="sk_dpi_auto">အလွတ် = အလိုအလျောက် (ဤအရွယ်အတွက် %1$d dpi)။</string>
+    <string name="sk_cutout">ကင်မရာ ဖြတ်ထွက်</string>
+    <string name="sk_cutout_none">မရှိ</string>
+    <string name="sk_cutout_notch">Notch (iPhone X)</string>
+    <string name="sk_cutout_punch_center">အလယ် အပေါက် (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">ဘယ်ဘက် အပေါက် (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Drop notch</string>
+    <string name="sk_overlay_pick">ထပ်ပုံ ပုံရိပ်…</string>
+    <string name="sk_overlay_remove">ထပ်ပုံကို ဖယ်ရှားရန်</string>
+    <string name="sk_overlay_note">ဖောက်ထွင်းမြင်ရသော နေရာများပါသော PNG ကို ဤ skin ၏ စနစ်မျက်နှာပြင်ပေါ် ဆွဲဆန့်ပြီး ဖြတ်ထွက်ပြီးနောက် ရေးဆွဲသည်။ ပုံသာဖြစ်သည်: စနစ်က မျက်နှာပြင်တစ်ခုလုံးကို မြင်နေဆဲ။</string>
+    <string name="nav_dock">လွင့်နေသော ခလုတ်ဘား ချိတ်ဆွဲရန်</string>
+    <string name="vs_sec_emulation">Emulation</string>
+    <string name="vs_sec_memory">မမ်မိုရီ</string>
+    <string name="vs_sec_os_behavior">OS အပြုအမူ</string>
+    <string name="vs_sec_hardware">ဟာ့ဒ်ဝဲ</string>
+    <string name="vs_sec_os_image">OS ပုံရိပ်</string>
+    <string name="vs_sec_input">ထည့်သွင်းမှု</string>
+    <string name="vs_sec_debug">ဒီဘတ်</string>
+    <string name="vs_vpn">VPN အက်ပ်များ</string>
+    <string name="vs_vpn_sub">စနစ်အတွင်းရှိ VPN အက်ပ်ကို ၎င်း၏ ဥမင်ကို ဖန်တီးခွင့်ပြုသည်။ ဥမင်ပွင့်နေစဉ် TCP၊ UDP နှင့် DNS (IPv4 နှင့် IPv6) သည် ၎င်းမှတစ်ဆင့် သွားသည်။ HTTP ဒီဘတ်ဂျာ ဖွင့်ထားစဉ် ပိတ်ထားသည်။ နောက် အစပြုမှုအပြည့်တွင် သက်ရောက်မည်။</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">အလိုအလျောက်</string>
+
+    <string name="setting_btn_export">ထုတ်ယူရန်…</string>
+
+    <string name="setting_btn_import">တင်သွင်းရန်…</string>
+
+    <string name="setting_btn_browse">ရှာဖွေကြည့်ရန်…</string>
+
+    <string name="setting_btn_reset">ပြန်လည်သတ်မှတ်ရန်…</string>
+
+    <string name="vm_export_sub">ဤ VM ကို အရန်သိမ်းဆည်းနိုင်သည် သို့မဟုတ် အခြားစက်သို့ ရွှေ့နိုင်သည့် ‎.aessvm‎ ဖိုင်အဖြစ် သိမ်းဆည်းပါ။ စနစ်၊ VM ဆက်တင်များနှင့် အသုံးပြုသူဒေတာများ ထည့်မထည့်ကို သင်ကိုယ်တိုင် ရွေးချယ်ပါ။</string>
+
+    <string name="vm_import_settings_sub">ဤ VM သို့ ‎.aessvm‎ ဖိုင်မှ VM ဆက်တင်များကို တင်ပါ။ ဤ VM ၏ ဖာမ်းဝဲနှင့် ဒေတာများ မပြောင်းလဲပါ။</string>
+
+    <string name="vmf_browse_sub">ဤ VM အတွင်းရှိ ဖိုင်များကို ကြည့်ပါ။ ၎င်းတို့ကို သင့်စက်သို့ ကူးယူပါ၊ စက်မှ ဖိုင်များ ထည့်ပါ၊ ဖိုင်နှင့် ဖိုလ်ဒါများ ဖန်တီး၊ အမည်ပြောင်း သို့မဟုတ် ဖျက်ပါ။</string>
+
+    <string name="vm_reset_sub">ဧည့်သည် အက်ပ်များ၊ အကောင့်များ၊ ဆက်တင်များနှင့် အတွင်းဒေတာများ (‎/data‎ နှင့် ‎/cache‎) ကို အပြီးအပိုင် ဖျက်ပါမည်။ ဖာမ်းဝဲ၊ VM ဆက်တင်များနှင့် မျှဝေထားသော SD ကတ် ဖိုလ်ဒါ ကျန်ရှိမည်။ VM ကို အရင်ပိတ်ပါ။</string>
+
+    <string name="vmf_import_host">စက်မှ ဖိုင်များ တင်သွင်းရန်</string>
+
+    <string name="vmf_importing">ဖိုင်များ တင်သွင်းနေသည်…</string>
+
+    <string name="vmf_import_destination">ဖိုင်များကို VM အတွင်း ‎/data/local/tmp‎ သို့ ကူးယူပါမည်။ ပထမဦးစွာ လည်ပတ်နေသော VM အားလုံးကို ရပ်ပါ။</string>
+
+    <string name="vmf_import_done">ဖိုင် %1$d ခု တင်သွင်းပြီးပါပြီ။</string>
+
+    <string name="vs_skin">မျက်နှာပြင် အသွင်အပြင်</string>
+
+    <string name="vs_skin_default">ပုံသေ အသွင်အပြင်: %1$s</string>
+
+    <string name="vs_skin_size">ပုံသေ ဧည့်သည် မျက်နှာပြင်: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">အသွင်အပြင် ရုပ်ထွက် (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">အသွင်အပြင် ရုပ်ထွက် (ဤအသွင်အပြင်က မသတ်မှတ်ပါ)</string>
+
+    <string name="th_vm_title">ဤ VM အတွက် အသွင်အပြင်</string>
+
+    <string name="th_vm_sub">ဤ VM အတွက်သာ စက် အသွင်အပြင် ရွေးပါ၊ သို့မဟုတ် ပုံသေကို ထားပါ။ အသွင်အပြင်က ဧည့်သည် မျက်နှာပြင်ကို ပြသနေသော ဖုန်း သို့မဟုတ် တက်ဘလက်၏ ရုပ်ထွက်သို့ ချိန်ညှိသည်။</string>
+
+    <string name="th_vm_default">ပုံသေ အသွင်အပြင်</string>
+
+    <string name="th_vm_default_sub">ယခု: %1$s (အက်ပ် ဆက်တင်တွင် ရွေးထားသည်)</string>
+
+    <string name="th_default_hint">ဤသည် VM တိုင်း၏ ပုံသေ အသွင်အပြင်ဖြစ်သည်။ VM သည် ၎င်း၏ ဆက်တင်များတွင် ကိုယ်ပိုင် အသွင်အပြင်ကို ဝတ်ဆင်နိုင်သည်။ အသွင်အပြင်တိုင်းက ပြသနေသော တကယ့်စက်၏ ဧည့်သည် မျက်နှာပြင် အရွယ်ကို ဖော်ပြသည်။</string>
+
+    <string name="vi_mouse">မောက်စ်</string>
+
+    <string name="vi_mouse_sub">ပုံတူ touchpad သည် ထိတွေ့မျက်နှာပြင်ကို အစားထိုးသည်။ မျက်နှာပြင်သည် မောက်စ်ပက် ဖြစ်လာမည်။ နောက်တစ်ကြိမ် အပြည့်စုံ စတင်မှုတွင် သက်ရောက်မည်။</string>
+
+    <string name="vi_keyboard_sub">ပုံတူ ဟာ့ဒ်ဝဲ ကီးဘုတ်နှင့် ကီးဘုတ် ခလုတ် (သို့မဟုတ် အသွင်အပြင်က ရေးဆွဲသော ကီးများ)။ ထိတွေ့မှုနှင့် မောက်စ် မပြောင်းလဲပါ။ နောက်တစ်ကြိမ် အပြည့်စုံ စတင်မှုတွင် သက်ရောက်မည်။</string>
+
+    <string name="sk_key_mode">ပြသမှု မုဒ် ပြောင်းရန်</string>
+
+    <string name="sk_key_mode_short">မုဒ်</string>
+
+    <string name="sk_key_spen">S-Pen ခလုတ်</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen ဘေးခလုတ်</string>
+
+    <string name="sk_key_spen_button_short">ဖောင့် ခလုတ်</string>
+
+    <string name="sk_keys_keyboard">ကီးဘုတ် ကီးများ</string>
+
+    <string name="sk_keys_keypad">နံပါတ် ကီးများ</string>
+
+    <string name="sk_keys_gamepad">ဂိမ်းပက် ကီးများ (Xperia Play)</string>
+
+    <string name="sk_keys_back">နောက်သို့</string>
+
+    <string name="sk_mode_n">မုဒ် %1$d</string>
+
+    <string name="sk_mode_add">ဒုတိယ ပြသမှု မုဒ် ထည့်ရန်</string>
+
+    <string name="sk_mode_remove">ဒုတိယ ပြသမှု မုဒ် ဖယ်ရှားရန်</string>
+
+    <string name="sk_pad_sub">ကီးတစ်ခု ရွေးပါ၊ ထို့နောက် ပုံတွင် အဝါရောင်အကွက်ကို ၎င်းအပေါ်သို့ ဆွဲယူပါ။ ထို ထည့်သွင်းမှု နည်းလမ်းက စက်၏ ဆက်တင်များတွင် ဖွင့်ထားစဉ် အလုပ်လုပ်သည်။ ၎င်း၏ လွင့်နေသော ဝင်းဒိုး မပွင့်ပါ။</string>
+
+    <string name="sk_help">အကူအညီ</string>
+
+    <string name="sk_help_next">ရှေ့သို့</string>
+
+    <string name="sk_help_done">ပြီးပါပြီ</string>
+
+    <string name="sk_help_skip">ကျော်ရန်</string>
+
+    <string name="sk_help_page">%2$d ခုအနက် %1$d</string>
+
+    <string name="sk_help_1_t">1. ဖုန်းပုံ ထည့်ပါ</string>
+
+    <string name="sk_help_2_t">2. မျက်နှာပြင် ချိန်ညှိပါ</string>
+
+    <string name="sk_help_3_t">3. ရုပ်ထွက်နှင့် သိပ်သည်းမှု</string>
+
+    <string name="sk_help_4_t">4. ပုံပေါ်ရှိ ကီးများ</string>
+
+    <string name="sk_help_5_t">5. LED၊ ဖြတ်ပိုင်းနှင့် စတိုင်</string>
+
+    <string name="sk_help_6_t">6. ဒုတိယ ပြသမှု မုဒ် (ရွေးချယ်နိုင်)</string>
+
+    <string name="sk_help_1">"PNG အသစ် ထည့်ရန်" (ညာဘက်အောက်) ကို နှိပ်ပြီး ဖုန်းပုံ ရွေးပါ။ မျက်နှာပြင် ထွင်းထုသော PNG က အကောင်းဆုံးဖြစ်သည်။ အက်ပ်က မျက်နှာပြင်ကို သူ့ဘာသာ ရှာဖွေရန် ကြိုးစားသည်။</string>
+
+    <string name="sk_help_2">အပြာရောင် ဧရိယာသည် ဧည့်သည် မျက်နှာပြင် ပြသရာ နေရာဖြစ်သည်။ ရွှေ့ရန် ဆွဲယူပါ၊ အရွယ်ပြောင်းရန် ထောင့်ရှိ အဖြူစက်ကို ဆွဲပါ။ ⋮ မီနူးရှိ "မျက်နှာပြင် အလိုအလျောက် ရှာရန်" က ထပ်ကြိုးစားသည်။</string>
+
+    <string name="sk_help_3">"ရုပ်ထွက် ရွေးရန်" (ဘယ်ဘက်အောက်) ကို နှိပ်ပြီး ပုံရှိ ဖုန်း၏ မျက်နှာပြင် အရွယ်နှင့် dpi ကို သတ်မှတ်ပါ။ အရွယ်ပြောင်းစဉ် အပြာရောင် ဧရိယာက ဤပုံသဏ္ဌာန်ကို ထိန်းထားသည်။ အလိုအလျောက် တန်ဖိုးအတွက် dpi ကို ဗလာထားပါ။</string>
+
+    <string name="fb_title_save">ဖိုလ်ဒါသို့ သိမ်းဆည်းရန်</string>
+
+    <string name="fb_file_name">ဖိုင် အမည်</string>
+
+    <string name="fb_replace_title">ဖိုင် အစားထိုးမည်လား?</string>
+
+    <string name="fb_replace_text">%1$s ဤဖိုလ်ဒါတွင် ရှိပြီးသားဖြစ်သည်။ အစားထိုးမည်လား?</string>
+
+    <string name="fb_replace">အစားထိုးရန်</string>
+
+    <string name="fb_not_writable">ဤဖိုလ်ဒါတွင် ရေးမရပါ။ အခြားတစ်ခု ရွေးပါ။</string>
+
+    <string name="fb_search_truncated">ပထမဆုံး ကိုက်ညီမှု %1$d ခုကို ပြသနေသည်။ ရှာဖွေမှု ကျဉ်းစေရန် အမည် ပိုရိုက်ပါ။</string>
+
+    <string name="m_install_app">ဖုန်းမှ အက်ပ် ထည့်သွင်းရန်…</string>
+
+    <string name="m_install_app_sub">ဤဖုန်းတွင် ထည့်သွင်းပြီးသား အက်ပ်၏ APK ကို စနစ်သို့ ကူးယူပြီး ထည့်သွင်းပါ။</string>
+
+    <string name="m_install_app_title">ဤဖုန်းမှ အက်ပ် ရွေးပါ</string>
+
+    <string name="m_install_app_search">အက်ပ် ရှာဖွေရန်</string>
+
+    <string name="m_install_app_empty">အက်ပ် မတွေ့ပါ</string>
+
+    <string name="m_install_app_done">%1$s ထည့်သွင်းပြီးပါပြီ</string>
+
+    <string name="m_install_app_start">%1$s ထည့်သွင်းနေသည်…</string>
+
+    <string name="m_install_app_no_apk">ဤအက်ပ်၏ APK ကို ဖတ်၍မရပါ</string>
+
+    <string name="m_install_obb">ဂိမ်း ဒေတာ ကူးယူနေသည်…</string>
+
+    <string name="m_install_bundle_empty">ဤဖိုင်တွင် ထည့်သွင်းနိုင်သော APK မရှိပါ</string>
+
+    <string name="m_install_bundle_needs_api21">ဤဖိုင်သည် APK များအဖြစ် ခွဲထားပြီး Android 5.0 သို့မဟုတ် အသစ်လိုအပ်သည်</string>
+
+    <string name="m_install_abi_hint">အက်ပ်၏ native စာကြည့်တိုက်များ (%1$s) သည် ဤစနစ်နှင့် မကိုက်ညီသောကြောင့် အလုပ်မလုပ်နိုင်ပါ။</string>
+
+    <string name="catalog_search">ROM ရှာဖွေရန်</string>
+
+    <string name="catalog_search_hint">အမည်၊ ဗားရှင်း၊ ရေးသူ၊ ဖော်ပြချက်</string>
+
+    <string name="catalog_search_close">ရှာဖွေမှု ပိတ်ရန်</string>
+
+    <string name="catalog_search_clear">ရှာဖွေမှု ရှင်းရန်</string>
+
+    <string name="catalog_search_empty">သင့်ရှာဖွေမှုနှင့် ကိုက်ညီသော ROM မရှိပါ။</string>
+
+    <string name="vmf_add_from_device">စက်မှ ဖိုင် ထည့်ရန်</string>
+
+    <string name="vmf_replace_from_device">စက်မှ အစားထိုးရန်</string>
+
+    <string name="vmf_replace_confirm_title">ဖိုင် အစားထိုးမည်လား?</string>
+
+    <string name="vmf_replace_confirm">VM ရှိ «%1$s» ကို စက်မှ «%2$s» ဖြင့် အစားထိုးမည်လား။ အcontent ဟောင်း ဆုံးရှုံးမည်။</string>
+
+    <string name="vmf_result_added">ထည့်ပြီး: %1$d။ သိမ်းထားသော အမည်တွင် နံပါတ် ပေးထားသည်။</string>
+
+    <string name="vmf_result_replaced">«%1$s» ကို အစားထိုးပြီးပါပြီ။</string>
+
+    <string name="vmf_working_add">ထည့်နေသည်…</string>
+
+    <string name="vmf_working_replace">အစားထိုးနေသည်…</string>
+
+    <string name="sk_help_6">⋮ မီနူးရှိ "ဒုတိယ ပြသမှု မုဒ် ထည့်ရန်" က အသွင်အပြင်ကို အခြားပုံစံ ပေးသည်၊ ဥပမာ ဆွဲထုတ်ထားသော ကီးဘုတ် သို့မဟုတ် ဖွင့်ထားသော ခေါက်နိုင်သည့် စက်။ ချစ်ပ်များဖြင့် မုဒ် ၁ နှင့် မုဒ် ၂ ကို လှည့်ပြီး တစ်ခုစီကို တည်းဖြတ်ပါ၊ တစ်ခုစီတွင် "ပြသမှု မုဒ် ပြောင်းရန်" ကီး ထည့်ပါ၊ VM က လှည့်နိုင်မည်။ ပြီးလျှင် သိမ်းဆည်းရန် နှိပ်ပါ။ ဤအကူအညီသည် အမြဲတမ်း အပေါ်ရှိ ? နောက်တွင် ရှိသည်။</string>
+
+    <string name="vmf_replace_not_file">ပုံမှန် ဖိုင်ကိုသာ အစားထိုးနိုင်သည်။</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play ၏ ဆလိုက်ဒါ ခလုတ်ကို ဧည့်သည်တွင် မှတ်ပုံတင်ပြီး နံပါတ်ကီးပက်ကို ထုတ်/သွင်း လုပ်သော ခလုတ်ကို လမ်းညွှန် ဘားတွင် ထည့်သည်။ ထုတ်ထားစဉ် လွင့်နေသော ဂိမ်းပက်က ၎င်း၏ ကီးများကို ဧည့်သည်ထံ ပေးပို့ပြီး ဖာမ်းဝဲက ဆလိုက်ဒါကို ဖွင့်ထားသည်ဟု မြင်သည် (ကီးဂါ့ဒ် ကျော်သွားသည်)။ အနalogue touchpad များကို ပုံတူမခံပါ။ R800 အတွက်သာ; VM ကို အပြည့်အဝ ပြန်စရန် လိုသည်။</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">ရလဒ် %d ခု</item>
+        <item quantity="other">ရလဒ် %d ခု</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ မီနူးမှ "ဟာ့ဒ်ဝဲ ကီး ထည့်ရန်" ရွေးပါ: Back၊ Home၊ ကီးဘုတ်၊ နံပါတ်ကီး၊ ဂိမ်းပက် သို့မဟုတ် S-Pen ခလုတ်။ မျက်နှာပြင် အောက်တွင် အဝါရောင် အကွက် ပေါ်လာသည်။ ပုံရှိ ခလုတ်ပေါ်သို့ ဆွဲယူပြီး အရွယ်ညှိပါ။ VM တွင် ထိုနေရာကို ထိတွေ့ခြင်းက ကီးကို နှိပ်စေပြီး ၎င်း၏ လွင့်နေသော ဝင်းဒိုး မပြပါ။ အကွက်ကို နှိပ်ပြီး ရွေးပါ၊ ထို့နောက် "ရွေးထားသော ကီးကို ဖယ်ရှားရန်"။</string>
+
+    <string name="sk_help_5">အနီရောင် LED အစက်ကို ဖုန်း၏ အသိပေးအလင်း ရှိရာသို့ ဆွဲယူပါ။ ဆလိုက်ဒါ အိုင်ကွန် (ညာဘက်အောက်) က အရောင်များ၊ မျက်နှာပြင် ထောင့်များ၊ ကင်မရာ ဖြတ်ပိုင်းနှင့် ထပ်ဆောင်း ပုံကို ဖွင့်သည်။</string>
+
+    <string name="vi_xperia_play">Xperia Play ဆလိုက်ဒါနှင့် ဂိမ်းပက်</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play ဂိမ်းပက်ကို ဆွဲထုတ်ရန်</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan ရန်ဒါရာ</string>
+    <string name="vs_vulkan_sub">ဖုန်း၏ GPU ပေါ်တွင် လည်ပတ်သော Vulkan 1.0 ဒရိုက်ဗာကို Android 7.0+ 64-bit ဧည့်သည်များအား ပေးသည်။ စမ်းသပ်ဆဲ - ဖုန်းအစစ်ပေါ်တွင် မစမ်းသပ်ရသေးပါ။ နောက်တစ်ကြိမ် စတင်သောအခါ သက်ရောက်သည်။</string>
+    <string name="vs_wifi_emulated_ssid_sub">UTF-16 ယူနစ် ၃၂ ခုအထိ သို့မဟုတ် Unicode အမည်အချို့အတွက် UTF-8 ဘိုက် ၉၆ ခုအထိ</string>
+    <string name="m_sms_sender_hint">ဖုန်းနံပါတ် သို့မဟုတ် ပေးပို့သူအမည် ထည့်ပါ။ မိုဒမ်ကန့်သတ်ချက်ကို ကျော်လွန်သော အမည်များသည် ဧည့်သည်၏ အဝင်စာဘူးသို့ တိုက်ရိုက်ရောက်သည်။</string>
+    <string name="m_sms_inbox_saved">SMS ကို ဧည့်သည်၏ အဝင်စာဘူးသို့ ထည့်ပြီးပါပြီ</string>
 </resources>

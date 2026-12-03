@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad sinistra</string>
     <string name="nav_right">D-pad destra</string>
     <string name="nav_center">D-pad centro</string>
+    <string name="nav_call">Chiama</string>
+    <string name="nav_end_call">Termina chiamata</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Scorri sul cerchio sopra la barra di navigazione per far rotolare; tocca per selezionare.</string>
     <string name="nav_dpad_mode">Modalità tasti freccia</string>

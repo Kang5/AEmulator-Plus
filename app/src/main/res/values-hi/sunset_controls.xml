@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad बाएँ</string>
     <string name="nav_right">D-pad दाएँ</string>
     <string name="nav_center">D-pad केंद्र</string>
+    <string name="nav_call">कॉल</string>
+    <string name="nav_end_call">कॉल समाप्त करें</string>
     <string name="nav_trackball">ट्रैकबॉल</string>
     <string name="nav_trackball_sub">लुढ़काने के लिए नेविगेशन बार के ऊपर बने गोले पर स्वाइप करें; चुनने के लिए टैप करें।</string>
     <string name="nav_dpad_mode">ऐरो-की मोड</string>

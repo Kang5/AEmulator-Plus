@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Hình dạng màn hình</string>
+    <string name="sk_round">Màn hình tròn</string>
+    <string name="sk_round_sub">Khách hiển thị qua một hình tròn (đồng hồ). Các góc của vùng màn hình vẫn là hình ảnh skin, và các lần chạm ở đó không đến được khách. Màn hình của khách được làm vuông.</string>
+    <string name="sk_rotation">Xoay màn hình</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Vẽ màn hình của khách xoay theo chiều kim đồng hồ bên trong vùng màn hình, như một màn hình gắn nghiêng ngang trong điện thoại. Cảm ứng đi theo nó. Chỉ hình ảnh được xoay: ROM, hướng và độ phân giải của nó giữ nguyên, và ảnh chụp màn hình giữ hướng riêng của khách. Mũi tên trong trình chỉnh sửa cho biết đỉnh màn hình của khách hướng về đâu.</string>
+    <string name="sk_soft">Nút phần mềm</string>
+    <string name="sk_soft_sub">Gỡ các phím Quay lại, Màn hình chính và Menu riêng của ứng dụng khỏi skin này và không thêm gì vào hình ảnh. Thanh điều hướng trên màn hình tự động bật mỗi khi skin này được hiển thị, bất kể cài đặt thanh điều hướng của VM.</string>
+</resources>

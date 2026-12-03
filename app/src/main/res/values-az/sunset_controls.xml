@@ -19,6 +19,8 @@
     <string name="nav_left">D-pad sola</string>
     <string name="nav_right">D-pad sağa</string>
     <string name="nav_center">D-pad mərkəz</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trekbol</string>
     <string name="nav_trackball_sub">Fırlatmaq üçün naviqasiya panelinin üstündəki dairəni sürüşdürün; seçmək üçün toxunun.</string>
     <string name="nav_dpad_mode">Ox düymələri rejimi</string>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Ekranyň görnüşi</string>
+    <string name="sk_round">Tegelek displeý</string>
+    <string name="sk_round_sub">Myhman tegelek (sagat) arkaly görünýär. Ekran meýdanynyň burçlary skiniň suraty bolup galýar we ol ýerdäki degmeler myhmana ýetmeýär. Myhmanyň ekrany inedördül bolýar.</string>
+    <string name="sk_rotation">Displeýi aýlamak</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Myhmanyň displeýini ekran meýdanynyň içinde sagat peýkamy ugry boýunça aýlanan görnüşde çekýär, telefonda gapdalyndan oturdylan ekran ýaly. Degmek oňa eýerýär. Diňe surat aýlanýar: ROM, onuň ugry we çözgüdi üýtgemän galýar, ekran suratlary bolsa myhmanyň öz ugruny saklaýar. Redaktordaky peýkam myhmanyň ekranynyň ýokarsynyň nirä seredýändigini görkezýär.</string>
+    <string name="sk_soft">Programma düwmeleri</string>
+    <string name="sk_soft_sub">Bu skinden programmanyň öz Yza, Baş sahypa we Menýu düwmelerini aýyrýar we suratyň üstüne hiç zat goşmaýar. Bu skin görkezilen mahaly VM-iň nawigasiýa paneli sazlamasyna garamazdan, ekrandaky nawigasiýa paneli awtomatiki açylýar.</string>
+</resources>

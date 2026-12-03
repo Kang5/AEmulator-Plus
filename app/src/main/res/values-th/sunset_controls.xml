@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad ซ้าย</string>
     <string name="nav_right">D-pad ขวา</string>
     <string name="nav_center">D-pad กลาง</string>
+    <string name="nav_call">โทร</string>
+    <string name="nav_end_call">วางสาย</string>
     <string name="nav_trackball">แทร็กบอล</string>
     <string name="nav_trackball_sub">ปัดบนวงกลมเหนือแถบนำทางเพื่อกลิ้ง; แตะเพื่อเลือก</string>
     <string name="nav_dpad_mode">โหมดปุ่มลูกศร</string>

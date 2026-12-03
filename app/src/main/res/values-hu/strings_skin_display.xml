@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Képernyő alakja</string>
+    <string name="sk_round">Kerek kijelző</string>
+    <string name="sk_round_sub">A vendég egy körön (órán) keresztül látszik. A képernyőterület sarkai a skin képe maradnak, és az ott érkező érintések nem jutnak el a vendéghez. A vendég képernyője négyzetes lesz.</string>
+    <string name="sk_rotation">Kijelző elforgatása</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">A vendég kijelzőjét az óramutató járásával megegyezően elforgatva rajzolja ki a képernyőterületen belül, mint egy oldalirányban beépített képernyőt a telefonban. Az érintés követi. Csak a kép forog: a ROM, annak tájolása és felbontása változatlan marad, a képernyőképek pedig megtartják a vendég saját tájolását. A szerkesztőben a nyíl azt mutatja, merre néz a vendég képernyőjének teteje.</string>
+    <string name="sk_soft">Szoftveres gombok</string>
+    <string name="sk_soft_sub">Eltávolítja erről a skinről az alkalmazás saját Vissza, Kezdőlap és Menü gombjait, és semmit nem ad a képhez. A képernyőn megjelenő navigációs sáv automatikusan bekapcsol, valahányszor ez a skin látható, függetlenül a VM navigációs sávra vonatkozó beállításától.</string>
+</resources>

@@ -228,6 +228,18 @@ open class VmActivity : ComponentActivity() {
     private val processLifetime = android.os.Binder()
     private val heldNavKeys = HeldNavKeys { code, down -> if (::vm.isInitialized) vm.input.key(code, down) }
     private lateinit var surfaceView: SurfaceView
+    /**
+     * Shows the GPU's frames instead of [surfaceView] while a skin turns the guest's display (a SurfaceView cannot be rotated, a TextureView
+     * can). It is the same guest picture on the same GPU path; only the host view it lands in differs.
+     */
+    private var textureView: android.view.TextureView? = null
+    private var texSurface: android.view.Surface? = null
+    /** the GPU frames go to [textureView] now (and [surfaceView] is hidden) */
+    @Volatile private var guestOnTexture = false
+    /** the guest's frames reach the host through a surface at all (the in-app GPU bridge or the GLES bridge), not through fb0 */
+    private var guestGpuView = false
+    /** the skin picture as the frame view shows it: the round screen draws its bezel from it */
+    private var skinBitmap: android.graphics.Bitmap? = null
     private lateinit var guest: GuestScreen
     // VNC server of the running guest (menu: Start/Stop VNC server)
     private var vnc: app.aemu.core.VncServer? = null
@@ -278,6 +290,7 @@ open class VmActivity : ComponentActivity() {
     private var adbdListener: ((Boolean) -> Unit)? = null
     private var logListener: ((String) -> Unit)? = null
     private var frameCallback: (() -> Unit)? = null
+    private var screenTimingCallback: (() -> String)? = null
     private var ledListener: ((app.aemu.core.Lights.Led?) -> Unit)? = null
     private var cutoutInsets = androidx.core.graphics.Insets.NONE
     private var orientationListener: android.view.OrientationEventListener? = null
@@ -405,6 +418,7 @@ open class VmActivity : ComponentActivity() {
         // Added for AEmulator Plus (2026-11-20): the phone's display is asked to run at the rate the guest ticks at (a guest at 90 Hz on a
         // phone that idles at 60), for the window and, from Android 11, for the guest's own surface.
         val refreshTick = app.aemu.core.RefreshRate.resolve(s.fbHz, app.aemu.core.RefreshRate.hostHz(this), s.gpu).tick
+        val hostDisplay = windowManager.defaultDisplay
         window.attributes = window.attributes.apply { preferredRefreshRate = refreshTick.toFloat() }
         surfaceView.holder.addCallback(object : SurfaceHolder.Callback {
             private fun hintRate(h: SurfaceHolder) {
@@ -414,12 +428,19 @@ open class VmActivity : ComponentActivity() {
             }
             override fun surfaceCreated(h: SurfaceHolder) { vm.surface = h.surface; hintRate(h) }
             override fun surfaceChanged(h: SurfaceHolder, f: Int, w: Int, ht: Int) { vm.surface = h.surface; hintRate(h) }
-            override fun surfaceDestroyed(h: SurfaceHolder) { vm.surface = null }
+            override fun surfaceDestroyed(h: SurfaceHolder) { if (vm.surface === h.surface) vm.surface = null }
         })
         // the guest's restart needs a fresh native window for the in-app GPU bridge (see GuestVm.reseatGlSurface)
         vm.resurface = {
             runOnUiThread {
-                if (surfaceView.visibility == View.VISIBLE) {
+                val tv = textureView
+                if (guestOnTexture && tv != null) {
+                    // a TextureView keeps its surface while hidden: taking it out of the window and putting it back makes a new one
+                    (tv.parent as? ViewGroup)?.let { parent ->
+                        val at = parent.indexOfChild(tv); val lp = tv.layoutParams
+                        parent.removeView(tv); parent.addView(tv, at, lp)
+                    }
+                } else if (surfaceView.visibility == View.VISIBLE) {
                     surfaceView.visibility = View.GONE
                     surfaceView.post { surfaceView.visibility = View.VISIBLE }
                 }
@@ -428,7 +449,9 @@ open class VmActivity : ComponentActivity() {
         guestW = gw; guestH = gh
         guest = GuestScreen(this, gw, gh).apply {
             input = vm.input
+            hostRefreshRate = { hostDisplay.mode.refreshRate }
             fb = if (vm.recoveryMode) app.aemu.core.RecoveryImage.fb(vm.paths) else vm.paths.fb
+            if (vm.recoveryMode) framebufferPage = app.aemu.core.RecoveryImage.framebufferPage(vm.paths)
             if (vm.recoveryMode || vm.nativeUi) pages = 2
             // Android 0.9 / 1.0 / 1.1: libagl pages between two halves of fb0 (the translator reports yres_virtual = 2 * yres, see LegacyFirmware.API1_TRANSLATOR)
             if (!vm.recoveryMode && !vm.nativeUi && vm.engine == app.aemu.core.Engine.KK && vm.img.arch == app.aemu.core.GuestArch.ARM && vm.img.api in 1..2) pages = 2
@@ -439,12 +462,37 @@ open class VmActivity : ComponentActivity() {
         val useBridge = vm.engine == Engine.KK && s.gpu && !vm.recoveryMode && !vm.nativeUi && vm.img.api < 21
         // the arm64 engine's GLES bridge shows SurfaceFlinger's frames in the same view, straight from the GPU; until
         // the first of them (and with the software renderer) the screen is fb0 as before
-        val direct = vm.engine == Engine.N64 && vm.kernel.gpuBridge64 && s.gpu && !vm.recoveryMode
+        val direct = vm.engine == Engine.N64 && vm.supportsNativeGpuBridge && s.gpu && !vm.recoveryMode
         if (direct) { surfaceView.holder.setFixedSize(gw, gh); guest.direct = { app.aemu.core.GlHost.presented() } }
-        surfaceView.visibility = if (useBridge || direct) View.VISIBLE else View.GONE
+        guestGpuView = useBridge || direct
+        surfaceView.visibility = if (guestGpuView) View.VISIBLE else View.GONE
         guest.passthrough = useBridge
         guest.bridgeMode = useBridge
         box.addView(surfaceView, FrameLayout.LayoutParams(-1, -1))
+        // the twin of the SurfaceView for a skin that turns the display: hidden (and without a surface) until one does
+        textureView = android.view.TextureView(this).apply {
+            visibility = View.GONE
+            surfaceTextureListener = object : android.view.TextureView.SurfaceTextureListener {
+                override fun onSurfaceTextureAvailable(st: android.graphics.SurfaceTexture, w: Int, h: Int) {
+                    // the guest draws at its own size, whatever size the view has (the SurfaceView's fixed size does the same)
+                    st.setDefaultBufferSize(gw, gh)
+                    val surf = android.view.Surface(st)
+                    texSurface = surf
+                    if (android.os.Build.VERSION.SDK_INT >= 30) runCatching {
+                        surf.setFrameRate(refreshTick.toFloat(), android.view.Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE)
+                    }
+                    if (guestOnTexture) vm.surface = surf
+                }
+                override fun onSurfaceTextureSizeChanged(st: android.graphics.SurfaceTexture, w: Int, h: Int) {}
+                override fun onSurfaceTextureDestroyed(st: android.graphics.SurfaceTexture): Boolean {
+                    texSurface?.let { if (vm.surface === it) vm.surface = null; it.release() }
+                    texSurface = null
+                    return true
+                }
+                override fun onSurfaceTextureUpdated(st: android.graphics.SurfaceTexture) {}
+            }
+        }
+        box.addView(textureView, FrameLayout.LayoutParams(-1, -1))
         box.addView(guest, FrameLayout.LayoutParams(-1, -1))
         // the theme's frame picture, behind the guest screen
         frameView = android.widget.ImageView(this).apply { scaleType = android.widget.ImageView.ScaleType.CENTER_CROP }
@@ -501,10 +549,14 @@ open class VmActivity : ComponentActivity() {
             val skin = look.skinScreen.takeIf { look.isSkin }
             val skinPic = skinSize
             val fv = frameView
-            // a device skin is a portrait phone with its bar (if any) at the bottom
-            if (skin != null && skinPic != null && fv != null && controlsTurns == 0 && aw <= ah) {
-                val l = app.aemu.core.DeviceSkin.layout(aw, (ah - controlsHeightPx).coerceAtLeast(1), skinPic.first, skinPic.second,
-                    skin, look.skinKeys, gw, gh, led = look.skinLed ?: app.aemu.core.SkinPoint.aboveScreen(skin))
+            // A device skin fits the room the bar leaves, whichever way the host is held: the bar sits at the bottom, or (a host turned to
+            // landscape with the bar kept on the device's own edge) at a side. The picture is never stretched to the window.
+            if (skin != null && skinPic != null && fv != null) {
+                val room = DisplayGeometry.available(aw, ah, controlsHeightPx, controlsTurns, false)
+                val turns = look.skinTurns
+                val l = app.aemu.core.DeviceSkin.layout(room.width, room.height, skinPic.first, skinPic.second,
+                    skin, look.skinKeys, gw, gh, offsetX = room.left, offsetY = room.top,
+                    led = look.skinLed ?: app.aemu.core.SkinPoint.aboveScreen(skin), guestTurns = turns)
                 fun place(v: View, b: app.aemu.core.DeviceSkin.Box) {
                     val p = v.layoutParams as FrameLayout.LayoutParams
                     if (p.width != b.width || p.height != b.height || p.leftMargin != b.left || p.topMargin != b.top || p.gravity != (Gravity.LEFT or Gravity.TOP)) {
@@ -513,16 +565,31 @@ open class VmActivity : ComponentActivity() {
                         v.layoutParams = p
                     }
                 }
-                box.rotation = 0f
                 place(fv, l.image)
-                place(box, l.guest)
-                cutoutView?.let { place(it, l.guest); it.visibility = if (cutoutWanted) View.VISIBLE else View.GONE }
+                // the guest's own view is laid out in its own shape and turned: its touches (and the picture on the GPU path) turn with it
+                place(box, l.guestView)
+                box.rotation = turns * 90f
+                syncGuestSurface(turns != 0)
+                guest.roundTouch = look.skinRound
+                cutoutView?.let { cv ->
+                    // the cutout, the overlay and the round bezel stay as the phone has them: they lie over the turned screen, unturned
+                    place(cv, l.guest)
+                    cv.round = look.skinRound
+                    cv.bezelColor = vmTheme.frameColor
+                    cv.bezel = if (look.skinRound) skinBitmap else null
+                    if (look.skinRound && l.image.width > 0 && l.image.height > 0) cv.bezelSrc = android.graphics.RectF(
+                        (l.guest.left - l.image.left).toFloat() / l.image.width, (l.guest.top - l.image.top).toFloat() / l.image.height,
+                        (l.guest.right - l.image.left).toFloat() / l.image.width, (l.guest.bottom - l.image.top).toFloat() / l.image.height)
+                    cv.visibility = if (cutoutWanted || look.skinRound) View.VISIBLE else View.GONE
+                }
                 if (guestTopPx != l.guest.top) guestTopPx = l.guest.top
                 if (skinLayout != l) skinLayout = l
                 return@layout
             }
             if (skinLayout != null) skinLayout = null
-            cutoutView?.visibility = View.GONE          // the cutout belongs to the skin picture: without the skin there is nothing to match
+            cutoutView?.let { it.visibility = View.GONE; it.round = false; it.bezel = null }  // the cutout belongs to the skin picture: without the skin there is nothing to match
+            guest.roundTouch = false
+            syncGuestSurface(false)
             fv?.let { v ->
                 val p = v.layoutParams as FrameLayout.LayoutParams
                 if (p.width != -1 || p.height != -1 || p.leftMargin != 0 || p.topMargin != 0) {
@@ -559,8 +626,10 @@ open class VmActivity : ComponentActivity() {
         }
         root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateGuestLayout?.invoke() }
 
-        frameCallback = { guest.rings++; guest.poke() }
+        frameCallback = guest::framePosted
         vm.onFrame = frameCallback
+        screenTimingCallback = { "requested_hz=$refreshTick\n" + guest.frameTiming() }
+        vm.screenTiming = screenTimingCallback
         state = vm.state
         logLines.addAll(vm.lines().takeLast(200))
         stateListener = { st: GuestVm.State -> runOnUiThread { state = st } }
@@ -626,6 +695,7 @@ open class VmActivity : ComponentActivity() {
         applyTabBar()
         applyVmTheme()
         applyCutoutBarrier()
+        if (::vm.isInitialized && guestOnTexture) texSurface?.let { if (it.isValid && vm.surface == null) vm.surface = it }
         orientationListener?.enable()
         if (::vm.isInitialized) { vm.cameraVisible(true); vm.micVisible(true); vm.motionVisible(true); if (vm.engine == Engine.N64) vm.sensors.resume(true) }
     }
@@ -641,6 +711,9 @@ open class VmActivity : ComponentActivity() {
 
     override fun onStop() {
         if (::vm.isInitialized && panePos != null) hideFeeds()
+        // a SurfaceView loses its surface when the window goes away and the guest's frames are dropped; a TextureView keeps its own, and
+        // nothing would take the frames from it: let go of it here, the guest takes it again in onResume
+        if (::vm.isInitialized && guestOnTexture && texSurface != null && vm.surface === texSurface) vm.surface = null
         super.onStop()
     }
 
@@ -751,6 +824,7 @@ open class VmActivity : ComponentActivity() {
             // a window that goes (tab minimized) leaves the machine running: take this window's hooks off it
             vm.resurface = null
             if (vm.onFrame === frameCallback) vm.onFrame = null
+            if (vm.screenTiming === screenTimingCallback) vm.screenTiming = null
             stateListener?.let { vm.removeOnState(it) }
             adbdListener?.let { vm.removeOnAdbd(it) }
             logListener?.let { vm.removeOnLog(it) }
@@ -1048,6 +1122,53 @@ open class VmActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Where the GPU's frames of the guest land: the [surfaceView] normally, the [textureView] while the guest's display is turned on a skin
+     * (only a TextureView can be rotated). Nothing happens for a guest that does not draw through a surface (fb0 is turned like any view).
+     */
+    private fun syncGuestSurface(wantTexture: Boolean) {
+        val tv = textureView ?: return
+        if (!::surfaceView.isInitialized || !guestGpuView) return
+        if (wantTexture == guestOnTexture) return
+        guestOnTexture = wantTexture
+        if (wantTexture) {
+            // the texture's surface is handed over as soon as it exists; the SurfaceView's old one is dropped only if it is still the guest's
+            surfaceView.visibility = View.GONE
+            tv.visibility = View.VISIBLE
+            texSurface?.let { if (it.isValid) vm.surface = it }
+        } else {
+            surfaceView.visibility = View.VISIBLE
+            tv.visibility = View.GONE
+            if (surfaceView.holder.surface.isValid) vm.surface = surfaceView.holder.surface
+        }
+    }
+
+    /** the view that shows the GPU's frames is there and has a size (see [copyGpuFrame]) */
+    private fun gpuFrameReady(): Boolean {
+        val tv = textureView
+        return if (guestOnTexture && tv != null) tv.isAvailable && tv.width > 0 && tv.height > 0
+        else surfaceView.width > 0 && surfaceView.height > 0 && surfaceView.holder.surface.isValid
+    }
+
+    private fun gpuFrameWidth() = if (guestOnTexture) textureView?.width ?: 0 else surfaceView.width
+    private fun gpuFrameHeight() = if (guestOnTexture) textureView?.height ?: 0 else surfaceView.height
+
+    /**
+     * Copies the GPU's current frame of the guest into [into] (scaled to it), however it is shown: PixelCopy of the SurfaceView, or the
+     * TextureView's own copy. The frame is the guest's own, never the turned one a skin shows. [done] runs on [handler]'s thread.
+     */
+    private fun copyGpuFrame(into: android.graphics.Bitmap, handler: android.os.Handler, done: (Boolean) -> Unit) {
+        val tv = textureView
+        if (guestOnTexture && tv != null) {
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                val ok = runCatching { tv.isAvailable && tv.getBitmap(into) != null }.getOrDefault(false)
+                handler.post { done(ok) }
+            }
+        } else {
+            android.view.PixelCopy.request(surfaceView, into, { res -> done(res == android.view.PixelCopy.SUCCESS) }, handler)
+        }
+    }
+
     /** Switches the skin to its other display mode (a key zone "mode" of the skin does this). */
     private fun switchSkinMode() {
         if (vmTheme.skinAlt == null) return
@@ -1085,6 +1206,7 @@ open class VmActivity : ComponentActivity() {
             fv.visibility = if (bmp != null) View.VISIBLE else View.GONE
             fv.scaleType = if (look.isSkin) android.widget.ImageView.ScaleType.FIT_XY else android.widget.ImageView.ScaleType.CENTER_CROP
             skinSize = if (look.isSkin && bmp != null) bmp.width to bmp.height else null
+            skinBitmap = if (look.isSkin) bmp else null
             root.post { updateGuestLayout?.invoke() }
         }
         cutoutView?.let { cv ->
@@ -1118,16 +1240,16 @@ open class VmActivity : ComponentActivity() {
         val g = guest
         val dir = app.aemu.core.VmPaths(this, vm.img.id).dir
         if (g.w <= 0 || g.h <= 0) return
-        if (g.passthrough && surfaceView.width > 0 && surfaceView.height > 0 && surfaceView.holder.surface.isValid) {
-            // PixelCopy scales into the (small) bitmap it is given
+        if (g.passthrough && gpuFrameReady()) {
+            // the copy scales into the (small) bitmap it is given
             val bmp = android.graphics.Bitmap.createBitmap(270, (270L * g.h / g.w).toInt().coerceIn(1, 810), android.graphics.Bitmap.Config.ARGB_8888)
             runCatching {
-                android.view.PixelCopy.request(surfaceView, bmp, { res ->
+                copyGpuFrame(bmp, android.os.Handler(android.os.Looper.getMainLooper())) { ok ->
                     thread {
-                        if (res == android.view.PixelCopy.SUCCESS && !app.aemu.core.Screenshot.isBlank(bmp)) app.aemu.core.Screenshot.saveThumbnail(dir, bmp)
+                        if (ok && !app.aemu.core.Screenshot.isBlank(bmp)) app.aemu.core.Screenshot.saveThumbnail(dir, bmp)
                         bmp.recycle()
                     }
-                }, android.os.Handler(android.os.Looper.getMainLooper()))
+                }
             }.onFailure { bmp.recycle() }
             return
         }
@@ -1141,18 +1263,18 @@ open class VmActivity : ComponentActivity() {
         val vmId = vm.img.id
         val fmt = if (vm.recoveryMode) vm.recoveryFormat else g.format
         // in-app GPU bridge: the guest never writes fb0, the frame only exists on the SurfaceView
-        if (g.passthrough && surfaceView.width > 0 && surfaceView.height > 0 && surfaceView.holder.surface.isValid) {
-            val bmp = android.graphics.Bitmap.createBitmap(surfaceView.width, surfaceView.height, android.graphics.Bitmap.Config.ARGB_8888)
+        if (g.passthrough && gpuFrameReady()) {
+            val bmp = android.graphics.Bitmap.createBitmap(gpuFrameWidth(), gpuFrameHeight(), android.graphics.Bitmap.Config.ARGB_8888)
             val h = android.os.Handler(android.os.Looper.getMainLooper())
             runCatching {
-                android.view.PixelCopy.request(surfaceView, bmp, { res ->
+                copyGpuFrame(bmp, h) { ok ->
                     thread {
-                        val saved = if (res == android.view.PixelCopy.SUCCESS)
+                        val saved = if (ok)
                             runCatching { app.aemu.core.Screenshot.takeBitmap(this, vmId, bmp, g.w, g.h) }.getOrNull() else null
                         bmp.recycle()
                         toast(if (saved != null) getString(R.string.m_screenshot_saved, saved) else getString(R.string.m_failed))
                     }
-                }, h)
+                }
             }.onFailure { bmp.recycle(); toast(getString(R.string.m_failed)) }
             return
         }
@@ -1175,9 +1297,9 @@ open class VmActivity : ComponentActivity() {
             val fmt = if (vm.recoveryMode) vm.recoveryFormat else g.format
             return runCatching { app.aemu.core.Screenshot.readFrame(g.fb, g.w, g.h, fmt, g.pages, g.shownPage, px) }.getOrDefault(false)
         }
-        val sw = surfaceView.width
-        val sh = surfaceView.height
-        if (sw <= 0 || sh <= 0 || !surfaceView.holder.surface.isValid) return false
+        val sw = gpuFrameWidth()
+        val sh = gpuFrameHeight()
+        if (sw <= 0 || sh <= 0 || !gpuFrameReady()) return false
         val tmp = grabScratch?.takeIf { it.width == sw && it.height == sh }
             ?: android.graphics.Bitmap.createBitmap(sw, sh, android.graphics.Bitmap.Config.ARGB_8888).also { grabScratch = it }
         val out = grabOut?.takeIf { it.width == g.w && it.height == g.h }
@@ -1185,8 +1307,7 @@ open class VmActivity : ComponentActivity() {
         val done = java.util.concurrent.CountDownLatch(1)
         var ok = false
         runCatching {
-            android.view.PixelCopy.request(surfaceView, tmp, { r -> ok = r == android.view.PixelCopy.SUCCESS; done.countDown() },
-                android.os.Handler(grabThread.looper))
+            copyGpuFrame(tmp, android.os.Handler(grabThread.looper)) { r -> ok = r; done.countDown() }
         }.onFailure { return false }
         if (!done.await(500, java.util.concurrent.TimeUnit.MILLISECONDS) || !ok) return false
         android.graphics.Canvas(out).drawBitmap(tmp, null, android.graphics.Rect(0, 0, out.width, out.height), null)
@@ -1237,7 +1358,7 @@ open class VmActivity : ComponentActivity() {
         val h = guest.h
         if (dir == null || w <= 0 || h <= 0) { toast(getString(R.string.m_failed)); return }
         val name = "aemu-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) + ".mp4"
-        val r = app.aemu.core.ScreenRecorder(java.io.File(dir, name), w, h, { px -> grabFrame(px) }, vm::log)
+        val r = app.aemu.core.ScreenRecorder(java.io.File(dir, name), w, h, { px -> grabFrame(px) }, vm::log, vm.audio)
         if (!r.start()) { toast(getString(R.string.m_failed)); return }
         recorder = r; recOn = true
     }
@@ -1282,23 +1403,31 @@ open class VmActivity : ComponentActivity() {
 
     private fun sendSms(from: String, body: String) {
         thread {
-            // preferred: through the fake modem, the guest's telephony receives it like a real SMS (no shell, no `content` tool)
-            val num = from.trim()
+            val sender = from.trim()
             val t0 = System.currentTimeMillis()
-            if (vm.ril.deliverSms(num, body)) {
+            val cmd = "content insert --uri content://sms/inbox " +
+                "--bind address:s:${smsContentValue(sender)} --bind body:s:${smsContentValue(body)} " +
+                "--bind read:i:0 --bind date:l:$t0"
+            val out: String
+
+            if (vm.ril.deliverSms(sender, body)) {
                 toast(getString(R.string.m_sms_sent))
-                // some TouchWiz builds create the thread but never save the message: check after a grace period, store it ourselves
                 Thread.sleep(12_000)
-                SmsStore.ensureStored(vm.paths.root, num, body, t0, vm::log)
+                SmsStore.ensureStored(vm.paths.root, sender, body, t0, vm::log)
                 return@thread
             }
-            // telephony not up (or in "radio unavailable" mode): write into the SMS provider inbox instead
-            val cmd = "content insert --uri content://sms/inbox --bind address:s:${q(from)} --bind body:s:${q(body)} " +
-                "--bind read:i:0 --bind date:l:${System.currentTimeMillis()}"
-            val out = runCatching { vm.guestShell(cmd, 60_000) }.getOrElse { it.toString() }
-            toast(if (out.isBlank()) getString(R.string.m_sms_sent) else out.trim().take(200))
+            if (vm.img.api < 16) {
+                toast(getString(if (SmsStore.ensureStored(vm.paths.root, sender, body, t0, vm::log))
+                    R.string.m_sms_inbox_saved else R.string.m_failed))
+                return@thread
+            }
+            out = runCatching { vm.guestShell(cmd, 60_000) }.getOrElse { it.toString() }
+            toast(if (out.isBlank()) getString(R.string.m_sms_inbox_saved) else out.trim().take(200))
         }
     }
+
+    private fun smsContentValue(value: String): String =
+        q(if (vm.img.api >= 30) value.replace("\\", "\\\\").replace(":", "\\:") else value)
 
     @Composable
     private fun SmsDialog(onDone: () -> Unit) {
@@ -1308,7 +1437,10 @@ open class VmActivity : ComponentActivity() {
             title = { Text(stringResource(R.string.m_sms)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(from, { from = it }, label = { Text(stringResource(R.string.m_sms_from)) }, singleLine = true)
+                    OutlinedTextField(from, { from = it },
+                        label = { Text(stringResource(R.string.m_sms_from)) },
+                        supportingText = { Text(stringResource(R.string.m_sms_sender_hint)) },
+                        singleLine = true)
                     OutlinedTextField(body, { body = it }, label = { Text(stringResource(R.string.m_sms_body)) })
                 }
             },
@@ -1402,9 +1534,9 @@ open class VmActivity : ComponentActivity() {
                             Box {
                                 TextButton(onClick = { open = true }) { Text(NetworkType.label(net)) }
                                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                                    NetworkType.available(vm.img.api, vm.ril.cdma, vm.ril.lteOnCdma).forEach { e ->
+                                    NetworkType.available(vm.img.api, vm.ril.cdma, vm.ril.lteOnCdma, vm.ril.modernHal).forEach { e ->
                                         DropdownMenuItem(text = { Text(e.label) },
-                                            onClick = { open = false; net = e.tech; thread { vm.ril.setNetworkType(e.tech) } })
+                                            onClick = { open = false; net = e.tech; thread { vm.setReportedNetworkType(e.tech) } })
                                     }
                                 }
                             }
@@ -1694,8 +1826,10 @@ open class VmActivity : ComponentActivity() {
         // null = automatic; true/false = the person minimized or restored it
         var cardOverride by remember { mutableStateOf<Boolean?>(null) }
         LaunchedEffect(state) { if (state == GuestVm.State.RUNNING || state == GuestVm.State.FAILED || state == GuestVm.State.STOPPED) cardOverride = null }
-        val cardMinimized = cardOverride ?: (state == GuestVm.State.BOOTING)
-        val bootCard = state != GuestVm.State.RUNNING && !showLog && (state == GuestVm.State.FAILED || !cardMinimized)
+        val preparing = state == GuestVm.State.PREPARING
+        val booting = state == GuestVm.State.BOOTING
+        val preparationMinimized = preparing && cardOverride == true
+        val bootCard = state != GuestVm.State.RUNNING && !showLog && !preparationMinimized
         // MMI/FTM builds ignore Back/Home/Recents/Menu: unless the user chose buttons, show volume + power
         // Recovery is driven by hardware keys too (and the strip must exist even when the user hid the navbar)
         val navSetting = when {
@@ -1710,12 +1844,14 @@ open class VmActivity : ComponentActivity() {
         // what the skin draws on its picture, in either display mode, while it is shown: those keys replace the bar and the floating windows
         val skinShown = skinLayout != null
         val themeKeys = if (skinShown) vmTheme.allKeys().map { it.action } else emptyList()
-        val skinNav = themeKeys.any { it is SkinAction.Nav }
+        // software buttons mode: the skin has no keys of the app's own, and the bar is on whenever the skin is shown
+        val softButtons = skinShown && vmTheme.skinSoftButtons
+        val skinNav = !softButtons && themeKeys.any { it is SkinAction.Nav }
         val skinKbd = themeKeys.any { it is SkinAction.Pad && it.group == PadGroup.KEYBOARD }
         val skinKeypad = themeKeys.any { it is SkinAction.Pad && it.group == PadGroup.KEYPAD }
         val skinGamepad = themeKeys.any { it is SkinAction.Pad && it.group == PadGroup.GAMEPAD }
         val skinSpen = themeKeys.any { it is SkinAction.SPen || it is SkinAction.SPenButton }
-        val showButtons = (vm.settings.showNavBar || vm.recoveryMode) && buttons.isNotEmpty() && (!skinNav || vm.recoveryMode)
+        val showButtons = (vm.settings.showNavBar || vm.recoveryMode || softButtons) && buttons.isNotEmpty() && (!skinNav || vm.recoveryMode)
         // "Go to recovery" (leave the stock recovery's "No command" screen): only in a stock recovery, whatever the settings
         val stockRecovery = remember(vm.recoveryMode) { vm.recoveryMode && app.aemu.core.RecoveryImage.kind(vm.paths) == app.aemu.core.RecoveryImage.Kind.STOCK }
         // Extra input methods (VM settings): the keypad is always available; mouse and keyboard needs the shim engine
@@ -1748,11 +1884,6 @@ open class VmActivity : ComponentActivity() {
         val gamepadLookShown = skinKeys.any { (a, _) -> a is SkinAction.Pad && a.group == PadGroup.GAMEPAD }
         LaunchedEffect(skinGamepad, gamepadLookShown, extraPlay) { if (skinGamepad && extraPlay) sliderOut = gamepadLookShown }
         Box(Modifier.fillMaxSize()) {
-            if (bootCard) Box(Modifier.fillMaxSize().pointerInput(state) {
-                detectTapGestures {
-                    if (state == GuestVm.State.PREPARING || state == GuestVm.State.BOOTING) cardOverride = true
-                }
-            })
             led?.takeIf { it.lit && showLed }?.let { l ->
                 // on a device skin the LED sits where the skin puts it; otherwise it stays above the screen, top centre
                 val spot = skinLayout?.led
@@ -1761,7 +1892,7 @@ open class VmActivity : ComponentActivity() {
             if (!showLog) skinKeys.forEach { (action, area) ->
                 key(action.id, area) {
                     when (action) {
-                        is SkinAction.Nav -> SkinKeyZone(action.button, area)
+                        is SkinAction.Nav -> if (!softButtons) SkinKeyZone(action.button, area)
                         // a key of the keyboard, keypad or gamepad drawn on the picture: held like a bar key, no window opens
                         is SkinAction.Pad -> {
                             val usable = when (action.group) { PadGroup.KEYBOARD -> extraKeyboard; PadGroup.KEYPAD -> extraKeypad; PadGroup.GAMEPAD -> extraPlay }
@@ -1789,24 +1920,30 @@ open class VmActivity : ComponentActivity() {
                     }
                 }
             }
-            // карточка загрузки
-            AnimatedVisibility(
+            if (!booting) AnimatedVisibility(
                 visible = bootCard,
                 enter = fadeIn(), exit = fadeOut(),
                 modifier = Modifier.fillMaxSize(),
-            ) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { BootCard(seconds) } }
+            ) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    BootCard(if (preparing) ({ cardOverride = true }) else null)
+                }
+            }
 
-            // minimized: a small pill, tap it to bring the card back
-            val pillState = state == GuestVm.State.BOOTING || state == GuestVm.State.PREPARING
-            if (pillState && cardMinimized && !showLog && (cardOverride == true || vm.screenUpAt == 0L)) {
-                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f),
+            if (!showLog && (preparationMinimized || (booting && vm.screenUpAt == 0L))) {
+                val expandPreparation = if (preparationMinimized) Modifier.clickable { cardOverride = false } else Modifier
+
+                Row(
                     modifier = Modifier.align(Alignment.TopStart).displayCutoutPadding().statusBarsPadding().padding(8.dp)
-                        .clip(CircleShape).clickable { cardOverride = false }) {
-                    Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        LoadingIndicator(Modifier.size(24.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.vm_booting_short, seconds.toInt()), style = MaterialTheme.typography.labelMedium)
-                    }
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f))
+                        .then(expandPreparation)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    LoadingIndicator(Modifier.size(24.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.vm_booting_short, seconds.toInt()), style = MaterialTheme.typography.labelMedium)
                 }
             }
 
@@ -2244,9 +2381,13 @@ open class VmActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun BootCard(seconds: Long) {
+    private fun BootCard(minimize: (() -> Unit)?) {
+        val interaction = if (minimize == null) Modifier else Modifier.pointerInput(minimize) {
+            detectTapGestures { minimize() }
+        }
+
         Card(
-            modifier = Modifier.widthIn(max = 360.dp).padding(24.dp).pointerInput(Unit) { detectTapGestures { } },
+            modifier = Modifier.widthIn(max = 360.dp).padding(24.dp).then(interaction),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.94f),
                 contentColor = MaterialTheme.colorScheme.onSurface),
             shape = MaterialTheme.shapes.extraLarge,
@@ -2283,12 +2424,11 @@ open class VmActivity : ComponentActivity() {
                     Spacer(Modifier.height(12.dp))
                     val phase = when (state) {
                         GuestVm.State.PREPARING -> stringResource(R.string.st_preparing)
-                        GuestVm.State.BOOTING -> stringResource(R.string.st_booting, seconds.toInt())
                         GuestVm.State.STOPPING -> stringResource(R.string.st_stopping)
                         else -> "…"
                     }
                     Text(phase, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    if (vm.img.bootCount == 0 && state == GuestVm.State.BOOTING) {
+                    if (vm.img.bootCount == 0 && state == GuestVm.State.PREPARING) {
                         Spacer(Modifier.height(6.dp))
                         Text(stringResource(R.string.first_boot_hint),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

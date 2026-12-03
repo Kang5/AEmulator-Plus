@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Bentuk layar</string>
+    <string name="sk_round">Layar bulat</string>
+    <string name="sk_round_sub">Tamu tampil melalui lingkaran (jam tangan). Sudut area layar tetap berupa gambar skin, dan sentuhan di sana tidak sampai ke tamu. Layar tamu dibuat persegi.</string>
+    <string name="sk_rotation">Putar layar</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Menggambar layar tamu yang diputar searah jarum jam di dalam area layar, seperti layar yang dipasang menyamping di ponsel. Sentuhan mengikutinya. Hanya gambar yang diputar: ROM, orientasi, dan resolusinya tetap sama, dan tangkapan layar mempertahankan orientasi tamu sendiri. Panah di editor menunjukkan ke mana bagian atas layar tamu menghadap.</string>
+    <string name="sk_soft">Tombol perangkat lunak</string>
+    <string name="sk_soft_sub">Menghapus tombol Kembali, Beranda, dan Menu milik aplikasi dari skin ini dan tidak menambahkan apa pun ke gambar. Bilah navigasi di layar otomatis diaktifkan setiap kali skin ini ditampilkan, apa pun pengaturan bilah navigasi VM.</string>
+</resources>

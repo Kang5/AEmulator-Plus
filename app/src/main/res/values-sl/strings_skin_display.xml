@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Oblika zaslona</string>
+    <string name="sk_round">Okrogel zaslon</string>
+    <string name="sk_round_sub">Gost je viden skozi krog (uro). Vogali območja zaslona ostanejo slika skina, dotiki tam pa do gosta ne pridejo. Zaslon gosta postane kvadraten.</string>
+    <string name="sk_rotation">Zasuči zaslon</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Nariše zaslon gosta, zavrtjen v smeri urnega kazalca znotraj območja zaslona, kot zaslon, vgrajen v telefon postrani. Dotik mu sledi. Zavrti se le slika: ROM, njegova usmerjenost in ločljivost ostanejo takšni, kot so, posnetki zaslona pa obdržijo gostovo lastno usmerjenost. Puščica v urejevalniku kaže, kam je obrnjen vrh zaslona gosta.</string>
+    <string name="sk_soft">Programski gumbi</string>
+    <string name="sk_soft_sub">Odstrani iz tega skina aplikaciji lastne tipke Nazaj, Domov in Meni ter sliki ne doda ničesar. Navigacijska vrstica na zaslonu se samodejno vklopi, kadar je ta skin prikazan, ne glede na nastavitev navigacijske vrstice VM.</string>
+</resources>

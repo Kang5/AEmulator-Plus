@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad vasakule</string>
     <string name="nav_right">D-pad paremale</string>
     <string name="nav_center">D-pad keskele</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Hiirekuul</string>
     <string name="nav_trackball_sub">Libistage ringi navigeerimisriba kohal, et kerida; puudutage, et valida.</string>
     <string name="nav_dpad_mode">Nooleklahvide režiim</string>

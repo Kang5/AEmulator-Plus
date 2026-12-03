@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad stânga</string>
     <string name="nav_right">D-pad dreapta</string>
     <string name="nav_center">D-pad centru</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Glisează pe cercul de deasupra barei de navigare pentru a derula; atinge pentru a selecta.</string>
     <string name="nav_dpad_mode">Mod taste săgeți</string>

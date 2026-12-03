@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">屏幕形状</string>
+    <string name="sk_round">圆形显示屏</string>
+    <string name="sk_round_sub">客户机通过一个圆形（手表）显示。屏幕区域的四角仍为皮肤图片，该处的触摸不会传给客户机。客户机屏幕会变为正方形。</string>
+    <string name="sk_rotation">旋转显示</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">在屏幕区域内将客户机的显示按顺时针方向旋转绘制，就像横向安装在手机中的屏幕。触摸随之旋转。只旋转画面：ROM、其方向和分辨率保持不变，截图保留客户机自身的方向。编辑器中的箭头显示客户机屏幕顶部所指的方向。</string>
+    <string name="sk_soft">软件按键</string>
+    <string name="sk_soft_sub">从此皮肤中移除应用自带的返回、主页和菜单键，且不向图片添加任何内容。只要显示此皮肤，无论虚拟机的导航栏设置如何，屏幕导航栏都会自动开启。</string>
+</resources>

@@ -586,4 +586,265 @@
     <string name="vs_gl_trace_sub">Հիշողության մեջ պահում է GPU-կամրջի վերջին 16 000 կանչերը՝ GL սխալով և յուրաքանչյուր նկարչության վիճակով, և ավելացնում է դրանք գրանցամատյանների արտահանմանը որպես gl-trace.txt։ Մի փոքր դանդաղեցնում է նկարելը, ուստի սովորաբար թողեք անջատված։ Բացեք սխալ նկարվող էկրանը, ապա արտահանեք գրանցամատյանները։ Ուժի մեջ է մտնում հաջորդ գործարկման ժամանակ։</string>
     <string name="vs_folder_share">Պանակի ընդհանուր օգտագործում</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Բեռնման լրացուցիչ հատկություններ</string>
+    <string name="vs_boot_props_sub">Մեկ key=value մեկ տողում, փոխանցվում է համակարգին բեռնման պահին, ինչպես հեռախոսի bootloader-ը (MIUI-ն դրանցից ընտրում է անունը, տարածաշրջանը, պաստառները և նախապես տեղադրված հավելվածները)։ Պատճենեք իրական հեռախոսից getprop-ով, օր.՝ ro.boot.hwc, ro.boot.hwversion և ro.boot.product.hardware.sku։ Կիրառվում է հաջորդ բեռնման ժամանակ։</string>
+    <string name="vs_wifi_network_n">Ցանց %1$d</string>
+    <string name="vs_wifi_extra_dup">Այս անունն արդեն օգտագործում է այլ ցանց</string>
+    <string name="vs_wifi_extra_remove">Հեռացնել</string>
+    <string name="vs_wifi_count">Ցանցերի քանակը</string>
+    <string name="vs_wifi_count_sub">+ ավելացնում է ցանց վերջում, − հեռացնում է վերջինը</string>
+    <string name="vs_wifi_security">Անվտանգություն</string>
+    <string name="vs_wifi_sec_none">Չկա (բաց)</string>
+    <string name="vs_wifi_secure_sub">8–63 նիշ</string>
+    <string name="vs_wifi_password_need">Օգտագործեք 8–63 նիշ</string>
+    <string name="vs_wifi_auto">Ավտոմատ միացում</string>
+    <string name="vs_wifi_auto_sub">Բեռնման պահին միանում է առաջին ցանցին։ Անջատված՝ VM-ը մեկնարկում է առանց Wi-Fi-ի (առանց ինտերնետի), քանի դեռ չեք միացել որևէ ցանցի իր սեփական կարգավորումներում։ Ցանցերի փոփոխությունները գործում են VM-ի աշխատանքի ընթացքում։</string>
+    <string name="vs_wifi_speed">Արագության սահման</string>
+    <string name="vs_wifi_speed_hint">օր.՝ 50</string>
+    <string name="vs_wifi_speed_none">Սահման չկա</string>
+    <string name="vs_wifi_speed_set">Կապի արագություն %1$s</string>
+    <string name="vs_wifi_speed_error">Մուտքագրեք թիվ (մինչև 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Սա A/B թարմացում է (payload.bin)։ Հին %1$s պատկերը վերակառուցելու համար հավելվածին անհրաժեշտ է այն ամբողջական firmware-ը, որից ներմուծվել է այս VM-ը (դրա OTA zip կամ payload.bin)։ Այն միայն ընթերցվում է և թարմացման ընթացքում ազատ տեղ է պահանջում։</string>
+    <string name="vs_ota_pick_base">Ընտրել հիմնական firmware-ը…</string>
+    <string name="vs_ota_base_chosen">Հիմնական firmware-ը ընտրված է (փոփոխելու համար սեղմեք)</string>
+    <string name="vs_wifi_band">Հաճախականության գոտի</string>
+    <string name="vs_wifi_standard">Wi-Fi ստանդարտ</string>
+    <string name="ota_auto_title">Համակարգի թարմացում</string>
+    <string name="ota_auto_preparing">Թարմացման փաթեթի ստուգում…</string>
+    <string name="ota_auto_working">Թարմացման տեղադրում… %1$s</string>
+    <string name="ota_auto_failed_title">Չհաջողվեց տեղադրել թարմացումը</string>
+    <string name="ota_auto_failed">%1$s\n\nՀամակարգը մնաց նույնը։</string>
+    <string name="ota_auto_boot">Մեկնարկել համակարգը</string>
+    <string name="ota_auto_recovery">Բացել recovery-ն</string>
+    <string name="th_brand_other">Այլ ապրանքանիշեր</string>
+    <string name="sk_dpi">Խտություն (dpi)</string>
+    <string name="sk_dpi_sub">Դատարկ = ավտոմատ՝ իրական հեռախոսը, որի անունով այս skin-ն է, այլապես չափից գնահատում։</string>
+    <string name="sk_dpi_auto">Դատարկ = ավտոմատ (այս չափի համար %1$d dpi)։</string>
+    <string name="sk_cutout">Կամերայի կտրվածք</string>
+    <string name="sk_cutout_none">Չկա</string>
+    <string name="sk_cutout_notch">Կտրվածք (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Անցք կենտրոնում (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Անցք ձախում (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Կաթիլային կտրվածք</string>
+    <string name="sk_overlay_pick">Շերտային պատկեր…</string>
+    <string name="sk_overlay_remove">Հեռացնել շերտը</string>
+    <string name="sk_overlay_note">Թափանցիկ հատվածներով PNG՝ ձգված այս skin-ի համակարգի էկրանի վրա և գծված կտրվածքից հետո։ Միայն նկար՝ համակարգը դեռ տեսնում է ամբողջ էկրանը։</string>
+    <string name="nav_dock">Խարիսխ դնել լողացող կոճակների շերտին</string>
+    <string name="vs_sec_emulation">Էմուլյացիա</string>
+    <string name="vs_sec_memory">Հիշողություն</string>
+    <string name="vs_sec_os_behavior">ՕՀ վարքագիծ</string>
+    <string name="vs_sec_hardware">Սարքային ապահովում</string>
+    <string name="vs_sec_os_image">ՕՀ պատկեր</string>
+    <string name="vs_sec_input">Մուտք</string>
+    <string name="vs_sec_debug">Ախտորոշում</string>
+    <string name="vs_vpn">VPN հավելվածներ</string>
+    <string name="vs_vpn_sub">Թույլ է տալիս համակարգի ներսում VPN հավելվածին ստեղծել իր թունելը։ Թունելի ակտիվ ժամանակ TCP, UDP և DNS (IPv4 և IPv6) անցնում են դրա միջով։ Անջատված է, քանի դեռ HTTP դեբագերը միացած է։ Կիրառվում է հաջորդ լրիվ մեկնարկին։</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Ինքնաշխատ</string>
+
+    <string name="setting_btn_export">Արտահանել…</string>
+
+    <string name="setting_btn_import">Ներմուծել…</string>
+
+    <string name="setting_btn_browse">Թերթել…</string>
+
+    <string name="setting_btn_reset">Վերականգնել…</string>
+
+    <string name="vm_export_sub">Պահեք այս VM-ը որպես ‎.aessvm‎ ֆայլ, որը կարող եք պահել որպես պահուստ կամ տեղափոխել այլ սարք։ Դուք եք որոշում՝ ներառե՞լ համակարգը, VM-ի կարգավորումները և օգտատիրոջ տվյալները։</string>
+
+    <string name="vm_import_settings_sub">Բեռնել VM-ի կարգավորումները ‎.aessvm‎ ֆայլից այս VM-ի մեջ։ Այս VM-ի պրոշիվկան և տվյալները չեն փոխվում։</string>
+
+    <string name="vmf_browse_sub">Դիտեք այս VM-ի ներսի ֆայլերը։ Պատճենեք դրանք ձեր սարքում, ավելացրեք ֆայլեր սարքից և ստեղծեք, վերանվանեք կամ ջնջեք ֆայլեր ու պանակներ։</string>
+
+    <string name="vm_reset_sub">Ընդմիշտ ջնջում է հյուրի հավելվածները, հաշիվները, կարգավորումները և ներքին տվյալները (‎/data‎ և ‎/cache‎)։ Պրոշիվկան, VM-ի կարգավորումները և ընդհանուր SD քարտի պանակը մնում են։ Սկզբում անջատեք VM-ը։</string>
+
+    <string name="vmf_import_host">Ֆայլերի ներմուծում սարքից</string>
+
+    <string name="vmf_importing">Ֆայլերը ներմուծվում են…</string>
+
+    <string name="vmf_import_destination">Ֆայլերը պատճենվում են VM-ի ‎/data/local/tmp‎ ուղղությամբ։ Սկզբում կանգնեցրեք բոլոր աշխատող VM-երը։</string>
+
+    <string name="vmf_import_done">Ներմուծվել է %1$d ֆայլ։</string>
+
+    <string name="vs_skin">Էկրանի կերպարանք</string>
+
+    <string name="vs_skin_default">Լռելյայն կերպարանք՝ %1$s</string>
+
+    <string name="vs_skin_size">Հյուրի լռելյայն էկրան՝ %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Կերպարանքի լուծաչափը (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Կերպարանքի լուծաչափը (այս կերպարանքը չի նշում)</string>
+
+    <string name="th_vm_title">Կերպարանք այս VM-ի համար</string>
+
+    <string name="th_vm_sub">Ընտրեք սարքի կերպարանք միայն այս VM-ի համար կամ թողեք լռելյայնը։ Կերպարանքը հյուրի էկրանը դնում է ներկայացվող հեռախոսի կամ պլանշետի լուծաչափին։</string>
+
+    <string name="th_vm_default">Լռելյայն կերպարանք</string>
+
+    <string name="th_vm_default_sub">Հիմա՝ %1$s (ընտրված է հավելվածի կարգավորումներում)</string>
+
+    <string name="th_default_hint">Սա յուրաքանչյուր VM-ի լռելյայն կերպարանքն է. VM-ը կարող է իր կարգավորումներում կրել սեփական կերպարանքը։ Յուրաքանչյուր կերպարանք նշում է ներկայացվող իրական սարքի հյուրի էկրանի չափը։</string>
+
+    <string name="vi_mouse">Մկնիկ</string>
+
+    <string name="vi_mouse_sub">Էմուլացված touchpad-ը փոխարինում է սենսորային էկրանին. էկրանը դառնում է մկնիկի գորգ։ Կիրառվում է հաջորդ լրիվ բեռնարկման ժամանակ։</string>
+
+    <string name="vi_keyboard_sub">Էմուլացված ապարատային ստեղնաշար և ստեղնաշարի կոճակ (կամ կերպարանքի գծած ստեղներ)։ Հպումն ու մկնիկը մնում են նույնը։ Կիրառվում է հաջորդ լրիվ բեռնարկման ժամանակ։</string>
+
+    <string name="sk_key_mode">Փոխել ցուցադրման ռեժիմը</string>
+
+    <string name="sk_key_mode_short">Ռեժիմ</string>
+
+    <string name="sk_key_spen">S-Pen անջատիչ</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen կողային կոճակ</string>
+
+    <string name="sk_key_spen_button_short">Գրիչի կոճակ</string>
+
+    <string name="sk_keys_keyboard">Ստեղնաշարի ստեղներ</string>
+
+    <string name="sk_keys_keypad">Թվային ստեղնաշարի ստեղներ</string>
+
+    <string name="sk_keys_gamepad">Խաղային վահանակի ստեղներ (Xperia Play)</string>
+
+    <string name="sk_keys_back">Հետ</string>
+
+    <string name="sk_mode_n">Ռեժիմ %1$d</string>
+
+    <string name="sk_mode_add">Ավելացնել երկրորդ ցուցադրման ռեժիմ</string>
+
+    <string name="sk_mode_remove">Հեռացնել երկրորդ ցուցադրման ռեժիմը</string>
+
+    <string name="sk_pad_sub">Ընտրեք ստեղն, ապա նկարում դեղին շրջանակը քաշեք դրա վրա։ Աշխատում է այնքան, քանի դեռ այդ մուտքագրման եղանակը միացված է սարքի կարգավորումներում. նրա լողացող պատուհանը չի բացվում։</string>
+
+    <string name="sk_help">Օգնություն</string>
+
+    <string name="sk_help_next">Հաջորդ</string>
+
+    <string name="sk_help_done">Պատրաստ է</string>
+
+    <string name="sk_help_skip">Բաց թողնել</string>
+
+    <string name="sk_help_page">%1$d՝ %2$d-ից</string>
+
+    <string name="sk_help_1_t">1. Ավելացրեք հեռախոսի նկարը</string>
+
+    <string name="sk_help_2_t">2. Հարմարեցրեք էկրանը</string>
+
+    <string name="sk_help_3_t">3. Լուծաչափ և խտություն</string>
+
+    <string name="sk_help_4_t">4. Ստեղներ նկարի վրա</string>
+
+    <string name="sk_help_5_t">5. LED, կտրվածք և ոճ</string>
+
+    <string name="sk_help_6_t">6. Երկրորդ ցուցադրման ռեժիմ (ըստ ցանկության)</string>
+
+    <string name="sk_help_1">Հպեք «Ավելացնել նոր PNG» (ներքևի աջ) և ընտրեք հեռախոսի նկար։ Թափանցիկ էկրանով PNG-ն լավագույնն է։ Հավելվածն ինքն է փորձում գտնել էկրանը։</string>
+
+    <string name="sk_help_2">Կապույտ մասը հյուրի էկրանի ցուցադրման վայրն է. Քաշեք այն տեղափոխելու համար, քաշեք անկյունի սպիտակ կետը չափը փոխելու համար։ ⋮ ընտրացանկի «Ինքնաշխատ գտնել էկրանը» նորից փորձում է։</string>
+
+    <string name="sk_help_3">Հպեք «Ընտրել լուծաչափ» (ներքևի ձախ) և սահմանեք նկարի հեռախոսի էկրանի չափն ու dpi-ն։ Կապույտ մասը պահում է այդ ձևը չափը փոխելիս։ Ավտոմատ արժեքի համար dpi-ն թողեք դատարկ։</string>
+
+    <string name="fb_title_save">Պահել պանակում</string>
+
+    <string name="fb_file_name">Ֆայլի անվանում</string>
+
+    <string name="fb_replace_title">Փոխարինե՞լ ֆայլը</string>
+
+    <string name="fb_replace_text">%1$s արդեն կա այս պանակում։ Փոխարինե՞լ</string>
+
+    <string name="fb_replace">Փոխարինել</string>
+
+    <string name="fb_not_writable">Հնարավոր չէ գրել այս պանակում։ Ընտրեք ուրիշը։</string>
+
+    <string name="fb_search_truncated">Ցուցադրվում են առաջին %1$d համընկնումները։ Որոնումը նեղացնելու համար ավելի շատ անուն գրեք։</string>
+
+    <string name="m_install_app">Տեղադրել հավելված հեռախոսից…</string>
+
+    <string name="m_install_app_sub">Պատճենեք այս հեռախոսում արդեն տեղադրված հավելվածի APK-ն համակարգում և տեղադրեք այն։</string>
+
+    <string name="m_install_app_title">Ընտրեք հավելված այս հեռախոսից</string>
+
+    <string name="m_install_app_search">Փնտրել հավելվածներ</string>
+
+    <string name="m_install_app_empty">Հավելվածներ չեն գտնվել</string>
+
+    <string name="m_install_app_done">%1$s-ը տեղադրված է</string>
+
+    <string name="m_install_app_start">%1$s-ը տեղադրվում է…</string>
+
+    <string name="m_install_app_no_apk">Այս հավելվածի APK-ն չի կարդացվում</string>
+
+    <string name="m_install_obb">Խաղի տվյալները պատճենվում են…</string>
+
+    <string name="m_install_bundle_empty">Այս ֆայլում տեղադրելի APK չկա</string>
+
+    <string name="m_install_bundle_needs_api21">Այս ֆայլը բաժանված է մի քանի APK-ի և պահանջում է Android 5.0 կամ նոր</string>
+
+    <string name="m_install_abi_hint">Հավելվածի նատիվ գրադարանները (%1$s) չեն համապատասխանում այս համակարգին, ուստի այն կարող է չաշխատել։</string>
+
+    <string name="catalog_search">Փնտրել ROM-ներ</string>
+
+    <string name="catalog_search_hint">Անվանում, տարբերակ, հեղինակ, նկարագրություն</string>
+
+    <string name="catalog_search_close">Փակել որոնումը</string>
+
+    <string name="catalog_search_clear">Մաքրել որոնումը</string>
+
+    <string name="catalog_search_empty">Ոչ մի ROM չի համապատասխանում որոնմանը։</string>
+
+    <string name="vmf_add_from_device">Ավելացնել ֆայլ սարքից</string>
+
+    <string name="vmf_replace_from_device">Փոխարինել սարքից</string>
+
+    <string name="vmf_replace_confirm_title">Փոխարինե՞լ ֆայլը</string>
+
+    <string name="vmf_replace_confirm">«%1$s»-ը VM-ում փոխարինե՞լ սարքից «%2$s»-ով։ Հին բովանդակությունը կկորչի։</string>
+
+    <string name="vmf_result_added">Ավելացվել է՝ %1$d։ Զբաղված անվանը տրվեց համար։</string>
+
+    <string name="vmf_result_replaced">«%1$s»-ը փոխարինվեց։</string>
+
+    <string name="vmf_working_add">Ավելացվում է…</string>
+
+    <string name="vmf_working_replace">Փոխարինվում է…</string>
+
+    <string name="sk_help_6">⋮ ընտրացանկի «Ավելացնել երկրորդ ցուցադրման ռեժիմ» կերպարանքին այլ տեսք է տալիս, օրինակ՝ դուրս քաշված ստեղնաշար կամ բացված ծալվող սարք։ Չիպերով անցեք Ռեժիմ 1-ի և Ռեժիմ 2-ի միջև, որպեսզի խմբագրեք յուրաքանչյուրը, և ամեն մեկին ավելացրեք «Փոխել ցուցադրման ռեժիմը» ստեղն, որ VM-ը կարողանա փոխել։ Ավարտելիս հպեք Պահել։ Այս օգնությունը միշտ վերևի ?-ի հետևում է։</string>
+
+    <string name="vmf_replace_not_file">Փոխարինել հնարավոր է միայն սովորական ֆայլ։</string>
+
+    <string name="vi_xperia_play_sub">Գրանցում է Xperia Play-ի սահիչի անջատիչը հյուրի մեջ և ավելացնում կոճակ նավիգացիոն շերտում, որը դուրս և ներս է հանում թվային ստեղնաշարը։ Քանի դեռ այն դուրս է, լողացող խաղային վահանակը ուղարկում է իր ստեղները հյուրին, և պրոշիվկան սահիչը տեսնում է բաց (էկրանի կողպեքը շրջանցվում է)։ Անալոգային touchpad-ները չեն էմուլացվում։ Միայն R800-ի համար. պահանջվում է VM-ի լրիվ վերագործարկում։</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d արդյունք</item>
+        <item quantity="other">%d արդյունք</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ ընտրացանկից ընտրեք «Ավելացնել ապարատային ստեղն»՝ Back, Home, ստեղնաշար, թվային ստեղնաշար, խաղային վահանակ կամ S-Pen անջատիչ։ Էկրանի տակ հայտնվում է դեղին շրջանակ. քաշեք այն նկարի կոճակի վրա և փոխեք չափը։ Այդ տեղը VM-ում հպելը սեղմում է ստեղնը, և նրա լողացող պատուհանը չի ցուցադրվում։ Հպեք շրջանակին ընտրելու համար, ապա «Հեռացնել ընտրված ստեղնը»։</string>
+
+    <string name="sk_help_5">Քաշեք կարմիր LED կետը հեռախոսի ծանուցման լույսի տեղը։ Սահիչների պատկերակը (ներքևի աջ) բացում է գույներ, էկրանի անկյուններ, տեսախցիկի կտրվածք և վերադրության նկար։</string>
+
+    <string name="vi_xperia_play">Xperia Play-ի սահիչ և խաղային վահանակ</string>
+
+    <string name="vi_xperia_play_toggle">Դուրս քաշել Xperia Play-ի խաղային վահանակը</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan-ի ռենդերեր</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64-բիթանոց հյուրերին տալիս է Vulkan 1.0 դրայվեր, որն աշխատում է հեռախոսի GPU-ի վրա։ Փորձնական. դեռ չի փորձարկվել իրական հեռախոսի վրա։ Ուժի մեջ է մտնում հաջորդ գործարկման ժամանակ։</string>
+    <string name="vs_wifi_emulated_ssid_sub">Մինչև 32 UTF-16 միավոր կամ որոշ Unicode անունների համար 96 UTF-8 բայթ</string>
+    <string name="m_sms_sender_hint">Մուտքագրեք հեռախոսահամար կամ ուղարկողի անուն։ Մոդեմի սահմանները գերազանցող անունները ուղիղ գնում են հյուրի մուտքային արկղ։</string>
+    <string name="m_sms_inbox_saved">SMS-ը ավելացվեց հյուրի մուտքային արկղին</string>
 </resources>

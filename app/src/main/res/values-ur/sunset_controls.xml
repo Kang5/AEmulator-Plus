@@ -18,6 +18,8 @@
     <string name="nav_left">D-pad بائیں</string>
     <string name="nav_right">D-pad دائیں</string>
     <string name="nav_center">D-pad درمیان</string>
+    <string name="nav_call">Call</string>
+    <string name="nav_end_call">End call</string>
     <string name="nav_trackball">ٹریک بال</string>
     <string name="nav_trackball_sub">گھمانے کے لیے نیویگیشن بار کے اوپر دائرے پر سوائپ کریں؛ منتخب کرنے کے لیے ٹیپ کریں۔</string>
     <string name="nav_dpad_mode">ایرو کی موڈ</string>

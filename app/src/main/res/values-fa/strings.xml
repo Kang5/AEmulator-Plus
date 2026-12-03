@@ -578,4 +578,275 @@
     <string name="vs_gl_trace_sub">آخرین ۱۶٬۰۰۰ فراخوانی پل GPU را همراه خطای GL و وضعیت هر رسم در حافظه نگه می‌دارد و آن‌ها را به‌صورت gl-trace.txt به خروجی گزارش‌ها می‌افزاید. رسم را کمی کند می‌کند، پس معمولاً خاموش بگذارید. صفحه‌ای را که بد رسم می‌شود باز کنید، سپس گزارش‌ها را خروجی بگیرید. در راه‌اندازی بعدی اعمال می‌شود.</string>
     <string name="vs_folder_share">اشتراک‌گذاری پوشه</string>
     <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">ویژگی‌های اضافی بوت</string>
+    <string name="vs_boot_props_sub">در هر خط یک key=value، هنگام بوت مانند بوت‌لودر گوشی به سیستم داده می‌شود (MIUI نام، منطقه، پس‌زمینه‌ها و برنامه‌های پیش‌نصب‌شده را از آن‌ها انتخاب می‌کند). آن‌ها را با getprop از گوشی واقعی کپی کنید، مثلاً ro.boot.hwc، ro.boot.hwversion و ro.boot.product.hardware.sku. در بوت بعدی اعمال می‌شود.</string>
+    <string name="vs_wifi_network_n">شبکه %1$d</string>
+    <string name="vs_wifi_extra_dup">این نام قبلاً توسط شبکه دیگری استفاده شده است</string>
+    <string name="vs_wifi_extra_remove">حذف</string>
+    <string name="vs_wifi_count">تعداد شبکه‌ها</string>
+    <string name="vs_wifi_count_sub">+ شبکه‌ای در انتها اضافه می‌کند، − آخری را حذف می‌کند</string>
+    <string name="vs_wifi_security">امنیت</string>
+    <string name="vs_wifi_sec_none">بدون (باز)</string>
+    <string name="vs_wifi_secure_sub">۸ تا ۶۳ نویسه</string>
+    <string name="vs_wifi_password_need">از ۸ تا ۶۳ نویسه استفاده کنید</string>
+    <string name="vs_wifi_auto">اتصال خودکار</string>
+    <string name="vs_wifi_auto_sub">هنگام بوت به اولین شبکه می‌پیوندد. خاموش: ماشین مجازی بدون Wi-Fi (بدون اینترنت) شروع می‌شود تا در تنظیمات خودش به شبکه‌ای بپیوندید. تغییرات شبکه‌ها هنگام اجرای ماشین اعمال می‌شود.</string>
+    <string name="vs_wifi_speed">محدودیت سرعت</string>
+    <string name="vs_wifi_speed_hint">مثلاً ۵۰</string>
+    <string name="vs_wifi_speed_none">بدون محدودیت</string>
+    <string name="vs_wifi_speed_set">سرعت پیوند %1$s</string>
+    <string name="vs_wifi_speed_error">یک عدد وارد کنید (حداکثر ۲۰۰۰ Gbps)</string>
+    <string name="vs_ota_needs_base">این یک به‌روزرسانی A/B است (payload.bin). برای بازسازی تصویر قدیمی %1$s برنامه به فریمور کاملی که این VM از آن وارد شده نیاز دارد (فایل OTA zip یا payload.bin آن). فقط خوانده می‌شود و هنگام به‌روزرسانی به فضای آزاد نیاز دارد.</string>
+    <string name="vs_ota_pick_base">انتخاب فریمور پایه…</string>
+    <string name="vs_ota_base_chosen">فریمور پایه انتخاب شد (برای تغییر ضربه بزنید)</string>
+    <string name="vs_wifi_band">باند فرکانسی</string>
+    <string name="vs_wifi_standard">استاندارد Wi-Fi</string>
+    <string name="ota_auto_title">به‌روزرسانی سیستم</string>
+    <string name="ota_auto_preparing">بررسی بسته به‌روزرسانی…</string>
+    <string name="ota_auto_working">نصب به‌روزرسانی… %1$s</string>
+    <string name="ota_auto_failed_title">به‌روزرسانی نصب نشد</string>
+    <string name="ota_auto_failed">%1$s\n\nسیستم به همان حالت ماند.</string>
+    <string name="ota_auto_boot">راه‌اندازی سیستم</string>
+    <string name="ota_auto_recovery">باز کردن recovery</string>
+    <string name="th_brand_other">برندهای دیگر</string>
+    <string name="sk_dpi">چگالی (dpi)</string>
+    <string name="sk_dpi_sub">خالی = خودکار: گوشی واقعی که این پوسته به نام آن است، در غیر این صورت تخمین از روی اندازه.</string>
+    <string name="sk_dpi_auto">خالی = خودکار (%1$d dpi برای این اندازه).</string>
+    <string name="sk_cutout">بریدگی دوربین</string>
+    <string name="sk_cutout_none">بدون</string>
+    <string name="sk_cutout_notch">ناچ (iPhone X)</string>
+    <string name="sk_cutout_punch_center">حفره وسط (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">حفره چپ (Galaxy S10)</string>
+    <string name="sk_cutout_drop">ناچ قطره‌ای</string>
+    <string name="sk_overlay_pick">تصویر پوششی…</string>
+    <string name="sk_overlay_remove">حذف پوشش</string>
+    <string name="sk_overlay_note">یک PNG با نواحی شفاف، کشیده روی صفحه سیستم این پوسته و پس از بریدگی رسم می‌شود. فقط یک نقاشی: سیستم همچنان کل صفحه را می‌بیند.</string>
+    <string name="nav_dock">اتصال نوار دکمه شناور</string>
+    <string name="vs_sec_emulation">شبیه‌سازی</string>
+    <string name="vs_sec_memory">حافظه</string>
+    <string name="vs_sec_os_behavior">رفتار سیستم‌عامل</string>
+    <string name="vs_sec_hardware">سخت‌افزار</string>
+    <string name="vs_sec_os_image">تصویر سیستم‌عامل</string>
+    <string name="vs_sec_input">ورودی</string>
+    <string name="vs_sec_debug">اشکال‌زدایی</string>
+    <string name="vs_vpn">برنامه‌های VPN</string>
+    <string name="vs_vpn_sub">به برنامه VPN داخل سیستم اجازه می‌دهد تونل خودش را بسازد. تا وقتی تونل فعال است، TCP، UDP و DNS (IPv4 و IPv6) از آن عبور می‌کنند. هنگام روشن بودن اشکال‌زدا HTTP خاموش است. در شروع کامل بعدی اعمال می‌شود.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">خودکار</string>
+
+    <string name="setting_btn_export">برون‌برد…</string>
+
+    <string name="setting_btn_import">درون‌برد…</string>
+
+    <string name="setting_btn_browse">مرور…</string>
+
+    <string name="setting_btn_reset">بازنشانی…</string>
+
+    <string name="vm_export_sub">این VM را به‌صورت فایل ‎.aessvm‎ ذخیره کنید تا بتوانید پشتیبان بگیرید یا به دستگاه دیگری منتقل کنید. انتخاب اینکه سیستم، تنظیمات VM و داده‌های کاربر گنجانده شود یا نه با شماست.</string>
+
+    <string name="vm_import_settings_sub">تنظیمات VM را از فایل ‎.aessvm‎ در این VM بارگذاری کنید. فریمور و داده‌های این VM تغییر نمی‌کند.</string>
+
+    <string name="vmf_browse_sub">فایل‌های داخل این VM را ببینید. آن‌ها را به دستگاه خود کپی کنید، از دستگاه فایل اضافه کنید و فایل‌ها و پوشه‌ها را بسازید، تغییر نام دهید یا حذف کنید.</string>
+
+    <string name="vm_reset_sub">برنامه‌های مهمان، حساب‌ها، تنظیمات و داده‌های داخلی (‎/data‎ و ‎/cache‎) را برای همیشه حذف می‌کند. فریمور، تنظیمات VM و پوشه مشترک کارت SD می‌ماند. ابتدا VM را خاموش کنید.</string>
+
+    <string name="vmf_import_host">درون‌برد فایل‌ها از دستگاه</string>
+
+    <string name="vmf_importing">در حال درون‌برد فایل‌ها…</string>
+
+    <string name="vmf_import_destination">فایل‌ها در ‎/data/local/tmp‎ داخل VM کپی می‌شوند. ابتدا همه VMهای در حال اجرا را متوقف کنید.</string>
+
+    <string name="vmf_import_done">%1$d فایل درون‌برد شد.</string>
+
+    <string name="vs_skin">پوسته صفحه‌نمایش</string>
+
+    <string name="vs_skin_default">پوسته پیش‌فرض: %1$s</string>
+
+    <string name="vs_skin_size">صفحه پیش‌فرض مهمان: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">وضوح پوسته (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">وضوح پوسته (این پوسته هیچ مقداری نمی‌دهد)</string>
+
+    <string name="th_vm_title">پوسته برای این VM</string>
+
+    <string name="th_vm_sub">یک پوسته دستگاه فقط برای این VM انتخاب کنید یا پوسته پیش‌فرض را بگذارید. پوسته صفحه مهمان را به وضوح تلفن یا تبلتی که نمایش می‌دهد تنظیم می‌کند.</string>
+
+    <string name="th_vm_default">پوسته پیش‌فرض</string>
+
+    <string name="th_vm_default_sub">اکنون: %1$s (در تنظیمات برنامه انتخاب شده)</string>
+
+    <string name="th_default_hint">این پوسته پیش‌فرض هر VM است؛ هر VM می‌تواند در تنظیمات خود پوسته خودش را داشته باشد. هر پوسته اندازه صفحه مهمان دستگاه واقعی‌ای که نمایش می‌دهد را ذکر می‌کند.</string>
+
+    <string name="vi_mouse">ماوس</string>
+
+    <string name="vi_mouse_sub">یک تاچ‌پد شبیه‌سازی‌شده جای صفحه لمسی را می‌گیرد: صفحه به پد ماوس تبدیل می‌شود. در بوت کامل بعدی اعمال می‌شود.</string>
+
+    <string name="vi_keyboard_sub">یک صفحه‌کلید سخت‌افزاری شبیه‌سازی‌شده و یک دکمه صفحه‌کلید (یا کلیدهایی که پوسته می‌کشد). لمس و ماوس همان‌طور می‌مانند. در بوت کامل بعدی اعمال می‌شود.</string>
+
+    <string name="sk_key_mode">تغییر حالت نمایش</string>
+
+    <string name="sk_key_mode_short">حالت</string>
+
+    <string name="sk_key_spen">کلید S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">دکمه کناری S-Pen</string>
+
+    <string name="sk_key_spen_button_short">دکمه قلم</string>
+
+    <string name="sk_keys_keyboard">کلیدهای صفحه‌کلید</string>
+
+    <string name="sk_keys_keypad">کلیدهای صفحه‌کلید عددی</string>
+
+    <string name="sk_keys_gamepad">کلیدهای گیم‌پد (Xperia Play)</string>
+
+    <string name="sk_keys_back">بازگشت</string>
+
+    <string name="sk_mode_n">حالت %1$d</string>
+
+    <string name="sk_mode_add">افزودن حالت نمایش دوم</string>
+
+    <string name="sk_mode_remove">حذف حالت نمایش دوم</string>
+
+    <string name="sk_pad_sub">یک کلید انتخاب کنید، سپس کادر زرد را در تصویر روی آن بکشید. تا زمانی که آن روش ورودی در تنظیمات دستگاه روشن باشد کار می‌کند؛ پنجره شناورش باز نمی‌شود.</string>
+
+    <string name="sk_help">راهنما</string>
+
+    <string name="sk_help_next">بعدی</string>
+
+    <string name="sk_help_done">پایان</string>
+
+    <string name="sk_help_skip">رد کردن</string>
+
+    <string name="sk_help_page">%1$d از %2$d</string>
+
+    <string name="sk_help_1_t">۱. تصویر گوشی را اضافه کنید</string>
+
+    <string name="sk_help_2_t">۲. صفحه را تنظیم کنید</string>
+
+    <string name="sk_help_3_t">۳. وضوح و چگالی</string>
+
+    <string name="sk_help_4_t">۴. کلیدها روی تصویر</string>
+
+    <string name="sk_help_5_t">۵. LED، بریدگی و سبک</string>
+
+    <string name="sk_help_6_t">۶. حالت نمایش دوم (اختیاری)</string>
+
+    <string name="sk_help_1">روی «افزودن PNG جدید» (پایین راست) بزنید و تصویر یک گوشی را انتخاب کنید. PNG با صفحه شفاف بهترین نتیجه را می‌دهد. برنامه خودش سعی می‌کند صفحه را پیدا کند.</string>
+
+    <string name="sk_help_2">ناحیه آبی جایی است که صفحه مهمان نمایش داده می‌شود. برای جابه‌جایی آن را بکشید، برای تغییر اندازه نقطه سفید گوشه را بکشید. «یافتن خودکار صفحه» در منوی ⋮ دوباره تلاش می‌کند.</string>
+
+    <string name="sk_help_3">روی «انتخاب وضوح» (پایین چپ) بزنید و اندازه صفحه و dpi گوشی داخل تصویر را تنظیم کنید. ناحیه آبی هنگام تغییر اندازه این شکل را نگه می‌دارد. برای مقدار خودکار، dpi را خالی بگذارید.</string>
+
+    <string name="fb_title_save">ذخیره در پوشه</string>
+
+    <string name="fb_file_name">نام فایل</string>
+
+    <string name="fb_replace_title">فایل جایگزین شود؟</string>
+
+    <string name="fb_replace_text">%1$s از قبل در این پوشه هست. جایگزین شود؟</string>
+
+    <string name="fb_replace">جایگزینی</string>
+
+    <string name="fb_not_writable">نوشتن در این پوشه ممکن نیست. پوشه دیگری انتخاب کنید.</string>
+
+    <string name="fb_search_truncated">اولین %1$d نتیجه نمایش داده می‌شود. برای محدودتر کردن جستجو بخش بیشتری از نام را بنویسید.</string>
+
+    <string name="m_install_app">نصب برنامه از گوشی…</string>
+
+    <string name="m_install_app_sub">APK برنامه‌ای که از قبل روی این گوشی نصب است را در سیستم کپی و نصب کنید.</string>
+
+    <string name="m_install_app_title">یک برنامه از این گوشی انتخاب کنید</string>
+
+    <string name="m_install_app_search">جستجوی برنامه‌ها</string>
+
+    <string name="m_install_app_empty">برنامه‌ای یافت نشد</string>
+
+    <string name="m_install_app_done">%1$s نصب شد</string>
+
+    <string name="m_install_app_start">در حال نصب %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK این برنامه خوانده نمی‌شود</string>
+
+    <string name="m_install_obb">در حال کپی داده‌های بازی…</string>
+
+    <string name="m_install_bundle_empty">در این فایل APK قابل نصبی یافت نشد</string>
+
+    <string name="m_install_bundle_needs_api21">این فایل به چند APK تقسیم شده و به Android 5.0 یا جدیدتر نیاز دارد</string>
+
+    <string name="m_install_abi_hint">کتابخانه‌های نیتیو برنامه (%1$s) با این سیستم نمی‌خوانند، پس شاید اجرا نشود.</string>
+
+    <string name="catalog_search">جستجوی ROM</string>
+
+    <string name="catalog_search_hint">نام، نسخه، سازنده، توضیحات</string>
+
+    <string name="catalog_search_close">بستن جستجو</string>
+
+    <string name="catalog_search_clear">پاک کردن جستجو</string>
+
+    <string name="catalog_search_empty">هیچ ROMی با جستجوی شما مطابقت ندارد.</string>
+
+    <string name="vmf_add_from_device">افزودن فایل از دستگاه</string>
+
+    <string name="vmf_replace_from_device">جایگزینی از دستگاه</string>
+
+    <string name="vmf_replace_confirm_title">فایل جایگزین شود؟</string>
+
+    <string name="vmf_replace_confirm">«%1$s» در VM با «%2$s» از دستگاه جایگزین شود؟ محتوای قبلی از بین می‌رود.</string>
+
+    <string name="vmf_result_added">افزوده شد: %1$d. نام اشغال‌شده شماره گرفت.</string>
+
+    <string name="vmf_result_replaced">«%1$s» جایگزین شد.</string>
+
+    <string name="vmf_working_add">در حال افزودن…</string>
+
+    <string name="vmf_working_replace">در حال جایگزینی…</string>
+
+    <string name="sk_help_6">«افزودن حالت نمایش دوم» در منوی ⋮ به پوسته ظاهر دیگری می‌دهد، مثلاً صفحه‌کلید کشیده‌شده یا دستگاه تاشوی باز. با چیپ‌ها بین حالت ۱ و حالت ۲ جابه‌جا شوید تا هر یک را ویرایش کنید و به هر کدام کلید «تغییر حالت نمایش» بیفزایید تا VM بتواند عوض کند. در پایان ذخیره را بزنید. این راهنما همیشه پشت ? بالاست.</string>
+
+    <string name="vmf_replace_not_file">فقط یک فایل معمولی جایگزین می‌شود.</string>
+
+    <string name="vi_xperia_play_sub">شمارنده اسلایدر Xperia Play را در مهمان ثبت می‌کند و دکمه‌ای در نوار ناوبری می‌افزاید که صفحه‌کلید عددی را بیرون و داخل می‌کشد. تا وقتی بیرون است، گیم‌پد شناور کلیدهایش را به مهمان می‌فرستد و فریمور اسلایدر را باز می‌بیند (قفل صفحه دور زده می‌شود). تاچ‌پدهای آنالوگ شبیه‌سازی نمی‌شوند. فقط برای R800؛ نیاز به راه‌اندازی مجدد کامل VM دارد.</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d نتیجه</item>
+        <item quantity="other">%d نتیجه</item>
+    </plurals>
+
+    <string name="sk_help_4">از منوی ⋮ «افزودن کلید سخت‌افزاری» را بزنید: Back، Home، صفحه‌کلید، صفحه‌کلید عددی، گیم‌پد یا کلید S-Pen. زیر صفحه یک کادر زرد ظاهر می‌شود: آن را روی دکمه در تصویر بکشید و اندازه‌اش را تغییر دهید. لمس آن نقطه در VM کلید را می‌زند و پنجره شناورش نمایش داده نمی‌شود. برای انتخاب، روی کادر بزنید، سپس «حذف کلید انتخاب‌شده».</string>
+
+    <string name="sk_help_5">نقطه قرمز LED را به محل چراغ اعلان گوشی بکشید. آیکون اسلایدرها (پایین راست) رنگ‌ها، گوشه‌های صفحه، بریدگی دوربین و تصویر پوششی را باز می‌کند.</string>
+
+    <string name="vi_xperia_play">اسلایدر و گیم‌پد Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">گیم‌پد Xperia Play را بیرون بکشید</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">رندرکننده Vulkan</string>
+    <string name="vs_vulkan_sub">به مهمان‌های ۶۴ بیتی Android 7.0+ یک درایور Vulkan 1.0 می‌دهد که روی GPU گوشی اجرا می‌شود. آزمایشی: هنوز روی گوشی واقعی آزمایش نشده است. از راه‌اندازی بعدی اعمال می‌شود.</string>
+    <string name="vs_wifi_emulated_ssid_sub">تا ۳۲ واحد UTF-16 یا ۹۶ بایت UTF-8 برای برخی نام‌های Unicode</string>
+    <string name="m_sms_sender_hint">یک شماره تلفن یا نام فرستنده وارد کنید. نام‌هایی که از محدودیت‌های مودم فراتر می‌روند مستقیماً به صندوق ورودی مهمان می‌روند.</string>
+    <string name="m_sms_inbox_saved">پیامک به صندوق ورودی مهمان افزوده شد</string>
 </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Skærmform</string>
+    <string name="sk_round">Rund skærm</string>
+    <string name="sk_round_sub">Gæsten vises gennem en cirkel (et ur). Hjørnerne af skærmområdet forbliver skin-billedet, og berøringer dér når ikke gæsten. Gæstens skærm gøres kvadratisk.</string>
+    <string name="sk_rotation">Drej skærmen</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Tegner gæstens skærm drejet med uret inde i skærmområdet, som en skærm monteret sidelæns i telefonen. Berøring følger med. Kun billedet drejes: ROM\'en, dens orientering og opløsning forbliver, som de er, og skærmbilleder beholder gæstens egen orientering. Pilen i editoren viser, hvor toppen af gæstens skærm peger hen.</string>
+    <string name="sk_soft">Softwareknapper</string>
+    <string name="sk_soft_sub">Fjerner appens egne Tilbage-, Hjem- og Menu-taster fra dette skin og tilføjer intet til billedet. Navigationslinjen på skærmen slås automatisk til, når dette skin vises, uanset VM\'ens indstilling for navigationslinjen.</string>
+</resources>

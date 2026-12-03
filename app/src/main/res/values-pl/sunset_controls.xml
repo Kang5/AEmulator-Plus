@@ -17,6 +17,8 @@
     <string name="nav_left">D-pad w lewo</string>
     <string name="nav_right">D-pad w prawo</string>
     <string name="nav_center">D-pad środek</string>
+    <string name="nav_call">Połącz</string>
+    <string name="nav_end_call">Zakończ rozmowę</string>
     <string name="nav_trackball">Trackball</string>
     <string name="nav_trackball_sub">Przesuń palcem po kółku nad paskiem nawigacji, aby toczyć; dotknij, aby wybrać.</string>
     <string name="nav_dpad_mode">Tryb klawiszy strzałek</string>

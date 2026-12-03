@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sk_display">Näytön muoto</string>
+    <string name="sk_round">Pyöreä näyttö</string>
+    <string name="sk_round_sub">Vieras näkyy ympyrän (kellon) läpi. Näyttöalueen kulmat pysyvät skinin kuvana, eivätkä kosketukset siellä tavoita vierasta. Vieraan näyttö tehdään neliön muotoiseksi.</string>
+    <string name="sk_rotation">Käännä näyttöä</string>
+    <string name="sk_rotation_deg">%1$d°</string>
+    <string name="sk_rotation_note">Piirtää vieraan näytön myötäpäivään käännettynä näyttöalueen sisällä, kuin puhelimeen sivuttain asennettu näyttö. Kosketus seuraa mukana. Vain kuva käännetään: ROM, sen suunta ja resoluutio pysyvät ennallaan, ja kuvakaappaukset säilyttävät vieraan oman suunnan. Editorin nuoli näyttää, mihin vieraan näytön yläreuna osoittaa.</string>
+    <string name="sk_soft">Ohjelmistopainikkeet</string>
+    <string name="sk_soft_sub">Poistaa tästä skinistä sovelluksen omat Takaisin-, Koti- ja Valikko-näppäimet eikä lisää kuvaan mitään. Näytön navigointipalkki otetaan automaattisesti käyttöön aina, kun tämä skin näytetään, VM:n navigointipalkin asetuksesta riippumatta.</string>
+</resources>
