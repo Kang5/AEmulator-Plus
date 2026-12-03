@@ -4735,10 +4735,8 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
                 if (MagiskCore.leftovers(paths.root)) { MagiskCore.deactivate(paths.root, ::log); log("magisk: off, the tree is back to stock") }
                 return
             }
-            // Added for AEmulator Plus (2026-12-02): remember the su grants of user apps before the daemon can touch magisk.db.
-            // The db is kept at mode 000 for a real root, so the owner bit has to come first or the copy below reads nothing.
+            // The db is kept at mode 000 for a real root, so the owner bit has to come back before the daemon opens it.
             if (MagiskCore.fixDbMode(paths.root)) log("magisk: magisk.db was mode 000, gave the owner access")
-            MagiskPolicyGuard.snapshot(paths.root, ctx.cacheDir, ::log)
             MagiskCore.Overlay.revert(paths.root, ::log)
             MagiskCore.prepareTmp(paths.root)
             MagiskCore.linkSystem(paths.root, ::log)
@@ -4781,16 +4779,6 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
                 }.onFailure { log("magisk: owner repair failed: ${it.message}") }
                 log("magisk: boot-complete -> ${magiskExec("--boot-complete", 60_000)}")
                 if (MagiskCore.fixDbMode(paths.root)) log("magisk: magisk.db was mode 000, gave the owner access")
-                // and whatever the daemon still dropped for an installed app is written back from the snapshot
-                runCatching {
-                    MagiskCore.fixDbMode(paths.root)
-                    val snap = File(paths.root, "data/adb/aemu-policies.snap")
-                        .let { if (it.isFile) it.readLines().count { l -> l.isNotBlank() } else -1 }
-                    val sql = MagiskPolicyGuard.missingStatements(paths.root, ctx.cacheDir)
-                    for (q in sql) guestShell("/${MagiskCore.TMP}/magisk --sqlite '$q'", 15_000)
-                    if (sql.isNotEmpty()) MagiskCore.fixDbMode(paths.root)
-                    log("magisk: policy guard -> snapshot $snap row(s), ${sql.size} to write back")
-                }.onFailure { log("magisk: su grant restore failed: ${it.message}") }
             }
             val pending = MagiskCore.appInstallPending(paths.root)
             val apk = File(paths.root, MagiskCore.APK_COPY)
