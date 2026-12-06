@@ -60,15 +60,21 @@ class FloatBallService : Service() {
         /** true when the ball may be drawn: it is an overlay window, so the system has to allow it first */
         fun allowed(ctx: Context): Boolean = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(ctx)
 
-        /** Puts the ball up for machine [id]; the previous ball (another machine's) is replaced. */
-        fun show(ctx: Context, id: String, title: String) {
-            if (!allowed(ctx)) return
+        /**
+         * Puts the ball up for machine [id]; the previous ball (another machine's) is replaced. False when the system
+         * refused the service (the overlay permission is there but background starts are not allowed), so the caller
+         * can keep the window instead of sending it away with nothing to come back by.
+         */
+        fun show(ctx: Context, id: String, title: String): Boolean {
+            if (!allowed(ctx)) return false
             // remembered before the process can be restarted: a sticky restart arrives with a null intent
             prefs(ctx).edit().putString(KEY_ID, id).putString(KEY_TITLE, title).apply()
-            runCatching {
+            val ok = runCatching {
                 ctx.startForegroundService(Intent(ctx, FloatBallService::class.java)
                     .putExtra(EXTRA_ID, id).putExtra(EXTRA_TITLE, title))
-            }
+            }.isSuccess
+            if (!ok) prefs(ctx).edit().remove(KEY_ID).remove(KEY_TITLE).apply()
+            return ok
         }
 
         /**

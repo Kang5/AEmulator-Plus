@@ -962,7 +962,8 @@ open class VmActivity : ComponentActivity() {
             return
         }
         heldNavKeys.releaseAll()
-        FloatBallService.show(this, vm.img.id, vm.img.name)
+        // the window only goes away when there is a ball to come back by: a refused service keeps it in front
+        if (!FloatBallService.show(this, vm.img.id, vm.img.name)) { toast(getString(R.string.m_float_ball_fail)); return }
         moveTaskToBack(true)
     }
 

@@ -256,6 +256,7 @@
     <!-- Added for AEmulator Plus, 2026-12-06: the menu entry that turns the window into a ball over the launcher -->
     <string name="m_float_ball">悬浮球</string>
     <string name="m_float_ball_perm">系统没有悬浮窗授权页面，请到设置中手动开启“显示在其他应用的上层”</string>
+    <string name="m_float_ball_fail">无法显示悬浮球，虚拟机仍保持打开</string>
     <!-- Added for AEmulator Plus, 2026-12-07: the quiet foreground notification that keeps the ball alive -->
     <string name="ball_channel">悬浮球</string>
     <string name="ball_channel_sub">让最小化的虚拟机保持在屏幕上，并提供返回入口</string>

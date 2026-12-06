@@ -367,6 +367,7 @@
     <!-- Added for AEmulator Plus, 2026-12-06: the menu entry that turns the window into a ball over the launcher -->
     <string name="m_float_ball">Floating ball</string>
     <string name="m_float_ball_perm">This system has no page for the floating-window permission; grant it from Settings</string>
+    <string name="m_float_ball_fail">Could not put the ball up; the machine stays open</string>
     <!-- Added for AEmulator Plus, 2026-12-07: the quiet foreground notification that keeps the ball alive -->
     <string name="ball_channel">Floating ball</string>
     <string name="ball_channel_sub">Keeps the ball of a minimized machine on screen and offers the way back</string>
