@@ -85,7 +85,10 @@ import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.net.Uri
+import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.material.icons.rounded.Adjust
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -689,6 +692,14 @@ open class VmActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Added for AEmulator Plus, 2026-12-06: back from the overlay-permission page, or the window is in front again and
+        // the ball of this machine has done its job (another machine's ball is left alone, see FloatBallService.dismiss)
+        if (ballPending) {
+            ballPending = false
+            if (FloatBallService.allowed(this)) window.decorView.post { minimizeToBall() }
+        } else if (::vm.isInitialized) {
+            FloatBallService.dismiss(this, vm.img.id)
+        }
         windowTurns = windowManager.defaultDisplay.rotation
         hostUi = app.aemu.AppPrefs.hostUiOptions(this)
         tabBarHidden = app.aemu.AppPrefs.tabBarHidden(this) // another machine's window may have changed it
@@ -922,12 +933,37 @@ open class VmActivity : ComponentActivity() {
     }
 
     /** Closes this tab; the machine keeps running in its process and can be opened again from the library. */
+    /** The tab closes, the machine keeps running (closed from the tab bar; open it again from the library). */
     private fun minimizeTab() {
         heldNavKeys.releaseAll()
         val id = vm.img.id
         TabNav.go(this, TabNav.neighbor(applicationContext, id))
         TabRegistry.close(applicationContext, id)
         finish()
+    }
+
+    /**
+     * Added for AEmulator Plus, 2026-12-06: the window steps aside and the machine becomes a ball over the launcher.
+     *
+     * Nothing is closed and the tab stays: `moveTaskToBack` only sends the task away, so the machine keeps running in its
+     * own process and the window comes back as it was (the ball's tap reorders the same instance to the front instead of
+     * starting another one). The first use has to ask for the overlay permission; [ballPending] then carries the minimize
+     * over to the moment the person comes back from the system settings.
+     */
+    private var ballPending = false
+
+    private fun minimizeToBall() {
+        if (!FloatBallService.allowed(this)) {
+            ballPending = true
+            val asked = runCatching {
+                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            }.isSuccess
+            if (!asked) { ballPending = false; toast(getString(R.string.m_float_ball_perm)) }
+            return
+        }
+        heldNavKeys.releaseAll()
+        FloatBallService.show(this, vm.img.id, vm.img.name)
+        moveTaskToBack(true)
     }
 
     /** Another window (a tab's close button) asks this machine's window to go. */
@@ -1989,9 +2025,10 @@ open class VmActivity : ComponentActivity() {
                         text = { Text(stringResource(R.string.nav_dock)) },
                         leadingIcon = { Icon(Icons.Rounded.VerticalAlignBottom, null) },
                         onClick = { menu = false; navFloating = false; saveNavFloat(vm.img.id) })
-                    // the tab closes, the machine keeps running (open it again from the library)
-                    DropdownMenuItem(text = { Text(stringResource(R.string.m_minimize)) }, leadingIcon = { Icon(Icons.Rounded.Close, null) },
-                        onClick = { menu = false; minimizeTab() })
+                    // Added for AEmulator Plus, 2026-12-06: the window goes away and the machine becomes a ball floating over the
+                    // launcher (tap it to come back); the machine keeps running in its own process, see FloatBallService
+                    DropdownMenuItem(text = { Text(stringResource(R.string.m_float_ball)) }, leadingIcon = { Icon(Icons.Rounded.Adjust, null) },
+                        onClick = { menu = false; minimizeToBall() })
                     HorizontalDivider()
                     DropdownMenuItem(text = { Text(stringResource(R.string.vol_up)) }, leadingIcon = { Icon(Icons.Rounded.VolumeUp, null) },
                         onClick = { vm.input.press(InputService.KEY_VOLUMEUP) })

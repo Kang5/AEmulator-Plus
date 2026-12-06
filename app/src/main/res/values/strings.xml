@@ -364,6 +364,9 @@
     <string name="catalog_warnings">Invalid or incomplete catalog data on lines: %1$s</string>
     <string name="browser_unavailable">No browser is available to open this link.</string>
     <string name="m_minimize">Minimize</string>
+    <!-- Added for AEmulator Plus, 2026-12-06: the menu entry that turns the window into a ball over the launcher -->
+    <string name="m_float_ball">Floating ball</string>
+    <string name="m_float_ball_perm">This system has no page for the floating-window permission; grant it from Settings</string>
     <string name="m_multitask">Task switching</string>
     <string name="boot_minimize">Minimize boot screen (tap the pill to show it again)</string>
     <string name="open_vm">Open</string>

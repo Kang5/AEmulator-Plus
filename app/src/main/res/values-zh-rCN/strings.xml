@@ -253,6 +253,9 @@
     <string name="catalog_warnings">以下行的目录数据无效或不完整：%1$s</string>
     <string name="browser_unavailable">没有可用于打开此链接的浏览器。</string>
     <string name="m_minimize">最小化</string>
+    <!-- Added for AEmulator Plus, 2026-12-06: the menu entry that turns the window into a ball over the launcher -->
+    <string name="m_float_ball">悬浮球</string>
+    <string name="m_float_ball_perm">系统没有悬浮窗授权页面，请到设置中手动开启“显示在其他应用的上层”</string>
     <string name="open_vm">打开</string>
     <string name="vm_restarting">正在重启虚拟机…</string>
     <string name="vm_restart_failed">无法重启模拟器。请关闭此界面并重新打开固件。</string>

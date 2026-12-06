@@ -20,6 +20,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Added for AEmulator Plus, 2026-12-06: the ball a minimized machine becomes (see FloatBallService) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
@@ -180,6 +182,11 @@
             android:name=".catalog.RomDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <!-- Added for AEmulator Plus, 2026-12-06: the ball a minimized machine becomes, over the launcher and other apps -->
+        <service
+            android:name=".ui.FloatBallService"
+            android:exported="false" />
 
         <service
             android:name=".core.Keeper"
