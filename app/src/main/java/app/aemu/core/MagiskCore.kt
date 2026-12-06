@@ -271,6 +271,18 @@ internal object MagiskCore {
         }
     }
 
+    /**
+     * The directories a module install writes into. [prepareTmp] makes them before the daemon starts, but the daemon
+     * merges `modules_update` into `modules` at post-fs-data and removes it. An old-style module zip installs through
+     * its own update-binary straight into that directory and never makes it, so once the boot is over it has to be put
+     * back ([GuestVm] calls this after --boot-complete): without it the install ends in "unzip: can't change directory
+     * to '/data/adb/modules_update'" and nothing lands.
+     */
+    fun ensureModuleDirs(root: File) {
+        for (d in listOf("modules", "modules_update", "post-fs-data.d", "service.d", "boot-completed.d"))
+            File(root, "data/adb/$d").mkdirs()
+    }
+
     /** The tmpfs stand-in. Rebuilt from scratch before each boot, like a real tmpfs would be. */
     fun prepareTmp(root: File) {
         val bin = File(root, BIN)
@@ -307,7 +319,16 @@ internal object MagiskCore {
         File(tmp, ".magisk/config").writeText("RECOVERYMODE=false\nSPLITCOMPILE=false\n")
         // magiskd bind-mounts /data/adb/modules here; a mount is a no-op in the guest, so make it the same directory
         Files.createSymbolicLink(File(tmp, ".magisk/modules").toPath(), java.nio.file.Paths.get("../../data/adb/modules"))
-        for (d in listOf("modules", "modules_update", "post-fs-data.d", "service.d", "boot-completed.d")) File(root, "data/adb/$d").mkdirs()
+        ensureModuleDirs(root)
+        // Magisk's installer works in /dev/tmp (util_functions.sh: TMPDIR=/dev/tmp, a tmpfs on a phone). The guest's /dev is
+        // served from the tree, so the directory has to exist before the installer runs: without it "mkdir /dev/tmp" and the
+        // chcon right after fail, and an old-style module zip loses its staging directory ("chcon: /dev/tmp: No such file or
+        // directory", then "unzip: can't change directory to '/data/adb/modules_update'"). Emptied per boot, like a tmpfs.
+        val devTmp = File(root, "dev/tmp")
+        if (devTmp.exists() && !devTmp.isDirectory) devTmp.delete()
+        devTmp.mkdirs()
+        devTmp.listFiles()?.forEach { deleteTree(it.toPath()) }
+        devTmp.setReadable(true, false); devTmp.setWritable(true, false); devTmp.setExecutable(true, false)
         // world-traversable like the real thing (the guest's ids are faked: the files read as root's)
         tmp.walkTopDown().filter { it.isDirectory }.forEach { it.setReadable(true, false); it.setExecutable(true, false) }
     }

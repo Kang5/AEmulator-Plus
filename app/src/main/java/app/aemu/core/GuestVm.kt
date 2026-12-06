@@ -4779,6 +4779,9 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
                 }.onFailure { log("magisk: owner repair failed: ${it.message}") }
                 log("magisk: boot-complete -> ${magiskExec("--boot-complete", 60_000)}")
                 if (MagiskCore.fixDbMode(paths.root)) log("magisk: magisk.db was mode 000, gave the owner access")
+                // the daemon merged modules_update into modules at post-fs-data and removed it; a module zip installed
+                // later through its own update-binary needs the directory back (see MagiskCore.ensureModuleDirs)
+                MagiskCore.ensureModuleDirs(paths.root)
             }
             val pending = MagiskCore.appInstallPending(paths.root)
             val apk = File(paths.root, MagiskCore.APK_COPY)
