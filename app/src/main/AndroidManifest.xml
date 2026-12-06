@@ -183,10 +183,16 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- Added for AEmulator Plus, 2026-12-06: the ball a minimized machine becomes, over the launcher and other apps -->
+        <!-- Added for AEmulator Plus, 2026-12-06: the ball a minimized machine becomes, over the launcher and other apps.
+             A foreground service so that the system does not collect it while the machine runs in the background. -->
         <service
             android:name=".ui.FloatBallService"
-            android:exported="false" />
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the floating ball of a minimized machine on screen" />
+        </service>
 
         <service
             android:name=".core.Keeper"

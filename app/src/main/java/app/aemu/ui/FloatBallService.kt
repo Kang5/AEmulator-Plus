@@ -2,9 +2,14 @@
  * launcher instead of taking the window away. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -18,6 +23,8 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.widget.TextView
+import app.aemu.R
+import app.aemu.core.VmSlots
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -28,6 +35,11 @@ import kotlin.math.max
  * keeps running in its own process (its Keeper holds the foreground service) while the ball floats over the launcher and
  * other apps. A tap brings the window back through [TabNav.openVm], which reorders the existing instance to the front
  * instead of starting a second one; a drag moves the ball and docks it to the nearer edge.
+ *
+ * The service is a foreground one: with nothing but an overlay window it sits at the bottom of the process list and the
+ * system is free to collect it after a while, which is exactly what a ball that is supposed to stay for hours must not
+ * do. Its notification is quiet (IMPORTANCE_LOW, no badge) and carries the way back and a way to put the ball away; the
+ * machine itself is not touched by either.
  *
  * The ball needs `SYSTEM_ALERT_WINDOW`, granted once from the system settings (the menu entry asks for it). It shows the
  * first letter of the machine's name — a live thumbnail would mean capturing frames the whole time the window is away.
@@ -40,6 +52,10 @@ class FloatBallService : Service() {
         private const val PREFS = "float_ball"
         private const val KEY_X = "x"
         private const val KEY_Y = "y"
+        private const val KEY_ID = "id"
+        private const val KEY_TITLE = "title"
+        private const val CHANNEL = "float_ball"
+        private const val NOTIF_ID = 0x8A11
 
         /** true when the ball may be drawn: it is an overlay window, so the system has to allow it first */
         fun allowed(ctx: Context): Boolean = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(ctx)
@@ -47,22 +63,32 @@ class FloatBallService : Service() {
         /** Puts the ball up for machine [id]; the previous ball (another machine's) is replaced. */
         fun show(ctx: Context, id: String, title: String) {
             if (!allowed(ctx)) return
+            // remembered before the process can be restarted: a sticky restart arrives with a null intent
+            prefs(ctx).edit().putString(KEY_ID, id).putString(KEY_TITLE, title).apply()
             runCatching {
-                ctx.startService(Intent(ctx, FloatBallService::class.java)
+                ctx.startForegroundService(Intent(ctx, FloatBallService::class.java)
                     .putExtra(EXTRA_ID, id).putExtra(EXTRA_TITLE, title))
             }
         }
 
         /**
          * Takes the ball away, but only the one of machine [id]: another machine's window coming to the front must not
-         * drop it. Sent as a command, so a service that is not running is not brought up for nothing.
+         * drop it. Nothing is started when the ball belongs to another machine or is not up at all.
          */
         fun dismiss(ctx: Context, id: String) {
-            runCatching {
-                ctx.startService(Intent(ctx, FloatBallService::class.java)
-                    .setAction(ACTION_DISMISS).putExtra(EXTRA_ID, id))
-            }
+            val p = prefs(ctx)
+            if (p.getString(KEY_ID, null) != id) return
+            p.edit().remove(KEY_ID).remove(KEY_TITLE).apply()
+            runCatching { ctx.stopService(Intent(ctx, FloatBallService::class.java)) }
         }
+
+        /** the machine the ball stands for, as last asked for (survives the service, unlike [machine]) */
+        private fun remembered(ctx: Context): Pair<String?, String?> {
+            val p = prefs(ctx)
+            return p.getString(KEY_ID, null) to p.getString(KEY_TITLE, null)
+        }
+
+        private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     }
 
     private var wm: WindowManager? = null
@@ -74,21 +100,66 @@ class FloatBallService : Service() {
     override fun onBind(i: Intent?): IBinder? = null
 
     override fun onStartCommand(i: Intent?, flags: Int, id: Int): Int {
-        if (i != null && i.action == ACTION_DISMISS) {
+        if (i?.action == ACTION_DISMISS) {
             // no ball here (the command brought this service up for nothing), or it is this machine's
-            if (machine == null || i.getStringExtra(EXTRA_ID) == machine) stopSelf()
+            if (machine == null || i.getStringExtra(EXTRA_ID) == null || i.getStringExtra(EXTRA_ID) == machine) stopSelf()
             return START_NOT_STICKY
         }
-        i?.getStringExtra(EXTRA_ID)?.let { machine = it }
-        i?.getStringExtra(EXTRA_TITLE)?.let { title = it.ifBlank { "Android" } }
+        // a sticky restart has no intent: the machine is taken back from the preferences
+        val (savedId, savedTitle) = remembered(this)
+        machine = i?.getStringExtra(EXTRA_ID) ?: savedId ?: machine
+        title = (i?.getStringExtra(EXTRA_TITLE) ?: savedTitle ?: title).ifBlank { "Android" }
+        if (machine == null) { stopSelf(); return START_NOT_STICKY }   // nothing to put up
+
+        startForegroundNow()
         runCatching { showBall() }.onFailure { stopSelf() }
         return START_STICKY
     }
 
+    /** A foreground service with a quiet notification: this is what keeps the ball alive for hours. */
+    private fun startForegroundNow() {
+        val n = notification()
+        if (Build.VERSION.SDK_INT >= 34) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        else startForeground(NOTIF_ID, n)
+    }
+
+    private fun notification(): Notification {
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL, getString(R.string.ball_channel), NotificationManager.IMPORTANCE_LOW).apply {
+                description = getString(R.string.ball_channel_sub)
+                setShowBadge(false)
+            })
+        val open = PendingIntent.getActivity(this, 0, openIntent(),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val close = PendingIntent.getService(this, 1,
+            Intent(this, FloatBallService::class.java).setAction(ACTION_DISMISS).putExtra(EXTRA_ID, machine),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        return Notification.Builder(this, CHANNEL)
+            .setContentTitle(getString(R.string.ball_running, title))
+            .setContentText(getString(R.string.ball_hint))
+            .setSmallIcon(R.drawable.ic_stat_vm)
+            .setContentIntent(open)
+            .addAction(0, getString(R.string.ball_close), close)
+            .setOngoing(true)
+            .setShowWhen(false)
+            .setPriority(Notification.PRIORITY_LOW)
+            .build()
+    }
+
+    /** the notification's way back: this machine's window when it has a slot, the library otherwise */
+    private fun openIntent(): Intent {
+        val id = machine ?: return Intent(this, MainActivity::class.java)
+        val slot = VmSlots.slotOf(this, id) ?: return Intent(this, MainActivity::class.java)
+        return VmActivity.intentFor(this, slot, id).addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
+
     private fun showBall() {
-        ball?.let { v ->                                // a second machine's minimize only renames the ball
+        val v = ball
+        if (v != null) {                                // a second machine's minimize only renames the ball
             v.text = initial()
             v.contentDescription = title
+            startForegroundNow()                        // the notification names the machine too
             return
         }
         val dm = resources.displayMetrics
@@ -174,6 +245,7 @@ class FloatBallService : Service() {
 
     private fun open() {
         val id = machine
+        prefs(this).edit().remove(KEY_ID).remove(KEY_TITLE).apply()   // the window is coming back: no ball to restore
         stopSelf()
         if (id != null) runCatching { TabNav.openVm(this, id) }
     }
@@ -194,6 +266,7 @@ class FloatBallService : Service() {
         ball = null
         params = null
         wm = null
+        runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
         super.onDestroy()
     }
 }
